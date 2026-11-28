@@ -60,6 +60,27 @@ Reglas de nomenclatura:
   `commandline`.
 - Nombra una parte del producto, no un proyecto entero ni una persona.
 
+### 1.4 Colores
+
+El catálogo es la fuente del color: hoy todas las etiquetas usan el valor por defecto,
+`blue`, así que el color no distingue clases ni tipos. La paleta que admite el producto es
+`blue`, `purple`, `green`, `yellow`, `orange` y `red`, y el color se escribe con esos
+nombres.
+
+| Clase | Etiqueta | Color | Qué declara |
+|---|---|---|---|
+| Estructural | `ODD` | `blue` | Procedencia: nace del registro ODD |
+| Estructural | `epic` | `blue` | Forma: agrupa |
+| Estructural | `task` | `blue` | Forma: unidad de trabajo |
+| Tipo | `feat`, `improvement` | `blue` | Añade capacidad o mejora |
+| Tipo | `fix` | `blue` | Corrige un defecto |
+| Tipo | `docs`, `test` | `blue` | Escribe o comprueba |
+| Tipo | `refactor`, `chore` | `blue` | Trabajo interno |
+| Tipo | `style` | `blue` | Presentación |
+
+Cambiar el color de una etiqueta no cambia su clase ni este contrato: se hace con
+`tasks-ai tag edit <nombre> --color <color>`.
+
 ## 2. Asignación correcta a una tarea
 
 La asignación se hace con la lista entera: `tasks-ai update <ref> --tags "a,b,c"` pone
