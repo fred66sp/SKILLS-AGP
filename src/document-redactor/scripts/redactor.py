@@ -4,7 +4,9 @@
 Uso:
     python scripts/redactor.py check <fichero|-> [--json] [--strict]
 
-Comprueba, fuera del frontmatter, de los bloques de código y de los comentarios HTML:
+Comprueba, fuera del frontmatter, de los bloques de código, del marcado HTML
+(etiquetas, bloques script y style), de los comentarios HTML y de las líneas
+separadoras:
 - defectos deterministas de tipografía española: comillas curvas, raya con
   espacios al estilo inglés, doble guion, falta de ¿ o ¡, emojis en el cuerpo;
 - señales de escritura de IA que exigen criterio: paralelismo negativo,
@@ -31,6 +33,11 @@ from pathlib import Path
 FENCE_RE = re.compile(r"^\s*(```+|~~~+)")
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 URL_RE = re.compile(r"https?://\S+")
+TAG_RE = re.compile(r"<[^>]*>")
+SCRIPT_STYLE_OPEN_RE = re.compile(r"<\s*(?:script|style)\b", re.IGNORECASE)
+SCRIPT_STYLE_CLOSE_RE = re.compile(r"</\s*(?:script|style)\s*>", re.IGNORECASE)
+# Línea compuesta solo de caracteres de separación: no es prosa.
+SEPARATOR_RE = re.compile(r"^[\s\-*=_~—–─━═•·]+$")
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s+(.*)$")
 PARAGRAPH_SPLIT_RE = re.compile(r"\n\s*\n")
 SENTENCE_RE = re.compile(r"[^.!?]+[.!?]+|[^.!?]+$")
@@ -110,7 +117,7 @@ def mask_html_comments(line, in_comment):
         if in_comment:
             end = line.find("-->", index)
             stop = len(line) if end == -1 else end + 3
-            out.append(" " * (stop - index))
+            out.append("\x00" * (stop - index))
             index = stop
             in_comment = end == -1
         else:
@@ -119,14 +126,15 @@ def mask_html_comments(line, in_comment):
                 out.append(line[index:])
                 index = len(line)
             else:
-                out.append(line[index:start] + "    ")
+                out.append(line[index:start] + "\x00\x00\x00\x00")
                 index = start + 4
                 in_comment = True
     return "".join(out), in_comment
 
 
 def prose_without_code(text):
-    """Devuelve las líneas de prosa con código, frontmatter y URLs enmascarados."""
+    """Devuelve las líneas de prosa con código, frontmatter, URLs, marcado HTML,
+    comentarios HTML y líneas separadoras enmascarados."""
     lines = text.splitlines()
     start = 0
     if lines and lines[0].strip() == "---":
@@ -134,7 +142,7 @@ def prose_without_code(text):
             if lines[index].strip() in ("---", "..."):
                 start = index + 1
                 break
-    out, fence, comment = [], None, False
+    out, fence, comment, block = [], None, False, False
     for index, line in enumerate(lines):
         match = FENCE_RE.match(line)
         if fence is None:
@@ -143,8 +151,21 @@ def prose_without_code(text):
                 out.append("")
                 continue
             line, comment = mask_html_comments(line, comment)
-            masked = INLINE_CODE_RE.sub(lambda m: " " * len(m.group(0)), line)
-            masked = URL_RE.sub(lambda m: " " * len(m.group(0)), masked)
+            masked = INLINE_CODE_RE.sub(lambda m: "\x00" * len(m.group(0)), line)
+            masked = URL_RE.sub(lambda m: "\x00" * len(m.group(0)), masked)
+            if block:
+                if SCRIPT_STYLE_CLOSE_RE.search(masked):
+                    block = False
+                out.append("")
+                continue
+            if SCRIPT_STYLE_OPEN_RE.search(masked):
+                block = not SCRIPT_STYLE_CLOSE_RE.search(masked)
+                out.append("")
+                continue
+            masked = TAG_RE.sub(lambda m: "\x00" * len(m.group(0)), masked)
+            if SEPARATOR_RE.match(masked):
+                out.append("")
+                continue
             out.append(masked)
         else:
             if match and match.group(1).startswith(fence):

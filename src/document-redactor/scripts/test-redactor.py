@@ -179,5 +179,43 @@ class RedactorTest(unittest.TestCase):
         self.assertEqual(self.run_cli().returncode, 2)
 
 
+class HtmlMaskingTest(unittest.TestCase):
+    """El marcado HTML, los bloques script/style y las líneas separadoras no son prosa."""
+
+    def rules(self, body: str) -> set[tuple[str, str]]:
+        findings, _ = redactor.check(body)
+        return {(f["rule"], f["excerpt"]) for f in findings}
+
+    def test_html_tags_produce_no_findings(self) -> None:
+        html = "<!DOCTYPE html>\n<html><body><p>hola, ¿cómo va?</p></body></html>\n"
+        self.assertEqual(self.rules(html), set())
+
+    def test_multiline_script_block_is_ignored(self) -> None:
+        body = (
+            "<p>prólogo legible.</p>\n<script>\n"
+            "if (!t && window.matchMedia) {\n  t = \"dark\";\n}\n"
+            "</script>\n<p>epílogo legible.</p>\n"
+        )
+        self.assertEqual(self.rules(body), set())
+
+    def test_multiline_style_block_is_ignored(self) -> None:
+        body = "<style>\n:root{color:red}\n</style>\n<p>cuerpo legible.</p>\n"
+        self.assertEqual(self.rules(body), set())
+
+    def test_separator_line_is_not_reported(self) -> None:
+        self.assertEqual(self.rules("Introducción breve.\n\n— · —\n\nCuerpo.\n"), set())
+
+    def test_dashes_next_to_markup_stay_healthy(self) -> None:
+        body = "Se declara —así— la raya pegada y en <code>Execute</code>— y entrega.\n"
+        results = self.rules(body)
+        self.assertNotIn(("T02", "—"), results)
+        self.assertNotIn(("T03", "--"), results)
+
+    def test_masking_does_not_create_neighbors(self) -> None:
+        # El enmascarado por espacios inventaba contorno \s—\s junto al marcado.
+        body = "en <code>Execute</code>— y entrega.\n"
+        self.assertNotIn(("T02", "—"), self.rules(body))
+
+
 if __name__ == "__main__":
     unittest.main()
