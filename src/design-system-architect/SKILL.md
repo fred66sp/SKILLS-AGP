@@ -2,7 +2,7 @@
 name: design-system-architect
 description: "Define, descubre, documenta, gobierna y verifica sistemas de diseño: identidad, tokens DTCG, temas, contratos de componentes, patrones, accesibilidad, movimiento y catálogo. Parte de la implementación y del catálogo que ya existen; un contrato documentado (DESIGN.md, ADR) vale tanto como un JSON. Se activa al crear un sistema visual, auditar uno existente, proponer su evolución, generar tokens o contratos, publicar un catálogo o comprobar que una implementación respeta el sistema aprobado. No se usa para construir pantallas, componentes o recursos gráficos —eso pertenece al contrato de diseño visual de interfaces—, ni para sustituir arquitectura, lógica, seguridad o pruebas funcionales. No inventa un sistema nuevo cuando ya existe uno que debe conservarse."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Arquitectura y gobierno del sistema de diseño
@@ -32,6 +32,13 @@ Empezar por el artefacto que la skill sabe producir —el JSON, el catálogo gen
 - No es un framework de componentes, un generador de aplicaciones ni una biblioteca de UI. No impone un stack: describe valores y reglas que se aplican al stack presente.
 - No posee la accesibilidad completa. Comprueba estructura y declara `UNKNOWN` lo que exige navegador, medición o inspección humana.
 - No inventa datos, marcas ni derechos de uso. Lo desconocido se declara; no se rellena con una decisión no autorizada.
+
+## Coordinación con las skills vecinas
+
+- Se activa por su encargo aunque no haya pantalla ni movimiento: descubrir, definir, auditar o gobernar un sistema no exige que `web-interface-visual-design` ni `animations-expert` participen.
+- Traspasa a `web-interface-visual-design` la materialización y el juicio visual final, con el catálogo y la evidencia; no sigue iterando el catálogo. Traspasa a `animations-expert` la coreografía, las curvas y las técnicas: aquí solo se definen los tokens de movimiento y su gobernanza.
+- Los traspasos pueden volver en cualquier orden: una revisión visual o de movimiento puede abrir un cambio de contrato, que regresa al flujo de gobernanza sin rehacer el encargo entero. No es una cascada rígida ni un requisito de tres pasos.
+- Si interviene más de una skill, el cierre es conjunto: render inspeccionado, responsive y teclado con la evidencia de su dueño; el movimiento reducido se añade solo si el encargo incluye movimiento, sin animación ni verificación de movimiento inventadas. Este contrato aporta `check` y `gate`; sin inspección renderizada, lo visual y la accesibilidad se declaran `UNKNOWN`, no `PASS`.
 
 ## Precedencia
 

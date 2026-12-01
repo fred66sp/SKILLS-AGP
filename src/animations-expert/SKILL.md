@@ -2,7 +2,7 @@
 name: animations-expert
 description: "Diseña, compone y verifica animación y transiciones web —de páginas, textos y elementos— con coreografía explícita: qué mueve cada capa, en qué orden y por qué. Úsalo al animar entradas y salidas, transición a vista de detalle, texto dividido con stagger, microinteracciones y hover, animaciones dirigidas por scroll o efectos sobre rejillas y mosaicos, o al revisar curvas, ritmo y rendimiento del movimiento. Exige intención antes de keyframes, técnica más barata antes de librería y accesibilidad declarada (prefers-reduced-motion, teclado y foco) antes de cerrar. No se usa para calidad visual estática de composición, color o tipografía (web-interface-visual-design), ni para las identidades, tokens y gobernanza del sistema de diseño (design-system-architect), ni para backend o pruebas funcionales."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Animación y composición de movimientos web
@@ -15,6 +15,13 @@ Produce movimiento con intención, no decoración. Toda animación declara su pr
 - Consume, no impone: si el proyecto define tokens de duración o de aceleración en su sistema de diseño (`design-system-architect`), se usan tal cual; si no, declara un conjunto mínimo y lo propone como decisión del proyecto (un ADR suyo, no aquí). La calidad estática y la composición son de `web-interface-visual-design`; el movimiento añade, no repara. El estilo del JavaScript con que se programa es de `javascript-idiomatic-style`; la inspección renderizada con navegador, de `playwright-cli-usage` cuando esté disponible.
 - Trabaja sobre el stack presente: CSS, DOM y WAAPI primero. No introduce una librería de animación nueva sin permiso explícito; GSAP solo entra si el proyecto ya lo trae (véase la tabla de decisión).
 - No inventa datos, métricas de rendimiento ni decisiones de producto. Distingue lo observado, lo propuesto y lo presumido.
+
+## Coordinación con las skills vecinas
+
+- Se activa por su encargo aunque no haya sistema ni revisión visual en curso; no exige que `design-system-architect` ni `web-interface-visual-design` participen.
+- Traspasa a `design-system-architect` la falta de un token de duración o aceleración y cualquier decisión protegida que el movimiento toque: propone el valor, no lo adopta por su cuenta. Traspasa a `web-interface-visual-design` los problemas de composición, jerarquía o color: el movimiento añade, no repara una base débil.
+- Los traspasos pueden volver en cualquier orden: una animación puede descubrir un hueco de sistema o de composición y devolverlo sin cerrar el encargo. No es una cascada rígida ni un requisito de tres pasos.
+- Si interviene más de una skill, el cierre es conjunto: render observado, responsive, teclado y foco, y movimiento con `prefers-reduced-motion` activo e inactivo, cada uno con la evidencia de su dueño. Este contrato aporta el movimiento; no repite los métodos de los otros.
 
 ## Procedimiento operativo
 
