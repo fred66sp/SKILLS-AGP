@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo de trabajo de animations-expert",
+    "subtitle": "Intención antes de keyframes, coreografía antes de código, puertas de accesibilidad y rendimiento, matriz de render y cierre con límites.",
+    "locale": "es",
+    "output": "docs/animations-expert/flujo-de-trabajo.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "agente", "label": "Agente y encargo" },
+    { "id": "operacion", "label": "La skill: seis fases" },
+    { "id": "guardas", "label": "Guardas y paradas", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "intencion", "label": "Intención", "fromCol": 0, "toCol": 0, "variant": "emphasis" },
+    { "id": "coreografia", "label": "Coreografía", "fromCol": 1, "toCol": 1 },
+    { "id": "implementar", "label": "Implementar", "fromCol": 2, "toCol": 2 },
+    { "id": "puertas", "label": "Puertas", "fromCol": 3, "toCol": 3, "variant": "security" },
+    { "id": "render", "label": "Render", "fromCol": 4, "toCol": 4 },
+    { "id": "cierre", "label": "Cierre", "fromCol": 5, "toCol": 5 }
+  ],
+  "mainPath": ["encargo", "inventario", "escena", "recetas", "matriz", "declara", "estado"],
+  "nodes": [
+    { "id": "encargo", "lane": "agente", "col": 0, "type": "external", "label": "Encargo", "sublabel": "lo que se mueve", "tag": "movimiento pedido", "icon": "start", "width": 128 },
+    { "id": "inventario", "lane": "operacion", "col": 0, "type": "backend", "label": "A · Intención", "sublabel": "los tres filtros", "tag": "sin intención, fuera", "width": 128 },
+    { "id": "escena", "lane": "operacion", "col": 1, "type": "backend", "label": "B · Coreografía", "sublabel": "stagger y curvas", "tag": "composition.md", "width": 128 },
+    { "id": "recetas", "lane": "operacion", "col": 2, "type": "backend", "label": "C · Implementar", "sublabel": "transform y opacity", "tag": "techniques.md", "width": 128 },
+    { "id": "matriz", "lane": "operacion", "col": 3, "type": "security", "label": "D · Puertas", "sublabel": "A1–A6 · P1–P5", "tag": "gates.md", "width": 128 },
+    { "id": "declara", "lane": "operacion", "col": 4, "type": "backend", "label": "E · Render", "sublabel": "matriz mínima", "tag": "se observa", "width": 128 },
+    { "id": "estado", "lane": "operacion", "col": 5, "type": "database", "label": "Cierre", "sublabel": "con límites", "icon": "success", "width": 128 },
+    { "id": "descarta", "lane": "guardas", "col": 0, "type": "security", "label": "Sin propósito", "sublabel": "no beneficio", "tag": "se descarta", "icon": "stop", "width": 128 },
+    { "id": "libreria", "lane": "guardas", "col": 2, "type": "security", "label": "Dependencia nueva", "sublabel": "GSAP ausente", "tag": "sin permiso, fuera", "icon": "stop", "width": 128 },
+    { "id": "reduce", "lane": "guardas", "col": 3, "type": "security", "label": "Legibilidad rota", "sublabel": "bajo reduce", "tag": "causa raíz", "icon": "stop", "width": 128 },
+    { "id": "invisible", "lane": "guardas", "col": 4, "type": "security", "label": "Sin render", "sublabel": "sin herramienta", "tag": "se declara", "icon": "stop", "width": 128 }
+  ],
+  "edges": [
+    { "id": "pide", "from": "encargo", "to": "inventario", "label": "pide", "variant": "emphasis", "role": "main" },
+    { "id": "ordena", "from": "inventario", "to": "escena", "label": "inventario", "variant": "emphasis", "role": "main" },
+    { "id": "vacio", "from": "inventario", "to": "descarta", "label": "sin beneficio", "variant": "security", "role": "return" },
+    { "id": "elige", "from": "escena", "to": "recetas", "label": "motor decidido", "variant": "emphasis", "role": "main" },
+    { "id": "implementa", "from": "recetas", "to": "matriz", "label": "patrón implementado", "variant": "emphasis", "role": "main" },
+    { "id": "dependencia", "from": "recetas", "to": "libreria", "label": "nueva dependencia", "variant": "security", "role": "return" },
+    { "id": "comprueba", "from": "matriz", "to": "declara", "label": "puertas verdes", "variant": "emphasis", "role": "main" },
+    { "id": "opaca", "from": "matriz", "to": "reduce", "label": "contenido oculto", "variant": "security", "role": "return" },
+    { "id": "observa", "from": "declara", "to": "estado", "label": "matriz", "variant": "emphasis", "role": "main" },
+    { "id": "ciega", "from": "declara", "to": "invisible", "label": "sin herramienta", "variant": "security", "role": "return" },
+    { "id": "corrige", "from": "reduce", "to": "recetas", "label": "causa raíz", "role": "return" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Antes del primer keyframe", "items": [
+      "Cada movimiento pasa los tres filtros: propósito, disparador y beneficio; «se ve más moderno» no es un beneficio",
+      "El estado inicial y el final se definen antes que el código, incluidos foco, capas apiladas y elementos que no se mueven",
+      "El motor se elige por efecto con la tabla de decisión, no por costumbre: CSS, WAAPI, scroll-driven, FLIP o GSAP solo si ya lo trae el proyecto"
+    ] },
+    { "dot": "emerald", "title": "La escena se reparte", "items": [
+      "Una protagonista por instante: secundarios entran después y con menos desplazamiento; el ambiente es pausable y el primero en caer con reduced motion",
+      "El stagger decide orden y solape; la salida es más corta que la entrada (0,5–0,7×) y la coreografía termina en un estado, no en el vacío",
+      "Presupuesto: una identidad de movimiento por producto y no más de cuatro tipos de movimiento simultáneos en pantalla"
+    ] },
+    { "dot": "rose", "title": "El cierre no se afirma: se observa", "items": [
+      "La puerta de accesibilidad (A1–A6) y la de rendimiento (P1–P5) viven en references/gates.md, con la plantilla de declaración",
+      "La matriz mínima es reduce activado y desactivado × móvil 390 y escritorio 1440; lo que no entra en ella se declara pendiente",
+      "Una captura congela un instante: la trayectoria se declara observada en vivo o queda como pendiente; la corrección vuelve a la matriz, nunca se cierra con la anterior"
+    ] }
+  ]
+}

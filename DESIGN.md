@@ -172,6 +172,7 @@ El acento de cada skill vive en `docs/assets/site.css`, en un bloque `:root[data
 
 | Skill | Acento | Segundo |
 |---|---|---|
+| `animations-expert` | #be185d | #0ea5e9 |
 | `adr-software` | #92400e | #d97706 |
 | `best-practices-create-skills` | #0f766e | #2563eb |
 | `db-ai` | #0f766e | #0d9488 |

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de la skill animations-expert",
+    "subtitle": "El contrato posee las decisiones de movimiento y consume el sistema de diseño: CSS, WAAPI y DOM primero, puertas antes del cierre y ninguna librería nueva por animar.",
+    "locale": "es",
+    "output": "docs/animations-expert/arquitectura.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "persona", "type": "external", "label": "Persona", "sublabel": "fija el encargo", "icon": "person", "pos": [40, 40], "size": [140, 60] },
+    { "id": "agente", "type": "external", "label": "Agente anfitrión", "sublabel": "diseña y verifica", "pos": [220, 40], "size": [180, 64] },
+    { "id": "skill", "type": "frontend", "label": "SKILL.md", "sublabel": "seis fases y tabla de motor", "pos": [60, 150], "size": [240, 64] },
+    { "id": "ref-composicion", "type": "database", "label": "composition.md", "sublabel": "papeles, stagger, contrapeso", "pos": [60, 250], "size": [230, 52] },
+    { "id": "ref-tecnicas", "type": "database", "label": "techniques.md", "sublabel": "split, FLIP, scroll, rejilla, poses", "pos": [60, 312], "size": [230, 52] },
+    { "id": "ref-puertas", "type": "database", "label": "gates.md", "sublabel": "A1–A6 · P1–P5 · plantilla de cierre", "pos": [60, 374], "size": [230, 52] },
+    { "id": "stack", "type": "backend", "label": "Stack del proyecto", "sublabel": "CSS · WAAPI · DOM", "pos": [380, 150], "size": [240, 64] },
+    { "id": "escena", "type": "frontend", "label": "Coreografía", "sublabel": "motor por efecto · transform y opacity", "pos": [380, 250], "size": [240, 56] },
+    { "id": "puertas", "type": "security", "label": "Puertas", "sublabel": "reduced motion · teclado · presupuesto", "pos": [700, 150], "size": [220, 64] },
+    { "id": "render", "type": "backend", "label": "Render observado", "sublabel": "matriz reduce × viewport", "pos": [700, 250], "size": [220, 64] },
+    { "id": "sistema", "type": "security", "label": "Sistema de diseño", "sublabel": "tokens si existen", "pos": [980, 250], "size": [220, 64] },
+    { "id": "gsap", "type": "external", "label": "GSAP", "sublabel": "solo si el proyecto ya lo trae", "pos": [380, 380], "size": [240, 52] },
+    { "id": "docs", "type": "external", "label": "Página de docs", "sublabel": "index · flujo · arquitectura", "pos": [980, 150], "size": [220, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Paquete instalado", "wraps": ["skill", "ref-composicion", "ref-tecnicas", "ref-puertas"] },
+    { "kind": "security-group", "label": "Superficie que gobierna la skill", "wraps": ["stack", "escena", "puertas", "render", "gsap"] }
+  ],
+  "connections": [
+    { "id": "encarga", "from": "persona", "to": "agente", "label": "encarga", "variant": "emphasis" },
+    { "id": "carga", "from": "agente", "to": "skill", "label": "carga", "variant": "emphasis" },
+    { "id": "consulta", "from": "skill", "to": "ref-composicion", "label": "Fase B, JiT", "variant": "dashed" },
+    { "id": "implementa", "from": "skill", "to": "ref-tecnicas", "label": "Fase C, JiT", "variant": "dashed" },
+    { "id": "aplica", "from": "skill", "to": "ref-puertas", "label": "Fase D, JiT", "variant": "dashed" },
+    { "id": "programa", "from": "skill", "to": "stack", "label": "programa", "variant": "emphasis" },
+    { "id": "coreografias", "from": "stack", "to": "escena", "label": "ejecuta", "variant": "emphasis" },
+    { "id": "parapuja", "from": "escena", "to": "puertas", "label": "antes de cerrar", "variant": "security" },
+    { "id": "observa", "from": "puertas", "to": "render", "label": "matriz", "variant": "security" },
+    { "id": "consume", "from": "sistema", "to": "skill", "label": "consume, no impone", "variant": "security" },
+    { "id": "acotada", "from": "gsap", "to": "stack", "label": "con permiso y ya presente", "variant": "dashed" },
+    { "id": "documenta", "from": "skill", "to": "docs", "label": "documenta", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "El paquete instalado", "items": [
+      "SKILL.md fija el orden: intención, coreografía, implementación, puertas, render y cierre con límites; la tabla de decisión elige el motor por efecto",
+      "references/ se leen justo a tiempo, una por fase: la de composición antes de fijar tiempos, la de recetas antes de implementar, la de puertas antes del cierre",
+      "Cada receta trae su alternativa bajo prefers-reduced-motion incorporada: no se improvisa al llegar a la puerta"
+    ] },
+    { "dot": "rose", "title": "La superficie que gobierna", "items": [
+      "Solo transform y opacity en la línea de tiempo; will-change con presupuesto y retirado al terminar, y los ambientales pausados fuera del viewport",
+      "Nada esencial viaja solo por movimiento: todo mensaje llega también por texto, estado o aria, y el foco nunca se pierde en la transición",
+      "La evidencia es el render observado en la matriz; una captura no demuestra una trayectoria y un timeline en la cabeza no demuestra nada"
+    ] },
+    { "dot": "emerald", "title": "Fronteras con otros contratos", "items": [
+      "El sistema visual es de design-system-architect: los tokens de duración y curvas de su sistema se consumen tal cual; si no existen, se proponen como decisión del proyecto",
+      "La calidad estática y la composición son de web-interface-visual-design; el movimiento añade, no repara composición",
+      "El estilo del JavaScript que programa la animación es de javascript-idiomatic-style y la inspección con navegador sigue el permiso y el presupuesto de playwright-cli-usage; GSAP no se introduce nunca por animar"
+    ] }
+  ]
+}
