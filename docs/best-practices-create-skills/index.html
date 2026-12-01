@@ -689,7 +689,8 @@
     <a href="#instrucciones">4. Instrucciones</a>
     <a href="#scripts">5. Scripts</a>
     <a href="#composicion">6. Composición</a>
-    <a href="#validacion">7. Validación</a>
+    <a href="#flujo-creacion">7. Flujo de creación</a>
+    <a href="#validacion">8. Validación</a>
     <div class="toc-extra"><a href="../index.html">Volver al catálogo</a></div>
   </nav>
 
@@ -861,8 +862,35 @@ Para compilar el servidor en un binario desplegable, consulta [ruta a la skill].
       </div>
     </section>
 
+    <section id="flujo-creacion" class="section">
+      <div class="section-head"><span class="section-num" style="--num:#be185d">7</span><h2 class="title">Flujo verificado para crear una skill en este repositorio</h2><span class="chip-repo">orden y comprobaciones</span></div>
+      <p class="sub">La guía dice cómo debe ser una skill; esta sección fija en qué orden se construye y con qué comprobación se cierra cada pieza. Nació de una sesión real en la que se creó <code>animations-expert</code>: los errores captados allí —diagramas olvidados hasta que la persona los avisó y enrutadores desalineados del contrato— son los que este orden evita. Se sigue de principio a fin en cada skill nueva; una edición de una skill existente recorre el mismo camino en las piezas que toca.</p>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">#</th><th scope="col">Pieza</th><th scope="col">Qué y dónde</th><th scope="col">Comprobación de cierre</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Contrato</td><td><code>src/&lt;skill&gt;/SKILL.md</code> con metadatos completos y &lt;500 líneas; reglas densas en <code>references/</code> planas JiT, scripts deterministas en <code>scripts/</code>. Prosa en castellano.</td><td>Metadatos validados por <code>check-repo.py</code>.</td></tr>
+          <tr><td>2</td><td>Enrutador del repositorio</td><td><code>.skills/&lt;skill&gt;/SKILL.md</code>: metadatos idénticos al contrato, instrucción de leer <code>../../src/&lt;skill&gt;/SKILL.md</code>, sin copiar reglas.</td><td>Frontmatter de contrato y enrutador idénticos.</td></tr>
+          <tr><td>3</td><td>Enrutador global, si existe</td><td><code>~/.config/opencode/skills/&lt;skill&gt;/SKILL.md</code> (estado local, no versionado): mismo cuerpo con rutas en absoluto y página de <code>docs/</code> citada.</td><td>Cuerpos equivalentes salvo rutas.</td></tr>
+          <tr><td>4</td><td>Página documental</td><td><code>docs/&lt;skill&gt;/index.html</code> replicando el cromado de una página existente (referencia: <code>docs/playwright-cli-usage/index.html</code>): <code>data-skill</code>, hoja común, sin <code>&lt;style&gt;</code> inline, secciones completas y <strong>acento en <code>docs/assets/site.css</code> y en la tabla de acentos de <code>DESIGN.md</code></strong>; una página sin acento definido se ve con el de otra.</td><td>Sin estilo inline ni enlaces rotos; acento en las dos superficies.</td></tr>
+          <tr><td>5</td><td>Diagramas archify, en la misma vuelta que la página</td><td>Especificaciones <code>flujo-de-trabajo.json</code> y <code>arquitectura.json</code> copiando la forma de una vecina, entregadas con <code>node archify/archify/bin/archify.mjs deliver workflow|architecture &lt;spec&gt; --quality showcase</code> (checkout local de <code>archify/</code> con el parche de <code>docs/archify-local-patch.md</code>); sección «Los diagramas» en la página, enlaces y fila en la Documentación del README.</td><td>9/9 checks en cada <code>deliver</code> y <code>*.delivery.json</code> junto a cada HTML; sin recibos, <code>check-repo</code> falla.</td></tr>
+          <tr><td>6</td><td>Catálogo y registros</td><td>Tarjeta en <code>docs/index.html</code>, entrada completa en <code>README.md</code>, recuento de <code>PRODUCT.md</code> si declara cifras, entrada en <code>CHANGELOG.md</code>.</td><td><code>check-repo.py</code> en verde.</td></tr>
+          <tr><td>7</td><td>Índice de disco</td><td>Si el entorno usa <code>.atl/skill-registry.md</code>, refresco con <code>gentle-ai skill-registry refresh --cwd &lt;proyecto&gt;</code> (contrato: la skill <code>skill-registry</code>). Índice generado: no se edita a mano.</td><td>Fila nueva en el índice refrescado.</td></tr>
+          <tr><td>8</td><td>Puerta completa</td><td>Toda la batería de la sección «Validación» del README, no solo <code>check-repo.py</code>.</td><td>23 scripts OK, 0 FAIL.</td></tr>
+          <tr><td>9</td><td>Git</td><td>Rama corta, commit único Conventional Commits (descripción en inglés, <code>Refs: sk-N</code>), integración <code>--no-ff</code> y contención verificada.</td><td>Push solo con confirmación expresa.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>La descripción se redacta una vez y vive tres veces</h3>
+      <p class="prose">La <code>description</code> del frontmatter de una skill vive tres veces —contrato, enrutador del repositorio, enrutador global— pero se redacta una vez: cualquier edición llega a los tres ficheros en el mismo cambio. Si entre enrutador y contrato hay diferencia de disparo, el agente descubre mal y la skill no se carga. La regla de CONTRIBUTING obliga a revisar el enrutador en el mismo cambio, pero solo repasar los tres ficheros detecta una divergencia de redacción sin cambio de sustancia: por eso los pasos 2 y 3 llevan su comprobación de <code>diff</code>.</p>
+
+      <div class="note">
+        <p><strong>El orden es la comprobación adelantada.</strong> <code>check-repo.py</code> engancha la omisión al final de todas formas: anticipar sus exigencias al crear cada pieza convierte el fallo en imposible y la batería final en confirmación, no en búsqueda de averías.</p>
+      </div>
+    </section>
+
     <section id="validacion" class="section">
-      <div class="section-head"><span class="section-num" style="--num:#b45309">7</span><h2 class="title">Guía de validación</h2></div>
+      <div class="section-head"><span class="section-num" style="--num:#b45309">8</span><h2 class="title">Guía de validación</h2></div>
       <p class="sub">Como los LLM van a usar tus skills, la mejor forma de asegurar que son útiles es validarlas en colaboración con un LLM. Un benchmark popular es <a href="https://arxiv.org/abs/2602.12670">SkillsBench</a>, que puede servir de inspiración; para evaluar si tus skills funcionan bien y evitar regresiones, revisa <a href="https://github.com/mgechev/skillgrade">skillgrade</a>.</p>
 
       <div class="note">
@@ -976,7 +1004,7 @@ description: Migrates Angular CLI projects from Webpack to Vite and esbuild. Use
         <div>
           <span class="eyebrow">Siguiente paso</span>
           <h3>De la guía a la práctica</h3>
-          <p>La skill <code>skill-creator</code> convierte estas reglas en un procedimiento ejecutable: plantilla, checklist y validador de metadatos. El catálogo reúne el resto de skills del repositorio.</p>
+          <p>La skill <code>skill-creator</code> convierte estas reglas en un procedimiento ejecutable: plantilla, checklist y validador de metadatos; la sección «Flujo verificado» fija el orden de construcción en este repositorio. El catálogo reúne el resto de skills.</p>
         </div>
         <div class="next-links">
           <a class="btn btn-primary" href="../skill-creator/index.html">Abrir skill-creator
