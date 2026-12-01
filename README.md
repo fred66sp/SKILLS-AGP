@@ -259,6 +259,16 @@ Documentación: [`docs/web-interface-visual-design/index.html`](docs/web-interfa
 
 La calidad visual pertenece a esta skill; arquitectura, lenguaje, lógica de negocio, seguridad y pruebas funcionales conservan sus contratos especializados. En una revisión sin autorización de cambios, solo informa de hallazgos. El sistema visual que consume pertenece a `design-system-architect`.
 
+### `animations-expert`
+
+Diseña, compone y verifica animación y transiciones de páginas, textos y elementos con coreografía explícita: cada movimiento declara propósito, disparador y beneficio antes de escribirse, y la escena se reparte en protagonista, secundarios y ambiente. Cubre transiciones y animaciones CSS, Web Animations API, FLIP, split & stagger, animaciones dirigidas por scroll y transición de rejilla a detalle, con una tabla de decisión que elige motor por efecto y nunca introduce una librería por animar: GSAP solo si el proyecto ya lo trae. La puerta exige matriz de render (reduce activado y desactivado, móvil y escritorio), presupuesto de transform/opacity y que nada esencial viaje solo por movimiento. Sus referencias traen el vocabulario de composición, las recetas con alternativa bajo `prefers-reduced-motion` incorporada y las tablas de accesibilidad y rendimiento con la plantilla de cierre.
+
+Contrato completo: [`src/animations-expert/SKILL.md`](src/animations-expert/SKILL.md).
+
+Documentación: [`docs/animations-expert/index.html`](docs/animations-expert/index.html), con diagramas de flujo de trabajo y arquitectura.
+
+Precedencia: la calidad estática y la composición son de `web-interface-visual-design`; el sistema de diseño y sus tokens de movimiento, de `design-system-architect`; el estilo del JavaScript que programa la animación, de `javascript-idiomatic-style`; y la inspección renderizada con navegador, de `playwright-cli-usage`.
+
 ### `frontend-architecture-boundaries`
 
 Audita, decide y diseña los límites de una aplicación web separando dos cosas que suelen confundirse: el acoplamiento del código y la independencia de despliegue. Recoge evidencia de imports cruzados, accesos internos, cambios conjuntos y releases bloqueadas; etiqueta cada afirmación como hecho, inferencia o desconocido; y compara mantener el monolito, modularizarlo, componer en build-time, por rutas o con módulos remotos en runtime. Recomienda la alternativa de menor complejidad que resuelva el problema demostrado y no adopta Module Federation por defecto. Define el contrato shell-módulo, la política de versiones y compatibilidad, los cuatro modos de fallo de carga, el rollback y la migración incremental. Sirve para auditar sin tocar código y para implementar solo con autorización explícita. No cubre diseño visual, sistema de diseño, elección de framework ni arquitectura de backend.
@@ -320,6 +330,7 @@ Documentación: [`docs/skill-creator/index.html`](docs/skill-creator/index.html)
 | [`.skills/python-idiomatic-style/SKILL.md`](.skills/python-idiomatic-style/SKILL.md) | [`src/python-idiomatic-style/SKILL.md`](src/python-idiomatic-style/SKILL.md) |
 | [`.skills/python-testing-and-verification/SKILL.md`](.skills/python-testing-and-verification/SKILL.md) | [`src/python-testing-and-verification/SKILL.md`](src/python-testing-and-verification/SKILL.md) |
 | [`.skills/web-interface-visual-design/SKILL.md`](.skills/web-interface-visual-design/SKILL.md) | [`src/web-interface-visual-design/SKILL.md`](src/web-interface-visual-design/SKILL.md) |
+| [`.skills/animations-expert/SKILL.md`](.skills/animations-expert/SKILL.md) | [`src/animations-expert/SKILL.md`](src/animations-expert/SKILL.md) |
 | [`.skills/design-system-architect/SKILL.md`](.skills/design-system-architect/SKILL.md) | [`src/design-system-architect/SKILL.md`](src/design-system-architect/SKILL.md) |
 | [`.skills/frontend-architecture-boundaries/SKILL.md`](.skills/frontend-architecture-boundaries/SKILL.md) | [`src/frontend-architecture-boundaries/SKILL.md`](src/frontend-architecture-boundaries/SKILL.md) |
 | [`.skills/db-ai/SKILL.md`](.skills/db-ai/SKILL.md) | [`src/db-ai/SKILL.md`](src/db-ai/SKILL.md) |

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c664704e-20f3-4c2f-bdd7-6f4788ccd3ee",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/animations-expert/flujo-de-trabajo.json",
+  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/animations-expert/flujo-de-trabajo.html",
+  "specification": {
+    "sha256": "d0ae506a17c1eb2b0a17457b5e4dc9aa3c42d45aa21d2aa593508420ecd44df2",
+    "bytes": 6159
+  },
+  "artifact": {
+    "sha256": "7ec2bcd7fc4b770d3c2774a7833944f6636bbf2952d8b3657ad902d58af6111e",
+    "bytes": 835381
+  }
+}

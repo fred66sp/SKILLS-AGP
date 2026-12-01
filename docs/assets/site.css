@@ -93,6 +93,27 @@
 :root[data-skill="frontend-architecture-boundaries"][data-theme="dark"] {--accent: #fdba74;--accent-2: #fbbf24;--accent-3: #22d3ee;--accent-soft: rgba(253, 186, 116, .14)}
 :root[data-skill="db-ai"] {--accent: #0f766e;--accent-2: #0d9488;--accent-3: #1e40af;--accent-soft: rgba(15, 118, 110, .10)}
 :root[data-skill="db-ai"][data-theme="dark"] {--accent: #5eead4;--accent-2: #2dd4bf;--accent-3: #93c5fd;--accent-soft: rgba(94, 234, 212, .14)}
+:root[data-skill="animations-expert"] {--accent: #be185d;--accent-2: #0ea5e9;--accent-3: #d97706;--accent-soft: rgba(190, 24, 93, .10)}
+:root[data-skill="animations-expert"][data-theme="dark"] {--accent: #fb7185;--accent-2: #60a5fa;--accent-3: #fbbf24;--accent-soft: rgba(251, 113, 133, .14)}
+
+/* Coreografía de entrada del hero de animations-expert: split del h1 (autocompletado) y lectura del lead (screen reader), solo esa página y sin ocultar el resto. */
+.hero .hero-char {position: relative; color: inherit}
+.hero .hero-char.pending {color: transparent}
+.hero .hero-char.cursor::before {content: ""; position: absolute; left: 0; top: .12em; height: .75em; width: 2px; background: var(--text)}
+.hero h1 > span .hero-char.cursor::before {background: var(--accent)}
+.hero .hero-ghost {position: absolute; left: 0; top: 0; white-space: nowrap; color: var(--text); opacity: .28; pointer-events: none}
+.hero h1 > span .hero-ghost {color: var(--accent)}
+.hero p.lead {position: relative}
+.hero .reader-word {white-space: nowrap}
+.hero .reader-code {font-family: var(--mono, monospace); font-size: .92em}
+.hero .reader-char {opacity: 0}
+.hero .reader-word.reading .reader-char {animation: hero-reader-reveal 40ms ease-out both; animation-delay: calc(var(--i) * 4ms)}
+.hero .reader-focus {position: absolute; left: 0; top: 0; border: 2px solid var(--accent); border-radius: 4px; pointer-events: none; opacity: 0; transition: transform 55ms ease-in-out, width 55ms ease-in-out, height 55ms ease-in-out, opacity 200ms}
+@keyframes hero-reader-reveal {to {opacity: 1}}
+@media (prefers-reduced-motion: reduce) {
+  .hero .reader-char {opacity: 1; animation: none !important}
+  .hero .hero-char.pending {color: inherit}
+}
 
 * {box-sizing: border-box;
 }html {scroll-behavior: smooth; scroll-padding-top: 88px;

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-skill="animations-expert">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Entrada a la skill animations-expert: qué hace, cuándo se dispara, dónde vive el contrato y cómo se verifica. Diseña, compone y verifica animaciones y transiciones web con coreografía explícita y accesibilidad declarada.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23be185d'/%3E%3Cpath d='M12 9.5l11.5 6.5L12 22.5z' fill='%23ffffff'/%3E%3Cpath d='M6 12c-1.5 2.5-1.5 5.5 0 8' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>animations-expert · movimiento con coreografía</title>
+<script>
+(function () {
+  var skill = document.documentElement.getAttribute("data-skill") || "skills";
+  try {
+    var p = JSON.parse(localStorage.getItem(skill + ":prefs") || "{}");
+    var t = p.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/microlighter/microlighter-docs.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" role="presentation"><rect width="32" height="32" fill="#be185d"></rect><path d="M12 9.5l11.5 6.5L12 22.5z" fill="#ffffff"></path><path d="M6 12c-1.5 2.5-1.5 5.5 0 8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path></svg></span>
+    <span class="brand-name">animations-expert<small>movimiento con coreografía</small></span>
+  </a>
+  <span class="topbar-spacer"></span>
+  <a class="icon-btn catalog-btn" href="../index.html" aria-label="Volver al catálogo" title="Volver al catálogo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"></path></svg>
+    <span>Catálogo</span>
+  </a>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema oscuro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    <span>Tema</span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="pill"><span class="dot" aria-hidden="true"></span>movimiento · coreografía · accesibilidad</span>
+    <h1 id="hero-title">Movimiento web con<br><span class="grad">coreografía</span> explícita</h1>
+    <p class="lead" id="hero-lead">La skill <code>animations-expert</code> diseña, compone y verifica animaciones y transiciones —de páginas, textos y elementos— con una coreografía declarada: qué mueve cada capa, en qué orden, con qué curva y por qué lo mueve. La técnica se elige después; primero se decide qué se mueve.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#que-hace">Qué hace</a>
+      <a class="btn btn-ghost" href="#cuando">Cuándo se dispara</a>
+      <a class="btn btn-ghost" href="#diagramas">Los diagramas</a>
+      <a class="btn btn-ghost" href="#verificacion">Verificación</a>
+      <a class="btn btn-ghost" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"></path></svg>
+        Volver al catálogo
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice de la página">
+    <h2>En esta página</h2>
+    <a href="#que-hace">1. Qué hace</a>
+    <a href="#cuando">2. Cuándo se dispara</a>
+    <a href="#paquete">3. Qué contiene el paquete</a>
+    <a href="#reglas">4. Dónde están las reglas</a>
+    <a href="#preguntas">5. Preguntas cortas</a>
+    <a href="#diagramas">6. Los diagramas</a>
+    <a href="#verificacion">7. Cómo se verifica</a>
+    <div class="toc-extra"><a href="../index.html">Volver al catálogo</a></div>
+  </nav>
+
+  <main id="contenido">
+    <section id="que-hace" class="section">
+      <div class="section-head"><span class="section-num">1</span><h2 class="title">Qué hace</h2></div>
+      <p class="sub">Diseña, compone y verifica animaciones y transiciones web con coreografía explícita. No acumula efectos: declara la intención de cada capa y comprueba que el resultado la cumple.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Técnica</th><th>Qué cubre</th></tr></thead>
+          <tbody>
+            <tr><td>Transiciones y animaciones CSS</td><td>Estados y propiedades que cambian, con duración y curva declaradas.</td></tr>
+            <tr><td>Web Animations API</td><td>Movimiento controlado por código, no solo por clase o estado.</td></tr>
+            <tr><td>Técnicas FLIP</td><td>Cambios de disposición animados a partir de la posición que el elemento ya tenía.</td></tr>
+            <tr><td>Split &amp; stagger</td><td>Texto y listas animados por unidades, con el desfase entre ellas declarado.</td></tr>
+            <tr><td>Animación dirigida por scroll</td><td>Progreso ligado al desplazamiento, con qué se mueve y cuándo.</td></tr>
+            <tr><td>Curvas de aceleración</td><td>Diseño del <em>easing</em>: la intención del movimiento se escribe en la curva.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Stack: web vanilla sin frameworks. GSAP solo aparece si el proyecto ya lo trae; la skill no añade dependencias para animar.</p>
+
+      <div class="note">
+        <p><strong>La accesibilidad se declara, no se pospone.</strong> <code>prefers-reduced-motion</code>, teclado y foco forman parte de la coreografía desde el primer borrador: son regla del contrato, no una sugerencia para el final.</p>
+      </div>
+    </section>
+
+    <section id="cuando" class="section">
+      <div class="section-head"><span class="section-num">2</span><h2 class="title">Cuándo se dispara</h2></div>
+      <p class="sub">Encargos donde el movimiento es el objeto del trabajo, y encargos que pertenecen a otra skill.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Se activa</h3>
+          <ul class="tight">
+            <li>Páginas y elementos que aparecen, cambian de estado o se mueven al navegar.</li>
+            <li>Transiciones de navegación entre vistas.</li>
+            <li>Texto animado: entrada, revelado o split &amp; stagger.</li>
+            <li>Microinteracciones que responden a un gesto, un clic o un cambio de estado.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>No entra</h3>
+          <ul class="tight">
+            <li>Backend, datos y lógica de servidor.</li>
+            <li>Calidad visual estática —composición, tipografía, contraste—: pertenece a <code>web-interface-visual-design</code>.</li>
+            <li>Incorporar GSAP a un proyecto que no lo trae.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="paquete" class="section">
+      <div class="section-head"><span class="section-num">3</span><h2 class="title">Qué contiene el paquete</h2></div>
+      <p class="sub">Contrato y referencias con responsabilidades distintas. Sin scripts: el motor es el CSS y el DOM del propio proyecto.</p>
+      <div class="code"><pre><code class="language-bash">animations-expert/
+├── SKILL.md
+└── references/
+    ├── composition.md
+    ├── techniques.md
+    └── gates.md</code></pre></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Fichero</th><th scope="col">Responsabilidad y momento de lectura</th></tr></thead>
+        <tbody>
+          <tr><td><a href="../../src/animations-expert/SKILL.md"><code>SKILL.md</code></a></td><td>Al activarse: alcance, fases A–F, tabla de decisión de motor, errores y criterio de cierre.</td></tr>
+          <tr><td><a href="../../src/animations-expert/references/composition.md"><code>references/composition.md</code></a></td><td>En la fase B, antes de fijar tiempos: intención, reparto de papeles, stagger, contrapeso y transición de escena.</td></tr>
+          <tr><td><a href="../../src/animations-expert/references/techniques.md"><code>references/techniques.md</code></a></td><td>En la fase C, antes de implementar un patrón: split &amp; stagger, FLIP, scroll, rejilla a detalle y poses de espera, cada receta con su alternativa bajo <code>prefers-reduced-motion</code>.</td></tr>
+          <tr><td><a href="../../src/animations-expert/references/gates.md"><code>references/gates.md</code></a></td><td>En la fase D, antes del cierre: puertas de accesibilidad A1–A6 y rendimiento P1–P5, evidencia de render y plantilla de declaración.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><p><strong>Documentación fuera del paquete.</strong> Esta página y los diagramas viven en <code>docs/</code>. Orientan al lector; no constituyen otro contrato ni una suite de pruebas.</p></div>
+    </section>
+    <section id="reglas" class="section">
+      <div class="section-head"><span class="section-num">4</span><h2 class="title">Dónde están las reglas</h2></div>
+      <p class="sub">Consulta la fuente correspondiente. Esta página resume el recorrido, sin mantener una copia íntegra de las normas.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Pregunta</th><th scope="col">Fuente de verdad</th></tr></thead>
+        <tbody>
+          <tr><td>¿Qué movimiento merece existir y cómo se mide su éxito?</td><td><a href="../../src/animations-expert/SKILL.md">SKILL.md</a> · Fase A: los tres filtros.</td></tr>
+          <tr><td>¿Qué mueve primero, qué responde después y con qué curva?</td><td><a href="../../src/animations-expert/SKILL.md">SKILL.md</a> · Fase B y tabla de motor; <a href="../../src/animations-expert/references/composition.md">composition.md</a>.</td></tr>
+          <tr><td>¿Cómo se implementa FLIP, split &amp; stagger, scroll o una rejilla 3D?</td><td><a href="../../src/animations-expert/references/techniques.md">techniques.md</a> · Recetas con alternativa reduce.</td></tr>
+          <tr><td>¿Qué permite declarar el cierre y qué queda pendiente?</td><td><a href="../../src/animations-expert/references/gates.md">gates.md</a> · Puertas A1–A6 y P1–P5, evidencia de render.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><p><strong>Si hay discrepancia, manda el paquete.</strong> El contrato y sus referencias determinan el comportamiento, no esta presentación.</p></div>
+    </section>
+    <section id="preguntas" class="section">
+      <div class="section-head"><span class="section-num">5</span><h2 class="title">Preguntas cortas</h2></div>
+      <p class="sub">Límites prácticos antes del primer encargo.</p>
+      <div class="qa"><h3>¿Añade una librería de animación?</h3><p>No. CSS, DOM y WAAPI primero. GSAP solo si el proyecto ya lo trae: nunca se introduce una dependencia por animar.</p></div>
+      <div class="qa"><h3>¿La animación salva una composición débil?</h3><p>No. La calidad estática es de <code>web-interface-visual-design</code>; el movimiento añade, no repara.</p></div>
+      <div class="qa"><h3>¿Una captura demuestra la transición?</h3><p>No. La trayectoria se observa en vivo o queda declarada como pendiente; una captura solo referencia un estado.</p></div>
+      <div class="qa"><h3>¿La página oculta contenido hasta terminar la coreografía?</h3><p>No. Con <code>prefers-reduced-motion</code> activado nada se desplaza, gira ni se apiña, y lo esencial nunca se transmite solo por movimiento.</p></div>
+      <div class="qa"><h3>¿Está demostrada la calidad de sus recetas?</h3><p>Esta documentación no lo demuestra graphicalmente: las recetas se sostienen en las referencias citadas y el criterio de cierre lo fija el render observado de cada encargo.</p></div>
+    </section>
+    <section id="diagramas" class="section">
+      <div class="section-head"><span class="section-num">6</span><h2 class="title">Los diagramas</h2></div>
+      <p class="sub">Dos vistas complementarias del contrato: el recorrido de trabajo y la relación entre el paquete, el stack y las puertas.</p>
+      <div class="grid cols-2">
+        <a class="card card-link" href="flujo-de-trabajo.html"><h3>Flujo de trabajo</h3><p>De la intención y la coreografía al mínimo implementado, las puertas de accesibilidad y rendimiento, el render observado y el cierre con límites.</p><span class="go">Abrir el diagrama →</span></a>
+        <a class="card card-link" href="arquitectura.html"><h3>Arquitectura</h3><p>Cómo se relacionan el paquete, el stack del proyecto, las puertas, el render y las fronteras con el sistema de diseño y las skills vecinas.</p><span class="go">Abrir el diagrama →</span></a>
+      </div>
+      <div class="note"><p><strong>Documentación del repositorio.</strong> Los diagramas explican la skill; no son recursos que esta deba generar en cada encargo ni evidencia de su utilidad.</p></div>
+      <p class="sub">En pantallas pequeñas, la vista general reduce las etiquetas. Usa el buscador de nodos del visor para consultar su detalle, o amplía y desplaza el diagrama.</p>
+    </section>
+    <section id="verificacion" class="section">
+      <div class="section-head"><span class="section-num">7</span><h2 class="title">Cómo se verifica</h2></div>
+      <p class="sub">La puerta del repositorio comprueba el cromado, el catálogo y los enlaces de esta página.</p>
+
+      <div class="code"><pre><code class="language-bash">python3 scripts/check-repo.py</code></pre></div>
+
+      <p>La comprobación confirma que la página existe, lleva <code>data-skill="animations-expert"</code>, enlaza la hoja común y está enlazada desde el catálogo. No evalúa el resultado renderizado: la coreografía se juzga en el navegador, con y sin movimiento reducido.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span><code>docs/animations-expert/</code> · skill <code>animations-expert</code> · documento en español</span>
+  <span><a href="../index.html">Catálogo</a> · <a href="../../src/animations-expert/SKILL.md">SKILL.md</a> · <a href="flujo-de-trabajo.html">Flujo</a> · <a href="arquitectura.html">Arquitectura</a> · <a href="#top">Volver arriba</a></span>
+  <span>Página estática: no envía datos ni carga recursos externos</span>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+</a>
+
+<script src="../assets/site.js"></script>
+
+<script src="../assets/microlighter/microlighter-docs.js"></script>
+
+<script>
+// Coreografía de entrada del hero: título a máquina de escribir y lead leído
+// palabra a palabra, sobre la página ya visible (nada se oculta). Patrones
+// adaptados de TextCharacterAnimations v06/v15 de Codrops; alternativa reduce
+// en la hoja común. La revisión visual corresponde a la persona.
+(function () {
+  var motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches) return; // reduce: sin clavear, el HTML plano ya es el estado final
+
+  // 1) Título: máquina de escribir carácter a carácter con fantasma predictivo.
+  // El split recorre el h1 en orden DOM (texto, <br> y span anidado) para que el
+  // orden de tecleo coincide con el visual aunque el span acentuado no sea el
+  // último hijo, como en el patrón original.
+  var heading = document.getElementById('hero-title');
+  heading.setAttribute('aria-label', heading.textContent);
+  var letters = [];
+  function splitNode(node) {
+    if (node.nodeName === 'BR') { letters.push(null); return; }
+    if (node.nodeType !== Node.TEXT_NODE) {
+      Array.prototype.slice.call(node.childNodes).forEach(splitNode);
+      return;
+    }
+    var fragment = document.createDocumentFragment();
+    Array.from(node.textContent).forEach(function (char) {
+      if (/\s/.test(char)) { fragment.append(document.createTextNode(char)); letters.push(null); return; }
+      var letter = document.createElement('span');
+      letter.className = 'hero-char';
+      letter.textContent = char;
+      letters.push(letter);
+      fragment.append(letter);
+    });
+    node.replaceWith(fragment);
+  }
+  Array.prototype.slice.call(heading.childNodes).forEach(splitNode);
+  var ghost = document.createElement('span');
+  ghost.className = 'hero-ghost';
+  ghost.setAttribute('aria-hidden', 'true');
+  var index = 0, timer;
+  function finishTitle() {
+    clearTimeout(timer);
+    ghost.remove();
+    letters.forEach(function (letter) { if (letter) letter.classList.remove('pending', 'cursor'); });
+  }
+  function type() {
+    if (motion.matches) { finishTitle(); return; }
+    while (index < letters.length && !letters[index]) index++;
+    if (index === letters.length) { finishTitle(); return; }
+    var current = letters[index];
+    current.classList.remove('pending', 'cursor');
+    ghost.remove();
+    index++;
+    var next = letters[index];
+    if (next) {
+      next.classList.add('cursor');
+      // El fantasma predictivo cubre solo la palabra en curso: corta en el siguiente espacio.
+      var end = index;
+      while (end < letters.length && letters[end]) end++;
+      if (index > 0 && letters[index - 1]) {
+        ghost.textContent = letters.slice(index, end).map(function (l) { return l ? l.textContent : '\n'; }).join('');
+        next.append(ghost);
+      }
+    }
+    timer = setTimeout(type, next && ghost.isConnected ? 35 : 100);
+  }
+  letters.filter(Boolean).forEach(function (letter) { letter.classList.add('pending'); });
+  letters.find(Boolean)?.classList.add('cursor');
+  timer = setTimeout(type, 250);
+  motion.addEventListener('change', finishTitle, { once: true });
+
+  // 2) Lead: la lectura palabra a palabra con foco desplazándose.
+  // Se recorren los nodos hijos para conservar el <code> del texto.
+  var lead = document.getElementById('hero-lead');
+  var plain = lead.textContent;
+  lead.setAttribute('aria-label', plain);
+  var fragment = document.createDocumentFragment();
+  var words = [];
+  function wordFrom(textContent, mono) {
+    var word = document.createElement('span');
+    word.className = 'reader-word' + (mono ? ' reader-code' : '');
+    Array.from(textContent).forEach(function (char, i) {
+      var letter = document.createElement('span');
+      letter.className = 'reader-char';
+      letter.style.setProperty('--i', i);
+      letter.textContent = char;
+      word.append(letter);
+    });
+    words.push(word);
+    fragment.append(word);
+  }
+  Array.prototype.slice.call(lead.childNodes).forEach(function (node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { fragment.append(document.createTextNode(part)); return; }
+        wordFrom(part, false);
+      });
+      return;
+    }
+    if (node.nodeType === Node.ELEMENT_NODE) wordFrom(node.textContent, true); // <code>: una palabra entera, con su tipografía
+  });
+  var focus = document.createElement('span');
+  focus.className = 'reader-focus';
+  focus.setAttribute('aria-hidden', 'true');
+  fragment.append(focus);
+  lead.replaceChildren(fragment);
+  var wordIndex = 0, leadTimer;
+  function finishLead() {
+    clearTimeout(leadTimer);
+    words.forEach(function (word) { word.classList.add('reading'); });
+    focus.remove();
+  }
+  function readWord() {
+    if (motion.matches || wordIndex === words.length) {
+      focus.style.opacity = '0';
+      leadTimer = setTimeout(finishLead, 200);
+      return;
+    }
+    var word = words[wordIndex++];
+    var bounds = word.getBoundingClientRect();
+    var parent = lead.getBoundingClientRect();
+    focus.style.transform = 'translate(' + (bounds.left - parent.left - 3) + 'px, ' + (bounds.top - parent.top - 2) + 'px)';
+    focus.style.width = (bounds.width + 6) + 'px';
+    focus.style.height = (bounds.height + 4) + 'px';
+    focus.style.opacity = '1';
+    word.classList.add('reading');
+    leadTimer = setTimeout(readWord, 55 + word.textContent.length * 8);
+  }
+  leadTimer = setTimeout(readWord, 250);
+  motion.addEventListener('change', finishLead, { once: true });
+})();
+</script>

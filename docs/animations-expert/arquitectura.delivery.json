@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e9d07254-3cfd-4557-b75b-74cd9b5e40eb",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/animations-expert/arquitectura.json",
+  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/animations-expert/arquitectura.html",
+  "specification": {
+    "sha256": "993a9afa8ea37f37303ff259e5922782f024af2109e97dcec8b8ce7a02707b44",
+    "bytes": 5728
+  },
+  "artifact": {
+    "sha256": "c1007f85162a13137a696bbb2154a39cf59e29f46c24a77cbeb59771b11ec1f1",
+    "bytes": 840596
+  }
+}
