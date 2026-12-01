@@ -99,6 +99,26 @@ Para compilar el servidor en un binario desplegable, consulta [ruta a la skill].
 ...
 ```
 
+# Flujo verificado para crear una skill en este repositorio
+
+La guía anterior dice cómo debe ser una skill; esta sección fija en qué orden se construye y con qué comprobación se cierra cada pieza. Nació de una sesión real en la que se creó `animations-expert`: los errores captados allí (diagramas olvidados hasta que la persona los avisó y enrutadores desalineados del contrato) son los que este orden evita. Se sigue de principio a fin en cada skill nueva; una edición de una skill existente recorre el mismo camino piezas a las que toque.
+
+## El orden y sus comprobaciones
+
+1. **Contrato** —`src/<skill>/SKILL.md` con metadatos completos (`name` igual a la carpeta, `description` de disparo con límites, `metadata.version` SemVer) y menos de 500 líneas. Las reglas densas van a `references/` planas que se cargan justo a tiempo; los scripts deterministas, a `scripts/`. Prosa en castellano.
+2. **Enrutador del repositorio** —`.skills/<skill>/SKILL.md`: metadatos idénticos al contrato (misma `description`) y una instrucción de leer `../../src/<skill>/SKILL.md`. El enrutador no copia reglas. *Comprobación: el frontmatter de contrato y enrutador difieren solo en nada.*
+3. **Enrutador global, si existe** —`~/.config/opencode/skills/<skill>/SKILL.md` (estado local de la máquina, no versionado): mismo cuerpo que el del repositorio con las rutas en absoluto y la página de `docs/` citada. Si existe y no se actualiza, el agente seguirá descubriendo la versión anterior. *Comprobación: cuerpos equivalentes salvo rutas.*
+4. **Página documental** —`docs/<skill>/index.html` replicando el cromado de una página existente (referencia recomendada: `docs/playwright-cli-usage/index.html`): `data-skill`, hoja común `../assets/site.css`, sin `<style>` inline, secciones completas (Qué hace, cuándo se activa, paquete, reglas, preguntas, diagramas, verificación) y **acento de la skill en `docs/assets/site.css` y en la tabla de acentos de `DESIGN.md`** —una página sin su acento definido se ve con el acento de otra.
+5. **Diagramas archify, en la misma vuelta que la página** —especificaciones `docs/<skill>/flujo-de-trabajo.json` y `docs/<skill>/arquitectura.json` copiando la forma de una vecina, entregados con `node archify/archify/bin/archify.mjs deliver workflow|architecture <spec> --quality showcase` (requiere el checkout local de `archify/` con el parche de `docs/archify-local-patch.md`), con su sección «Los diagramas» en la página, enlaces en el footer y fila en la sección Documentación de `README.md`. *Comprobación: 9/9 checks en cada `deliver` y `*.delivery.json` junto a cada HTML; sin recibos, `check-repo` fallará y la página quedará coja.*
+6. **Catálogo y registros** —tarjeta en `docs/index.html`, entrada completa en `README.md` (contrato y documentación), recuento de `PRODUCT.md` si declara cifras y entrada en `CHANGELOG.md` bajo su versión.
+7. **Índice de disco** —si el entorno usa `.atl/skill-registry.md`, se refresca con `gentle-ai skill-registry refresh --cwd <proyecto>` (la skill `skill-registry` es su contrato); es un índice generado y no se edita a mano.
+8. **Puerta completa** —toda la batería de la sección «Validación» del README, no solo `check-repo.py`. La página, el acento y los recuentos son lo que más se les escapa al gate del catálogo.
+9. **Git** —rama corta, commit único Conventional Commits (descripción en inglés, `Refs: sk-N` en el cuerpo), integración `--no-ff` y contención verificada; push solo con confirmación expresa.
+
+## Descripción en un único sitio
+
+La `description` del frontmatter de una skill vive tres veces —contrato, enrutador del repositorio, enrutador global— pero se redacta una vez: cualquier edición de la descripción llega a los tres ficheros en el mismo cambio. Si entre el enrutador y el contrato hay diferencia de disparo, el agente descubre mal y la skill no se carga. La regla de Contributing obliga a revisar el enrutador en el mismo cambio, pero solo alguien que repase los tres ficheros detecta una divergencia de redacción sin cambio de sustancia: por eso el paso 2 y el paso 3 llevan su comprobación de diff.
+
 # Guía de validación
 
 Como los LLM van a usar tus skills, la mejor forma que he identificado de asegurar que son útiles es hacerlo en colaboración con LLM.
