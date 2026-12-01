@@ -1,6 +1,8 @@
 ---
 name: web-interface-visual-design
-description: "Diseña, implementa y revisa interfaces web, composición, tipografía, color, jerarquía y presentación responsive; crea o revisa SVG, iconografía, infografías y diagramas visuales. Se activa al mejorar la estética de páginas, dashboards o aplicaciones y sus recursos gráficos. Respeta el sistema de diseño y exige inspección renderizada cuando sea posible. No se usa para backend, bases de datos, lógica de negocio ni pruebas sin componente visual."
+description: "Diseña, implementa y revisa la calidad visual y comunicativa de interfaces web, componentes, SVG, iconografía, infografías y diagramas. Se activa al diseñar o mejorar páginas, paneles, dashboards o aplicaciones; revisar composición, tipografía, color y jerarquía; crear o revisar SVG e iconos; explicar procesos visualmente; o corregir presentación responsive. Respeta la marca y el sistema de diseño existentes, no impone frameworks y exige inspeccionar el resultado renderizado cuando haya herramientas disponibles. No se usa para backend, bases de datos, lógica de negocio o pruebas puramente funcionales, ni sustituye arquitectura, seguridad o programación idiomática."
+metadata:
+  version: "0.5.0"
 ---
 
 # Enrutador de la skill de diseño visual web

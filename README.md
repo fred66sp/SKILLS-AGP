@@ -247,7 +247,7 @@ Contrato completo: [`src/design-system-architect/SKILL.md`](src/design-system-ar
 
 Documentación: [`docs/design-system-architect/index.html`](docs/design-system-architect/index.html), con diagramas de flujo de trabajo y arquitectura.
 
-Precedencia con `web-interface-visual-design`: esta skill define el sistema y su gobernanza; la de diseño visual materializa interfaces, componentes, SVG e infografías dentro del sistema aprobado y revisa el resultado renderizado. Si la tarea exige cambiar el sistema, la implementación se detiene y se sigue el flujo de gobernanza.
+Coordinación: esta skill define el sistema y su gobernanza; `web-interface-visual-design` materializa interfaces, componentes, SVG e infografías dentro del sistema aprobado y revisa el resultado renderizado; `animations-expert` posee la coreografía, las curvas y las técnicas de movimiento, y consume los tokens que aquí se definen. Cada skill se activa por su encargo, sin exigir las otras, y cuando intervienen juntas el cierre comparte render, responsive y teclado, más movimiento reducido cuando el encargo incluye movimiento. Si la tarea exige cambiar el sistema, la implementación se detiene y se sigue el flujo de gobernanza.
 
 ### `web-interface-visual-design`
 
@@ -257,7 +257,7 @@ Contrato completo: [`src/web-interface-visual-design/SKILL.md`](src/web-interfac
 
 Documentación: [`docs/web-interface-visual-design/index.html`](docs/web-interface-visual-design/index.html), con diagramas de flujo de trabajo y arquitectura, y la galería de las diez plantillas premium.
 
-La calidad visual pertenece a esta skill; arquitectura, lenguaje, lógica de negocio, seguridad y pruebas funcionales conservan sus contratos especializados. En una revisión sin autorización de cambios, solo informa de hallazgos. El sistema visual que consume pertenece a `design-system-architect`.
+La calidad visual pertenece a esta skill; arquitectura, lenguaje, lógica de negocio, seguridad y pruebas funcionales conservan sus contratos especializados. En una revisión sin autorización de cambios, solo informa de hallazgos. El sistema visual que consume pertenece a `design-system-architect`. Se activa por su encargo, sin exigir las otras dos: traspasa el movimiento a `animations-expert` y los cambios de sistema a `design-system-architect`; cuando intervienen juntas, el cierre exige render, responsive y teclado, más movimiento reducido solo si el encargo incluye movimiento, con evidencia de cada dueño.
 
 ### `animations-expert`
 
@@ -267,7 +267,7 @@ Contrato completo: [`src/animations-expert/SKILL.md`](src/animations-expert/SKIL
 
 Documentación: [`docs/animations-expert/index.html`](docs/animations-expert/index.html), con diagramas de flujo de trabajo y arquitectura.
 
-Precedencia: la calidad estática y la composición son de `web-interface-visual-design`; el sistema de diseño y sus tokens de movimiento, de `design-system-architect`; el estilo del JavaScript que programa la animación, de `javascript-idiomatic-style`; y la inspección renderizada con navegador, de `playwright-cli-usage`.
+Coordinación: la calidad estática y la composición son de `web-interface-visual-design`; el sistema de diseño y sus tokens de movimiento, de `design-system-architect`; el estilo del JavaScript que programa la animación, de `javascript-idiomatic-style`; y la inspección renderizada con navegador, de `playwright-cli-usage`. Se activa por su encargo, sin exigir las otras dos: devuelve a cada dueño el hueco que encuentre, y cuando intervienen juntas el cierre comparte render, responsive, teclado y movimiento reducido.
 
 ### `frontend-architecture-boundaries`
 

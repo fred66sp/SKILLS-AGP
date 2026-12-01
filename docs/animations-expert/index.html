@@ -159,6 +159,7 @@
       <div class="section-head"><span class="section-num">5</span><h2 class="title">Preguntas cortas</h2></div>
       <p class="sub">Límites prácticos antes del primer encargo.</p>
       <div class="qa"><h3>¿Añade una librería de animación?</h3><p>No. CSS, DOM y WAAPI primero. GSAP solo si el proyecto ya lo trae: nunca se introduce una dependencia por animar.</p></div>
+      <div class="qa"><h3>¿Exige sistema de diseño y revisión visual?</h3><p>No. Se activa por su encargo. Si falta un token de duración o aceleración lo devuelve a <code>design-system-architect</code>; si el problema es composición o color, a <code>web-interface-visual-design</code>; el traspaso puede volver sin cerrar el encargo.</p></div>
       <div class="qa"><h3>¿La animación salva una composición débil?</h3><p>No. La calidad estática es de <code>web-interface-visual-design</code>; el movimiento añade, no repara.</p></div>
       <div class="qa"><h3>¿Una captura demuestra la transición?</h3><p>No. La trayectoria se observa en vivo o queda declarada como pendiente; una captura solo referencia un estado.</p></div>
       <div class="qa"><h3>¿La página oculta contenido hasta terminar la coreografía?</h3><p>No. Con <code>prefers-reduced-motion</code> activado nada se desplaza, gira ni se apiña, y lo esencial nunca se transmite solo por movimiento.</p></div>

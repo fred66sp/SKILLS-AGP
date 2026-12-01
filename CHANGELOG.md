@@ -16,6 +16,8 @@ Las categorías —Añadido, Corregido, Modificado— vienen de [Keep a Changelo
 
 ### Modificado
 
+- Skills `design-system-architect` 0.3.0, `web-interface-visual-design` 0.5.0 y `animations-expert` 1.1.0: coordinación entre las tres sin metaskill. Cada contrato se activa por su encargo sin exigir las otras dos; declara los traspasos sistema → diseño, diseño → animación, animación → sistema y animación → diseño, con vuelta permitida y sin cascada rígida; y, cuando intervienen juntas, fija un cierre conjunto con render, responsive y teclado, más movimiento reducido si el encargo incluye movimiento, con evidencia de cada dueño, sin duplicar métodos ni alterar autorizaciones. Enrutadores y documentación sincronizados. (sk-68.)
+
 - Skill `agent-continuity` retirada del repositorio: ACM es autodescriptiva con el adaptador AIF del proyecto `database-virtual-filesystem` (`examples/agent-continuity`) y las instrucciones de agente viven en el bloque de su `AGENTS.md`; entonces se retiraron el paquete, la copia instalada, la documentación generada, la tarjeta del catálogo y el enrutador, y ahora las dos líneas de acento que quedaban en `docs/assets/site.css`. Recuperable por el historial de Git. (tk-58, sk-65.)
 
 - `PRODUCT.md`: las cifras del contexto se contrastan con el repositorio. Las skills propias en `src/` pasan a 23, y el número de suites de la puerta local deja de escribirse para que no caduque. (sk-65.)

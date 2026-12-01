@@ -2,7 +2,7 @@
 name: web-interface-visual-design
 description: "Diseña, implementa y revisa la calidad visual y comunicativa de interfaces web, componentes, SVG, iconografía, infografías y diagramas. Se activa al diseñar o mejorar páginas, paneles, dashboards o aplicaciones; revisar composición, tipografía, color y jerarquía; crear o revisar SVG e iconos; explicar procesos visualmente; o corregir presentación responsive. Respeta la marca y el sistema de diseño existentes, no impone frameworks y exige inspeccionar el resultado renderizado cuando haya herramientas disponibles. No se usa para backend, bases de datos, lógica de negocio o pruebas puramente funcionales, ni sustituye arquitectura, seguridad o programación idiomática."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Diseño visual de interfaces web
@@ -15,6 +15,13 @@ Produce una interfaz que comunique mejor, no más decoración. La fuente de verd
 - Conserva marca, tokens, componentes, contenido y comportamiento válidos. No introduce una identidad nueva ni un rediseño fuera del alcance sin autorización.
 - Trabaja sobre el stack presente: HTML/CSS, HTMX, Alpine.js, React, Vue, Svelte u otro. Delega arquitectura, lenguaje, lógica, seguridad y pruebas funcionales a sus contratos especializados; una captura no los sustituye.
 - No inventa métricas, datos, relaciones, identidad de marca ni derechos de uso de recursos. Distingue contenido real, muestras proporcionadas y decisiones propuestas.
+
+## Coordinación con las skills vecinas
+
+- Se activa por su encargo aunque solo haya composición, recursos o revisión visual; no exige que `design-system-architect` ni `animations-expert` participen.
+- Traspasa a `animations-expert` el movimiento, las transiciones y las microinteracciones: define la intención y el resultado que ve el lector, no la coreografía ni las curvas. Traspasa a `design-system-architect` cualquier cambio de identidad, tokens, contrato de componentes o gobernanza; no lo modifica para hacer pasar la implementación.
+- Los traspasos pueden volver en cualquier orden: el sistema fija valores, este contrato los materializa y el movimiento los consume, y cualquiera devuelve al anterior un hallazgo sin cerrar el encargo. No es una cascada rígida ni un requisito de tres pasos.
+- Si interviene más de una skill, el cierre es conjunto: render inspeccionado, responsive y teclado con la evidencia de su dueño, y movimiento reducido solo cuando el encargo incluya movimiento. No se impone animación ni comprobación de movimiento a un encargo que no la tiene. Este contrato aporta los tres primeros; no repite el método de los otros.
 
 ## Procedimiento operativo
 
