@@ -95,6 +95,8 @@
 :root[data-skill="db-ai"][data-theme="dark"] {--accent: #5eead4;--accent-2: #2dd4bf;--accent-3: #93c5fd;--accent-soft: rgba(94, 234, 212, .14)}
 :root[data-skill="animations-expert"] {--accent: #be185d;--accent-2: #0ea5e9;--accent-3: #d97706;--accent-soft: rgba(190, 24, 93, .10)}
 :root[data-skill="animations-expert"][data-theme="dark"] {--accent: #fb7185;--accent-2: #60a5fa;--accent-3: #fbbf24;--accent-soft: rgba(251, 113, 133, .14)}
+:root[data-skill="controlled-technical-spanish"] {--accent: #0d9488;--accent-2: #2563eb;--accent-3: #0f766e;--accent-soft: rgba(13, 148, 136, .10)}
+:root[data-skill="controlled-technical-spanish"][data-theme="dark"] {--accent: #5eead4;--accent-2: #60a5fa;--accent-3: #2dd4bf;--accent-soft: rgba(94, 234, 212, .14)}
 
 /* Coreografía de entrada del hero de animations-expert: split del h1 (autocompletado) y lectura del lead (screen reader), solo esa página y sin ocultar el resto. */
 .hero .hero-char {position: relative; color: inherit}

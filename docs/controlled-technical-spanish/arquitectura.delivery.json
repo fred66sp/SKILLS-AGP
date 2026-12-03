@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9808a2c2-4d12-4146-9bbd-3da8b65f9ba2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/controlled-technical-spanish/arquitectura.json",
+  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/controlled-technical-spanish/arquitectura.html",
+  "specification": {
+    "sha256": "2113d62e340fd08f002022b441d37021f9b958909b04e7878b9998372a356339",
+    "bytes": 5405
+  },
+  "artifact": {
+    "sha256": "50c49f0451bd3c978917c2aa467c2354de81ef7882f6dc1ab541df7c0064368c",
+    "bytes": 830684
+  }
+}

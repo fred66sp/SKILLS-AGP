@@ -175,6 +175,7 @@ El acento de cada skill vive en `docs/assets/site.css`, en un bloque `:root[data
 | `animations-expert` | #be185d | #0ea5e9 |
 | `adr-software` | #92400e | #d97706 |
 | `best-practices-create-skills` | #0f766e | #2563eb |
+| `controlled-technical-spanish` | #0d9488 | #2563eb |
 | `db-ai` | #0f766e | #0d9488 |
 | `design-system-architect` | #6d28d9 | #2563eb |
 | `document-management-software` | #1e40af | #0ea5e9 |

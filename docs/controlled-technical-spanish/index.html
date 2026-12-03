@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-skill="controlled-technical-spanish">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Entrada a la skill controlled-technical-spanish: qué posee del texto técnico en español, cuándo se activa, cómo se eligen los dos modos, qué reglas se aplican y cómo se comprueba. Las reglas completas están en SKILL.md y sus referencias, no copiadas aquí.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Cpath d='M8 9h16M8 15h11M8 21h14' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M22 18l3 3-7 7-3 .5.5-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<title>controlled-technical-spanish · precisión con fidelidad</title>
+<script>
+(function () {
+  var skill = document.documentElement.getAttribute("data-skill") || "skills";
+  try {
+    var p = JSON.parse(localStorage.getItem(skill + ":prefs") || "{}");
+    var t = p.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/microlighter/microlighter-docs.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" role="presentation"><rect width="32" height="32" fill="#0d9488"></rect><path d="M8 9h16M8 15h11M8 21h14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"></path><path d="M22 18l3 3-7 7-3 .5.5-3z" fill="#ffffff"></path></svg></span>
+    <span class="brand-name">controlled-technical-spanish<small>precisión con fidelidad</small></span>
+  </a>
+  <span class="topbar-spacer"></span>
+  <a class="icon-btn catalog-btn" href="../index.html" aria-label="Volver al catálogo" title="Volver al catálogo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"></path></svg>
+    <span>Catálogo</span>
+  </a>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema oscuro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    <span>Tema</span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="pill"><span class="dot" aria-hidden="true"></span>español técnico · modalidad · fidelidad</span>
+    <h1>Un texto técnico que se lee para <span class="grad">actuar</span></h1>
+    <p class="lead">La skill <code>controlled-technical-spanish</code> escribe, revisa y desambigua textos técnicos en español sin tocar su significado. Controla la modalidad, el alcance de las negaciones y la fidelidad semántica; no decide requisitos, no inventa umbrales y no sustituye a un revisor humano.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#que-hace">Qué hace</a>
+      <a class="btn btn-ghost" href="#cuando">Cuándo se activa</a>
+      <a class="btn btn-ghost" href="#reglas">El sistema de reglas</a>
+      <a class="btn btn-ghost" href="#modos">Los dos modos</a>
+      <a class="btn btn-ghost" href="#diagramas">Los diagramas</a>
+      <a class="btn btn-ghost" href="#verificacion">Verificación</a>
+      <a class="btn btn-ghost" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"></path></svg>
+        Volver al catálogo
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice de la página">
+    <h2>En esta página</h2>
+    <a href="#que-hace">1. Qué hace</a>
+    <a href="#cuando">2. Cuándo se activa</a>
+    <a href="#paquete">3. Qué contiene el paquete</a>
+    <a href="#reglas">4. El sistema de reglas</a>
+    <a href="#modos">5. Los dos modos</a>
+    <a href="#preguntas">6. Preguntas cortas</a>
+    <a href="#diagramas">7. Los diagramas</a>
+    <a href="#verificacion">8. Verificación</a>
+    <div class="toc-extra"><a href="../index.html">Volver al catálogo</a></div>
+  </nav>
+
+  <main id="contenido">
+    <section id="que-hace" class="section">
+      <div class="section-head"><span class="section-num">1</span><h2 class="title">Qué hace</h2></div>
+      <p class="sub">Mejora la forma del texto técnico —precisión léxica, estructura, modalidad, alcance lógico y organización— sin alterar los hechos, las decisiones ni los requisitos. La fidelidad semántica es una restricción dura, no una preferencia.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situación</th><th>Qué hace la skill</th></tr></thead>
+          <tbody>
+            <tr><td>Un requisito admite dos lecturas operativas.</td><td>Detecta la ambigüedad, aplica la regla y reescribe solo lo necesario; si exige criterio del autor, no la resuelve.</td></tr>
+            <tr><td>Una instrucción mezcla permiso, capacidad y posibilidad.</td><td>Separa la modalidad con la tabla de <code>references/terminologia.md</code> y conserva el actor y las condiciones.</td></tr>
+            <tr><td>Un contrato entre agentes deja quién actúa sin nombrar.</td><td>Explicita el agente y la acción, o marca el hueco si el documento no lo fija.</td></tr>
+            <tr><td>Una negación puede alcanzar a más de lo que se pretendía.</td><td>Acota su alcance y contrasta que la reescritura no cambie lo prohibido ni lo obligado.</td></tr>
+            <tr><td>El texto ya cumple su función.</td><td>Lo entrega sin cambios y explica qué criterios cumple. Reescribir para justificar la intervención es un defecto.</td></tr>
+            <tr><td>El encargo mezcla rediseñar el contenido con redactarlo.</td><td>Separa las operaciones: primero se acuerda el contenido, después se edita la forma.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Precedencia declarada.</strong> Esta skill posee la precisión, la modalidad y la fidelidad semántica del texto técnico en español —requisitos, contratos, criterios de aceptación, instrucciones entre agentes—. <code>document-redactor</code> posee la prosa, la voz, el ritmo y los tics de IA; <code>document-management-software</code> decide qué artefactos existen y qué afirmación está respaldada. En un texto técnico entre agentes gana la primera; en prosa documental con voz, la segunda; si ambas aplican, primero el contrato de la skill de la materia y después el ajuste fino de prosa donde toque.</p>
+      </div>
+    </section>
+
+    <section id="cuando" class="section">
+      <div class="section-head"><span class="section-num">2</span><h2 class="title">Cuándo se activa</h2></div>
+      <p class="sub">La descripción incluye disparadores y exclusiones. Estos son los encargos que activan la skill y los que pertenecen a otra.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Se activa</h3>
+          <ul class="tight">
+            <li>Prompts, <code>AGENTS.md</code> y <code>SKILL.md</code>.</li>
+            <li>Requisitos funcionales y no funcionales.</li>
+            <li>Criterios de aceptación y contratos de herramientas.</li>
+            <li>Procedimientos e instrucciones entre agentes.</li>
+            <li>Mensajes de error e informes de ejecución y verificación.</li>
+            <li>Documentación técnica y decisiones de arquitectura.</li>
+            <li>Auditoría o comparación de un texto ya escrito.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>No se activa</h3>
+          <ul class="tight">
+            <li>Textos literarios, creativos, publicitarios o persuasivos.</li>
+            <li>Corregir únicamente ortografía o estilo general.</li>
+            <li>Decidir qué requisitos debe tener un sistema o qué arquitectura es correcta.</li>
+            <li>Traducir: controla la redacción en español, no la traducción.</li>
+            <li>Sustituir al revisor humano o certificar interpretación única.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="paquete" class="section">
+      <div class="section-head"><span class="section-num">3</span><h2 class="title">Qué contiene el paquete</h2></div>
+      <p class="sub">Un contrato y tres recursos de carga justo a tiempo. Nada de documentos humanos dentro del paquete.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ruta</th><th>Qué aporta</th></tr></thead>
+          <tbody>
+            <tr><td><code>SKILL.md</code></td><td>Propósito y límites, los dos modos, el flujo de ocho pasos, las quince invariantes, las paradas, los formatos de entrega y el anexo de ambigüedades.</td></tr>
+            <tr><td><code>references/reglas.md</code></td><td>Catálogo de 29 reglas con identificador estable por dominio —<code>L</code>, <code>S</code>, <code>O</code>, <code>I</code> y <code>D</code>—, con ámbito, ejemplos y fuente. Se abre en el paso 4 y se consulta por identificador en los pasos 6 y 7.</td></tr>
+            <tr><td><code>references/terminologia.md</code></td><td>Tabla de modalidad, formas ambiguas que se evitan, reglas de reemplazo y casos que exigen decisión del autor. Se abre cuando el texto contiene obligaciones, permisos, prohibiciones, recomendaciones, capacidades o probabilidades.</td></tr>
+            <tr><td><code>examples/antes-despues.md</code></td><td>Doce casos prácticos, incluidos los negativos, con reglas aplicadas y nota de conservación semántica. Se abre para calibrar el nivel de intervención o resolver un caso dudoso por analogía.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reglas" class="section">
+      <div class="section-head"><span class="section-num">4</span><h2 class="title">El sistema de reglas</h2></div>
+      <p class="sub">Las 29 reglas se agrupan en cinco dominios con prefijo estable. El identificador permite nombrar cada intervención y contrastarla; no es un analizador.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Prefijo</th><th>Dominio</th><th>Qué cubre</th></tr></thead>
+          <tbody>
+            <tr><td><code>L</code></td><td>Léxico</td><td>Precisión y estabilidad de las palabras: un término por concepto, verbos concretos, vaguedad con referente.</td></tr>
+            <tr><td><code>S</code></td><td>Sintáctico</td><td>Estructura de la oración y alcance de sus elementos: agente explícito, condición antes de la acción, orden de ejecución.</td></tr>
+            <tr><td><code>O</code></td><td>Lógico-operativo</td><td>Condiciones, modalidad, cuantificadores y contradicciones.</td></tr>
+            <tr><td><code>I</code></td><td>Informativo</td><td>Lo que el texto da por sabido o afirma sin decirlo.</td></tr>
+            <tr><td><code>D</code></td><td>Documental</td><td>Organización, enumeraciones y referencias.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>La modalidad es el punto donde más lecturas divergen. La tabla de <code>references/terminologia.md</code> decide qué forma usar cuando la modalidad tiene consecuencias operativas:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concepto</th><th>Forma recomendada</th><th>Forma ambigua que se evita</th></tr></thead>
+          <tbody>
+            <tr><td>Obligación</td><td><code>debe</code> + infinitivo; <code>es obligatorio</code></td><td><code>debería</code>, <code>tiene que</code>, <code>ha de</code></td></tr>
+            <tr><td>Prohibición</td><td><code>tiene prohibido</code> + infinitivo; <code>está prohibido</code></td><td><code>no debe</code>, <code>no puede</code></td></tr>
+            <tr><td>Permiso o facultad</td><td><code>tiene permiso para</code>; <code>está autorizado a</code></td><td><code>podrá</code>, <code>puede</code> aislado</td></tr>
+            <tr><td>Recomendación</td><td><code>se recomienda</code>; <code>conviene</code></td><td><code>debería</code>, <code>es deseable</code></td></tr>
+            <tr><td>Capacidad</td><td><code>tiene capacidad para</code>; <code>es capaz de</code></td><td><code>puede</code> aislado, <code>es posible</code></td></tr>
+            <tr><td>Posibilidad</td><td><code>es posible que</code> + subjuntivo</td><td><code>puede</code> aislado, <code>podría</code> sin complemento</td></tr>
+            <tr><td>Probabilidad</td><td><code>es probable que</code> + subjuntivo</td><td><code>debe de</code> + infinitivo</td></tr>
+            <tr><td>Necesidad lógica</td><td><code>es condición necesaria para</code>; <code>requiere</code></td><td><code>es necesario</code> aislado</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Si el contexto no decide, no se elige.</strong> <code>no debe X</code>, <code>podrá X</code>, <code>puede X</code> o <code>es necesario X</code> sin contexto suficiente se entregan con el hueco marcado y la pregunta mínima del anexo. No se rellena con plazos, umbrales ni lecturas «más probables».</p>
+      </div>
+    </section>
+
+    <section id="modos" class="section">
+      <div class="section-head"><span class="section-num">5</span><h2 class="title">Los dos modos</h2></div>
+      <p class="sub">La diferencia está en cuánta explicitud se exige, no en cuánta verdad se conserva. Ante un texto híbrido, el modo se decide por fragmento y se declara en la entrega.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Estricto</th><th>Flexible</th></tr></thead>
+          <tbody>
+            <tr><td>Cuándo</td><td>Instrucciones operativas, requisitos, criterios de aceptación, contratos, procedimientos, prompts y comunicación entre agentes.</td><td>Documentación, README, ADR, informes, guías y descripciones técnicas.</td></tr>
+            <tr><td>Consecuencia del error</td><td>Una interpretación incorrecta cambia lo que se ejecuta, se aprueba o se verifica.</td><td>Obliga a releer, pero no cambia una acción.</td></tr>
+            <tr><td>Prioriza</td><td>Actor inequívoco, acciones concretas, condiciones explícitas, terminología estable, modalidad diferenciada y resultado esperado.</td><td>Claridad, precisión, consistencia y legibilidad sin perder la riqueza del español.</td></tr>
+            <tr><td>Qué no hace</td><td>No telegrafía, no elimina matices, no convierte prosa en pseudocódigo.</td><td>No aplasta el ritmo, no impone frases mínimas, no produce texto artificial.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Los formatos de entrega son tres: <strong>reescritura</strong> (texto corregido sin preámbulos), <strong>auditoría</strong> (no modifica el texto; por fragmento, regla, problema y propuesta) y <strong>comparación</strong> (original y propuesta enfrentados). Cualquiera de ellos añade, si queda alguna, el anexo de ambigüedades clasificadas en resoluble por redacción, resoluble por contexto o pendiente de decisión del autor.</p>
+    </section>
+
+    <section id="preguntas" class="section">
+      <div class="section-head"><span class="section-num">6</span><h2 class="title">Preguntas cortas</h2></div>
+      <p class="sub">Lo que se pregunta antes de usar la skill por primera vez.</p>
+
+      <div class="qa"><h3>¿Puede cambiar el significado para que suene mejor?</h3><p>No. La fidelidad semántica es una restricción dura: no añade requisitos, no elimina restricciones, no convierte permisos en obligaciones ni resuelve decisiones del autor.</p></div>
+      <div class="qa"><h3>¿Qué diferencia hay con <code>document-redactor</code>?</h3><p>Esta posee la precisión, la modalidad y la fidelidad del texto técnico; <code>document-redactor</code> posee la prosa, la voz y el ritmo. En texto técnico entre agentes manda esta; en prosa documental con voz, la otra; si ambas aplican, primero la skill de la materia y después el ajuste de prosa.</p></div>
+      <div class="qa"><h3>¿Qué hace si encuentra una ambigüedad que depende del autor?</h3><p>No la resuelve. Deja el hueco marcado y formula la pregunta mínima con la consecuencia de cada opción, clasificada como decisión pendiente.</p></div>
+      <div class="qa"><h3>¿Reescribe siempre?</h3><p>No. Si el texto cumple su función, lo entrega sin cambios y explica por qué. Reescribir para justificar la intervención es un defecto, no una mejora.</p></div>
+      <div class="qa"><h3>¿Sirve para traducir o para textos legales?</h3><p>No traduce salvo encargo explícito. Un texto legal, normativo o certificado se edita solo en forma; si cambia su alcance jurídico, se entrega como propuesta.</p></div>
+    </section>
+
+    <section id="diagramas" class="section">
+      <div class="section-head"><span class="section-num">7</span><h2 class="title">Los diagramas</h2><span class="chip-repo">de este repositorio</span></div>
+      <p class="sub">El recorrido del encargo y la arquitectura del paquete. Dos vistas del mismo contrato, generadas desde su especificación y con recibo de entrega.</p>
+
+      <div class="grid cols-2">
+        <a class="card card-link" href="flujo-de-trabajo.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v5H4zM14 13h6v5h-6z"></path><path d="M10 8.5h2a2 2 0 0 1 2 2v5"></path></svg></div>
+          <h3>Flujo de trabajo</h3>
+          <p>Del encargo a la entrega: activar la skill, elegir modo, detectar, decidir el límite, reescribir, contrastar y entregar; con la rama de texto ya adecuado «sin cambios».</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+        <a class="card card-link" href="arquitectura.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></div>
+          <h3>Arquitectura</h3>
+          <p>El contrato, las referencias cargadas a demanda, los casos como calibración, la precedencia con las skills vecinas y la puerta de verificación.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+      </div>
+
+      <p>Cada diagrama se abre como página suelta. Se vuelve con el botón atrás o con el índice de arriba.</p>
+    </section>
+
+    <section id="verificacion" class="section">
+      <div class="section-head"><span class="section-num">8</span><h2 class="title">Verificación</h2></div>
+      <p class="sub">La puerta del repositorio comprueba la integración; los doce casos de <code>examples/antes-despues.md</code> calibran la intervención y se contrastan con las reglas que citan.</p>
+
+      <div class="code"><pre><code class="language-bash">python3 scripts/check-repo.py
+node archify/archify/bin/archify.mjs check docs/controlled-technical-spanish/flujo-de-trabajo.html --require-provenance
+node archify/archify/bin/archify.mjs check docs/controlled-technical-spanish/arquitectura.html --require-provenance</code></pre></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Comprobación</th><th>Qué demuestra</th></tr></thead>
+          <tbody>
+            <tr><td><code>scripts/check-repo.py</code></td><td>Que el contrato y el enrutador comparten metadatos, que la página existe con su acento y su enlace en el catálogo, que los enlaces resuelven y que los recibos de los diagramas coinciden con su especificación en LF.</td></tr>
+            <tr><td><code>examples/antes-despues.md</code></td><td>Que una intervención cita la regla aplicada y conserva el significado: cada caso declara el antes, el después y la nota de conservación semántica.</td></tr>
+            <tr><td><code>references/reglas.md</code></td><td>Que cada corrección se puede nombrar con un identificador estable de su dominio y contrastar con su ámbito y su fuente.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Límite declarado:</strong> una reescritura reduce ambigüedad; no garantiza interpretación única. Ninguna entrega lo afirma, y la skill no sustituye la aprobación del responsable del texto ni certifica el cumplimiento de una norma externa.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span><code>docs/controlled-technical-spanish/</code> · skill <code>controlled-technical-spanish</code> · documento en español</span>
+  <span><a href="../index.html">Catálogo</a> · <a href="#top">Volver arriba</a> · <a href="../../src/controlled-technical-spanish/SKILL.md">SKILL.md</a> · <a href="../../.skills/controlled-technical-spanish/SKILL.md">Enrutador</a> · <a href="flujo-de-trabajo.html">Flujo</a> · <a href="arquitectura.html">Arquitectura</a></span>
+  <span>Página estática: no envía datos ni carga recursos externos</span>
+  <span>Atribución: inspirada en <a href="https://github.com/danyuchn/asd-ste100-skill">danyuchn/asd-ste100-skill</a> (Dustin Yuchen Teng, 2026, MIT); principios públicos de ASD-STE100 Issue 9 (ASD/STEMG) citados como categorías, sin reproducir la norma.</span>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+</a>
+
+<script src="../assets/site.js"></script>
+
+
+<script src="../assets/microlighter/microlighter-docs.js"></script>
+</body>
+</html>

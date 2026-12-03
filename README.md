@@ -66,6 +66,16 @@ Contrato completo: [`src/document-redactor/SKILL.md`](src/document-redactor/SKIL
 
 Precedencia con las demás skills documentales: `document-management-software` decide qué artefactos existen, si siguen siendo ciertos y qué afirmación está respaldada; `prd-cartographer` y `adr-software` poseen la estructura de sus documentos. `document-redactor` posee solo la prosa. Para editar el texto de un PRD o un ADR se aplica primero el contrato de su skill y después el registro y la forma de esta.
 
+### `controlled-technical-spanish`
+
+Escribe, revisa y desambigua textos técnicos en español sin cambiar su significado. Controla la modalidad —obligación, prohibición, permiso, recomendación, capacidad y posibilidad—, el alcance de las negaciones y la fidelidad semántica con 25 reglas identificadas por dominio léxico, sintáctico, lógico-operativo, informativo y documental. Distingue el modo estricto, para requisitos, contratos, criterios de aceptación, procedimientos y comunicación entre agentes, del flexible, para documentación, README, ADR e informes; entrega en reescritura, auditoría o comparación, y deja en un anexo las ambigüedades que exigen decisión del autor en vez de inventarlas. No crea requisitos, no decide arquitectura y no sustituye al revisor humano.
+
+Contrato completo: [`src/controlled-technical-spanish/SKILL.md`](src/controlled-technical-spanish/SKILL.md).
+
+Documentación: [`docs/controlled-technical-spanish/index.html`](docs/controlled-technical-spanish/index.html), con diagramas de flujo de trabajo y arquitectura.
+
+Precedencia con las demás skills documentales: `controlled-technical-spanish` posee la precisión, la modalidad y la fidelidad semántica del texto técnico en español —requisitos, contratos, criterios de aceptación, instrucciones entre agentes—; `document-redactor` posee la prosa, la voz, el ritmo y los tics de IA. En un texto técnico entre agentes gana la primera; en prosa documental con voz, la segunda; si ambas aplican, primero el contrato de la skill de la materia y después el ajuste fino de prosa donde toque. `document-management-software` sigue decidiendo qué artefactos existen y qué afirmación está respaldada.
+
 ### `prd-cartographer`
 
 Convierte una idea, una investigación o un concepto de producto en un PRD verificable, o revisa uno existente sin convertirlo en una especificación técnica. Separa hecho, decisión aprobada, inferencia, hipótesis, propuesta y desconocido. Pide métricas con método de medida, alcance con exclusiones y criterios de aceptación observables, y entrega un estado de preparación explícito en vez de un documento que solo lo parece. Incluye el Universal Idea Model, una plantilla de PRD, una plantilla de cierre y una puerta de calidad.
@@ -318,6 +328,7 @@ Documentación: [`docs/skill-creator/index.html`](docs/skill-creator/index.html)
 | Enrutador | Fuente canónica |
 |---|---|
 | [`.skills/document-management-software/SKILL.md`](.skills/document-management-software/SKILL.md) | [`src/document-management-software/SKILL.md`](src/document-management-software/SKILL.md) |
+| [`.skills/controlled-technical-spanish/SKILL.md`](.skills/controlled-technical-spanish/SKILL.md) | [`src/controlled-technical-spanish/SKILL.md`](src/controlled-technical-spanish/SKILL.md) |
 | [`.skills/git-flow-management/SKILL.md`](.skills/git-flow-management/SKILL.md) | [`src/git-flow-management/SKILL.md`](src/git-flow-management/SKILL.md) |
 | [`.skills/prd-cartographer/SKILL.md`](.skills/prd-cartographer/SKILL.md) | [`src/prd-cartographer/SKILL.md`](src/prd-cartographer/SKILL.md) |
 | [`.skills/adr-software/SKILL.md`](.skills/adr-software/SKILL.md) | [`src/adr-software/SKILL.md`](src/adr-software/SKILL.md) |
@@ -417,6 +428,9 @@ Cada skill declara su versión independiente en `metadata.version`; el procedimi
 - `docs/document-management-software/index.html`: página principal de la skill `document-management-software`.
 - `docs/document-management-software/flujo-de-trabajo.html`: diagrama del flujo, del encargo al cierre verificado.
 - `docs/document-management-software/arquitectura.html`: diagrama del paquete, las puertas de la evidencia y la documentación que escribe.
+- `docs/controlled-technical-spanish/index.html`: página principal de la skill `controlled-technical-spanish`.
+- `docs/controlled-technical-spanish/flujo-de-trabajo.html`: diagrama del flujo, del encargo a la entrega con la rama «sin cambios».
+- `docs/controlled-technical-spanish/arquitectura.html`: diagrama del contrato, las referencias a demanda, la precedencia y la puerta.
 - `docs/prd-cartographer/index.html`: página principal de la skill `prd-cartographer`.
 - `docs/adr-software/index.html`: página principal de la skill `adr-software`.
 - `docs/adr-software/flujo-de-trabajo.html`: diagrama del flujo, del encargo al ADR revisado.
