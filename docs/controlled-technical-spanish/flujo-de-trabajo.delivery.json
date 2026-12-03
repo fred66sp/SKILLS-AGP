@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c8079063-ae02-4593-99f1-1af52cf3648c",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/controlled-technical-spanish/flujo-de-trabajo.json",
+  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/controlled-technical-spanish/flujo-de-trabajo.html",
+  "specification": {
+    "sha256": "5180d566a5b1910948b7d9b88ea168f0d2494cfe284d49e59e5f17ceca1b59a3",
+    "bytes": 7225
+  },
+  "artifact": {
+    "sha256": "eccbe1db763397efbcdaf8e77c63e9894f171280be9f2ca900c048e67082a6f7",
+    "bytes": 835124
+  }
+}

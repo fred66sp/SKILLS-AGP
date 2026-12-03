@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de la skill controlled-technical-spanish",
+    "subtitle": "El contrato, las referencias cargadas a demanda, los casos como calibración, la precedencia con las skills vecinas y la puerta de verificación del repositorio.",
+    "locale": "es",
+    "output": "docs/controlled-technical-spanish/arquitectura.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "persona",
+      "type": "external",
+      "label": "Persona o agente",
+      "sublabel": "texto que se lee para actuar",
+      "icon": "person",
+      "pos": [40, 80],
+      "size": [140, 64]
+    },
+    {
+      "id": "skill",
+      "type": "frontend",
+      "label": "SKILL.md",
+      "sublabel": "contrato: modos y flujo",
+      "pos": [260, 80],
+      "size": [150, 64]
+    },
+    {
+      "id": "reglas",
+      "type": "database",
+      "label": "reglas.md",
+      "sublabel": "25 reglas por dominio",
+      "tag": "se abre al detectar",
+      "pos": [500, 80],
+      "size": [150, 64]
+    },
+    {
+      "id": "terminologia",
+      "type": "database",
+      "label": "terminologia.md",
+      "sublabel": "modalidad y reemplazos",
+      "tag": "se abre con modalidad",
+      "pos": [740, 80],
+      "size": [150, 64]
+    },
+    {
+      "id": "examples",
+      "type": "backend",
+      "label": "antes-despues.md",
+      "sublabel": "doce casos de calibración",
+      "tag": "incluye negativos",
+      "pos": [980, 80],
+      "size": [150, 64]
+    },
+    {
+      "id": "redactor",
+      "type": "external",
+      "label": "document-redactor",
+      "sublabel": "prosa, voz y ritmo",
+      "tag": "precedencia declarada",
+      "pos": [500, 300],
+      "size": [150, 64]
+    },
+    {
+      "id": "docs",
+      "type": "external",
+      "label": "document-management-software",
+      "sublabel": "artefactos y certeza",
+      "tag": "fuera del contrato",
+      "pos": [740, 300],
+      "size": [190, 64]
+    },
+    {
+      "id": "check",
+      "type": "backend",
+      "label": "scripts/check-repo.py",
+      "sublabel": "puerta de integración",
+      "tag": "enlaces, recibos y LF",
+      "pos": [980, 300],
+      "size": [150, 64]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Paquete de la skill",
+      "wraps": ["skill", "reglas", "terminologia", "examples"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Skills vecinas",
+      "wraps": ["redactor", "docs"]
+    },
+    {
+      "kind": "region",
+      "label": "Puerta del repositorio",
+      "wraps": ["check"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "encarga",
+      "from": "persona",
+      "to": "skill",
+      "label": "encarga el texto técnico",
+      "variant": "emphasis"
+    },
+    {
+      "id": "consulta-reglas",
+      "from": "skill",
+      "to": "reglas",
+      "label": "consulta por identificador",
+      "variant": "dashed"
+    },
+    {
+      "id": "consulta-modalidad",
+      "from": "skill",
+      "to": "terminologia",
+      "label": "decide la modalidad",
+      "variant": "dashed"
+    },
+    {
+      "id": "calibra",
+      "from": "skill",
+      "to": "examples",
+      "label": "calibra la intervención",
+      "variant": "dashed"
+    },
+    {
+      "id": "precedencia-redactor",
+      "from": "skill",
+      "to": "redactor",
+      "label": "declara precedencia",
+      "variant": "dashed"
+    },
+    {
+      "id": "precedencia-docs",
+      "from": "skill",
+      "to": "docs",
+      "label": "declara precedencia",
+      "variant": "dashed"
+    },
+    {
+      "id": "contrasta",
+      "from": "examples",
+      "to": "check",
+      "label": "se contrasta en la puerta",
+      "variant": "dashed"
+    },
+    {
+      "id": "integra",
+      "from": "skill",
+      "to": "check",
+      "label": "pasa la integración"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "El paquete de la skill",
+      "items": [
+        "SKILL.md fija propósito, modos, flujo de ocho pasos, quince invariantes, paradas, formatos y anexo de ambigüedades",
+        "reglas.md aporta 25 reglas con identificador estable por dominio y se consulta en los pasos 6 y 7; terminologia.md fija la modalidad y los reemplazos",
+        "antes-despues.md calibra el nivel de intervención con doce casos, incluidos los negativos y las notas de conservación semántica"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Los límites",
+      "items": [
+        "La fidelidad semántica es una restricción dura: no se añaden requisitos ni se resuelven decisiones del autor",
+        "La skill posee la forma del texto técnico, no los hechos, las decisiones de producto ni los requisitos",
+        "Una reescritura reduce ambigüedad; no certifica interpretación única ni sustituye la aprobación del responsable"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Precedencia y puerta",
+      "items": [
+        "En texto técnico entre agentes gana esta skill; en prosa documental con voz gana document-redactor; document-management-software decide qué artefactos existen y qué afirmación está respaldada",
+        "Si ambas aplican, primero el contrato de la skill de la materia y después el ajuste fino de prosa donde toque",
+        "check-repo.py comprueba metadatos, página, enlaces y recibos; los doce casos se contrastan con las reglas que citan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo de trabajo de la skill controlled-technical-spanish",
+    "subtitle": "Del encargo a la entrega: situar el texto, elegir modo, detectar con reglas, separar lo resoluble de lo que exige al autor, reescribir lo necesario y contrastar la fidelidad semántica.",
+    "locale": "es",
+    "output": "docs/controlled-technical-spanish/flujo-de-trabajo.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "encargo",
+      "label": "Encargo y modo"
+    },
+    {
+      "id": "analisis",
+      "label": "Análisis y límite"
+    },
+    {
+      "id": "reescritura",
+      "label": "Reescritura"
+    },
+    {
+      "id": "control",
+      "label": "Parada y entrega",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "situar",
+      "label": "Situar",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "elegir",
+      "label": "Elegir modo",
+      "fromCol": 1,
+      "toCol": 1
+    },
+    {
+      "id": "detectar",
+      "label": "Detectar",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "reescribir",
+      "label": "Reescribir",
+      "fromCol": 4,
+      "toCol": 4
+    },
+    {
+      "id": "entregar",
+      "label": "Entregar",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "groups": [
+    {
+      "id": "modo",
+      "label": "Propósito y modo",
+      "lane": "analisis",
+      "fromCol": 1,
+      "toCol": 1
+    },
+    {
+      "id": "alcance",
+      "label": "Regla y límite",
+      "lane": "analisis",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    }
+  ],
+  "mainPath": [
+    "encargo",
+    "activacion",
+    "modo",
+    "detectar",
+    "limite",
+    "reescribir",
+    "contrastar",
+    "entrega"
+  ],
+  "nodes": [
+    {
+      "id": "encargo",
+      "lane": "encargo",
+      "col": 0,
+      "type": "external",
+      "label": "Encargo",
+      "sublabel": "texto, destinatario y consecuencia",
+      "tag": "leer para actuar",
+      "icon": "start"
+    },
+    {
+      "id": "activacion",
+      "lane": "encargo",
+      "col": 1,
+      "type": "external",
+      "label": "Skill activada",
+      "sublabel": "texto técnico en español",
+      "tag": "no para prosa creativa"
+    },
+    {
+      "id": "modo",
+      "lane": "analisis",
+      "col": 1,
+      "type": "backend",
+      "label": "Modo declarado",
+      "sublabel": "estricto o flexible",
+      "tag": "por fragmento si es híbrido"
+    },
+    {
+      "id": "detectar",
+      "lane": "analisis",
+      "col": 2,
+      "type": "backend",
+      "label": "Reglas detectadas",
+      "sublabel": "L, S, O, I y D",
+      "tag": "anotar sin corregir"
+    },
+    {
+      "id": "limite",
+      "lane": "analisis",
+      "col": 3,
+      "type": "security",
+      "label": "Límite decidido",
+      "sublabel": "forma frente a significado",
+      "tag": "la fidelidad es dura"
+    },
+    {
+      "id": "parada",
+      "lane": "control",
+      "col": 3,
+      "type": "security",
+      "label": "Parada",
+      "sublabel": "exige decisión del autor",
+      "tag": "hueco marcado, no inventado",
+      "icon": "stop"
+    },
+    {
+      "id": "reescribir",
+      "lane": "reescritura",
+      "col": 4,
+      "type": "backend",
+      "label": "Reescritura mínima",
+      "sublabel": "solo la ambigüedad",
+      "tag": "lo adecuado no se toca"
+    },
+    {
+      "id": "sincambios",
+      "lane": "control",
+      "col": 4,
+      "type": "frontend",
+      "label": "Sin cambios",
+      "sublabel": "el texto ya cumple",
+      "tag": "explica por qué"
+    },
+    {
+      "id": "contrastar",
+      "lane": "reescritura",
+      "col": 5,
+      "type": "security",
+      "label": "Contraste",
+      "sublabel": "actores, modalidad, orden",
+      "tag": "diferencia no declarada = defecto"
+    },
+    {
+      "id": "entrega",
+      "lane": "control",
+      "col": 5,
+      "type": "frontend",
+      "label": "Entrega",
+      "sublabel": "formato y anexo",
+      "tag": "hecho, inferencia y pendiente",
+      "icon": "success"
+    }
+  ],
+  "edges": [
+    {
+      "id": "encarga",
+      "from": "encargo",
+      "to": "activacion",
+      "label": "sitúa propósito y destinatario",
+      "role": "main"
+    },
+    {
+      "id": "activa",
+      "from": "activacion",
+      "to": "modo",
+      "label": "declara el modo",
+      "role": "main"
+    },
+    {
+      "id": "elige",
+      "from": "modo",
+      "to": "detectar",
+      "label": "recorre con reglas",
+      "role": "main"
+    },
+    {
+      "id": "decide",
+      "from": "detectar",
+      "to": "limite",
+      "label": "separa lo resoluble",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "ambigua",
+      "from": "limite",
+      "to": "parada",
+      "label": "si exige al autor",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "reescribe",
+      "from": "limite",
+      "to": "reescribir",
+      "label": "cambia solo lo necesario",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "ya-adecuado",
+      "from": "detectar",
+      "to": "sincambios",
+      "label": "si ya es adecuado",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "contrasta",
+      "from": "reescribir",
+      "to": "contrastar",
+      "label": "frase a frase",
+      "role": "main"
+    },
+    {
+      "id": "entrega-sin-cambios",
+      "from": "sincambios",
+      "to": "entrega",
+      "label": "sin tocar el texto",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "entrega",
+      "from": "contrastar",
+      "to": "entrega",
+      "label": "formato y anexo",
+      "variant": "emphasis",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "La fidelidad manda",
+      "items": [
+        "Una reescritura nunca añade requisitos, elimina restricciones, cambia obligaciones por recomendaciones ni resuelve decisiones del autor",
+        "Los elementos protegidos se conservan literalmente: código, comandos, identificadores, rutas, URL, expresiones regulares y contratos de datos",
+        "Si dos correcciones posibles producen lecturas operativas distintas, no se elige: se informa y se deja el hueco marcado"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Dónde se detiene",
+      "items": [
+        "Una ambigüedad que requiere criterio del autor se entrega como pregunta mínima, no como umbral o plazo verosímil",
+        "Un texto legal, normativo o certificado se edita solo en forma; un cambio de alcance jurídico se propone",
+        "Sin acceso al original completo no se infiere el contexto que falta: se marcan las referencias que no se pueden comprobar"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Qué queda demostrado",
+      "items": [
+        "Cada intervención se nombra con el identificador de la regla aplicada; sin trazabilidad la revisión no es verificable",
+        "Una reescritura reduce ambigüedad, no garantiza interpretación única",
+        "La entrega distingue hecho verificado, inferencia y decisión pendiente"
+      ]
+    }
+  ]
+}
