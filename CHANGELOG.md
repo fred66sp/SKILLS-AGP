@@ -16,6 +16,8 @@ Las categorías —Añadido, Corregido, Modificado— vienen de [Keep a Changelo
 
 ### Modificado
 
+- `CONTRIBUTING.md`: el protocolo de experimentos admite brazos que restan. Junto a los seis puntos, una entrada «Ablación» declara cómo se corre un brazo con una pieza del entorno ya activa desactivada —referencia, script, memoria o puerta— sobre el mismo lote y el mismo modelo congelados, y qué se anota cuando no hay diferencia medible. No añade clase de veredicto: reusa las cuatro. (sk-70.)
+
 - `README.md`, `CONTRIBUTING.md`, `PRODUCT.md` y `llms.txt`: los mapas documentales describen la configuración real. `opencode.json` solo declara el `$schema` y los agentes y enrutadores globales viven en el estado local de cada máquina; se retira la referencia obsoleta a `.opencode/context.md` como bitácora —el tablero de `.tasks-ai/` ya cubre esa responsabilidad— y `llms.txt` enlaza el contrato de `animations-expert`, que faltaba. (sk-69.)
 
 - Skills `design-system-architect` 0.3.0, `web-interface-visual-design` 0.5.0 y `animations-expert` 1.1.0: coordinación entre las tres sin metaskill. Cada contrato se activa por su encargo sin exigir las otras dos; declara los traspasos sistema → diseño, diseño → animación, animación → sistema y animación → diseño, con vuelta permitida y sin cascada rígida; y, cuando intervienen juntas, fija un cierre conjunto con render, responsive y teclado, más movimiento reducido si el encargo incluye movimiento, con evidencia de cada dueño, sin duplicar métodos ni alterar autorizaciones. Enrutadores y documentación sincronizados. (sk-68.)

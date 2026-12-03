@@ -83,6 +83,8 @@ El protocolo, presentado antes de ejecutar nada:
 5. Comandos previstos.
 6. Riesgos y condiciones de parada.
 
+**Ablación:** un brazo puede restar en lugar de añadir: con el modelo y el lote congelados se desactiva una pieza del entorno que ya está activa —una referencia de la skill, uno de sus `scripts/`, la memoria del proyecto, la puerta de validación— y se vuelve a correr. Responde qué pieza sostiene el resultado. Sin diferencia medible entre el brazo completo y el brazo reducido, la pieza no sostiene nada en ese lote y se anota en el informe; la ablación usa las cuatro clases de veredicto y no añade una quinta.
+
 El resultado se clasifica en una de cuatro clases, y cada una abre un camino distinto:
 
 | Clase | Significa | Abre |
