@@ -31,7 +31,7 @@ Este repositorio se inspira y se basa en dos fuentes externas:
 | `PRODUCT.md` | Contexto de producto que consume el trabajo de diseño: usuarios, propósito, límites y ausencias declaradas |
 | `DESIGN.md` | Sistema visual del catálogo y de las páginas de skill: tokens, tipografía, componentes y reglas |
 | `.gitattributes` | Fin de línea del repositorio: todo texto en LF, sin depender de la máquina que clona |
-| `opencode.json` | Configuración compartida de OpenCode; los agentes gestionan el tablero por AIF (`tasks-ai aif`) |
+| `opencode.json` | Configuración compartida de OpenCode: declara el `$schema`; los agentes y los enrutadores globales viven en el estado local de cada máquina |
 
 Queda fuera de git por ser estado local de cada máquina: `.atl/`, `.codegraph/`, `.impeccable/`, `.pi/`, `.agent-memory/`, el estado del tablero (`.tasks-ai/tasks.db*`, `.tasks-ai/bin/`, la carpeta `.tasks-ai/extensions/` de instalaciones anteriores a la v0.2.0), `.run/`, además de los secretos que cubre el `.gitignore`. Sí se versiona `.skills/`, porque contiene las skills de terceros que necesita el entorno de trabajo y los enrutadores de las skills propias de `src/`.
 

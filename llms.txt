@@ -31,6 +31,7 @@
 - [`playwright-cli-usage`](src/playwright-cli-usage/SKILL.md)
 - [`software-testing`](src/software-testing/SKILL.md)
 - [`design-system-architect`](src/design-system-architect/SKILL.md)
+- [`animations-expert`](src/animations-expert/SKILL.md)
 - [`web-interface-visual-design`](src/web-interface-visual-design/SKILL.md)
 - [`frontend-architecture-boundaries`](src/frontend-architecture-boundaries/SKILL.md)
 - [`db-ai`](src/db-ai/SKILL.md)

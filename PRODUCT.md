@@ -58,7 +58,6 @@ Repositorio personal de skills para agentes: cada skill enseña a un agente a ha
 - `.tasks-ai/`: tablero del trabajo pendiente y en curso, con referencias `sk-N`, evidencia y criterio de aceptación.
 - `docs/index.html` y `docs/<skill>/index.html`: catálogo, páginas y diagramas con recibo.
 - `src/*/SKILL.md` y sus `scripts/`: los contratos y sus puertas.
-- `.opencode/context.md`: bitácora de misiones del repositorio.
 - **Ausencias que no se deben rellenar:** no hay testimonios, clientes, métricas de uso, benchmarks ni casos de éxito. No hay LICENSE. No hay datos de adopción por terceros.
 
 ## Product Principles
