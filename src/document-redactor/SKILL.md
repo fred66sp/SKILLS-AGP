@@ -2,7 +2,7 @@
 name: document-redactor
 description: "Redacta y edita la prosa de un documento en castellano con contrato de agente: fija la operación, el registro y los hechos antes de tocar el texto, quita los tics de escritura de IA por racimos y no por casos sueltos, reescribe conservando significado y cobertura, inyecta voz solo en los registros que la admiten, corrige la tipografía española y audita el resultado con una rúbrica de seis dimensiones y una puerta determinista. Úsala al redactar o editar artículos, guías, README, notas de versión, correos, propuestas y documentación, al quitar el tono de IA de un texto, o al adaptar un texto a la voz de un autor. No la uses para decidir qué documentos debe tener un proyecto, para redactar un PRD o un ADR, ni para revisar código."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Redacción y edición de documentos

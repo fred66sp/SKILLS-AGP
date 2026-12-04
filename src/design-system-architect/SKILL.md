@@ -2,7 +2,7 @@
 name: design-system-architect
 description: "Define, descubre, documenta, gobierna y verifica sistemas de diseño: identidad, tokens DTCG, temas, contratos de componentes, patrones, accesibilidad, movimiento y catálogo. Parte de la implementación y del catálogo que ya existen; un contrato documentado (DESIGN.md, ADR) vale tanto como un JSON. Se activa al crear un sistema visual, auditar uno existente, proponer su evolución, generar tokens o contratos, publicar un catálogo o comprobar que una implementación respeta el sistema aprobado. No se usa para construir pantallas, componentes o recursos gráficos —eso pertenece al contrato de diseño visual de interfaces—, ni para sustituir arquitectura, lógica, seguridad o pruebas funcionales. No inventa un sistema nuevo cuando ya existe uno que debe conservarse."
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Arquitectura y gobierno del sistema de diseño
@@ -123,7 +123,7 @@ Lee [governance](references/governance.md) antes de proponer un cambio protegido
 
 ### 6. Verificar y cerrar
 
-1. Ejecuta `check` sobre el contrato. Comprueba estructura, tokens, referencias, `catalog-consistency` e `implementation-fidelity`; si declara adaptadores, lee sus informes.
+1. Ejecuta `check` sobre el contrato. Comprueba estructura, tokens, referencias, `catalog-consistency` e `implementation-fidelity`; si declara adaptadores, lee sus informes. `check` exige contrato en JSON: si el proyecto solo tiene contrato documental —`DESIGN.md`, ADR o guía, sin `design-system.json`—, no hay fichero que ejecutar; sustitúyelo por la revisión de coherencia del documento con el catálogo o la implementación disponible y declárala como la comprobación del cierre. No crees el JSON solo para tener un `check`.
 2. Ejecuta `gate` contra el baseline anterior cuando el cambio toque rutas protegidas.
 3. La evidencia primaria del contrato es la prueba de acoplamiento: que el catálogo importa la implementación y usa sus clases. `check` solo demuestra coherencia del contrato consigo mismo.
 4. Separa tres afirmaciones:

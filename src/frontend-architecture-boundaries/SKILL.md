@@ -2,7 +2,7 @@
 name: frontend-architecture-boundaries
 description: "Evalúa y diseña los límites de un frontend: diagnostica acoplamiento y bloqueos de despliegue con evidencia, compara monolito, modularidad interna, composición en build, composición por rutas y módulos remotos, y recomienda la alternativa de menor complejidad que resuelva los problemas demostrados. Define contratos shell-módulo, despliegue y rollback independientes y una migración incremental verificable. Úsala para auditar la arquitectura de una aplicación web, decidir si procede adoptar microfrontends o Module Federation, justificar o descartar la separación de despliegues, o diseñar e implementar esos límites con autorización explícita. No la uses para diseño visual, sistema de diseño, componentes de interfaz, rendimiento de render, elección de framework, arquitectura de backend ni microservicios."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Límites de arquitectura frontend
@@ -39,6 +39,8 @@ No recomiendes Module Federation, microfrontends ni ningún runtime de composici
 ## Flujo de trabajo
 
 Sigue las siete fases en orden. La profundidad se ajusta al tamaño del encargo; el orden y las comprobaciones no.
+
+En una auditoría sin autorización para implementar, las fases 1 a 4 —inspección, diagnóstico, comparación y decisión— se ejecutan completas, y las fases 5 a 7 se entregan como propuesta del informe sin modificar archivos: diseñar, ejecutar y verificar es el encargo posterior autorizado. La puerta del cierre marca los ítems que el encargo no activa, sin inventar comprobaciones.
 
 ### Fase 1: Inspeccionar
 

@@ -2,7 +2,7 @@
 name: typescript-testing-and-verification
 description: "Diseña y ejecuta la verificación de código TypeScript: validación de todo dato externo en la frontera con Zod 4 y tipos inferidos, comprobación de tipos con tsc --noEmit, pruebas unitarias y de integración, pruebas de extremo a extremo de CLIs, determinismo, errores legibles, variables de entorno al arranque y la puerta de typecheck, lint, test y build con scripts/verify-ts.py. Úsala cuando haya que escribir o revisar pruebas, validar entradas no confiables, comprobar una regresión o declarar un cambio terminado. No la uses para diseño de tipos, estilo general ni arquitectura de la CLI, que tienen su propia skill."
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Validación y verificación en TypeScript
@@ -60,7 +60,7 @@ Esta skill posee la validación en la frontera, las pruebas y la puerta de verif
 1. Construye el binario una vez antes de la suite o en el `globalSetup` del runner.
 2. Ejecuta cada caso con `spawn`/`execFile`, argumentos explícitos y `stdin` controlado. No dependas del directorio de trabajo: pasa rutas absolutas o usa un directorio temporal.
 3. Captura `stdout` y `stderr` por separado y comprueba el código de salida.
-4. Cubre `--help`, `--version`, comando desconocido, flag desconocido, JSON válido, modo no interactivo, cancelación, `--dry-run` y falta de `--yes`.
+4. Cubre `--help`, `--version`, comando desconocido, flag desconocido, JSON válido, modo no interactivo, cancelación, `--dry-run` y falta de `--yes`, cuando existan.
 5. Comprueba que un fallo no deja archivos parciales y que los secretos no aparecen en ningún canal.
 
 **Paso 5: Ejecutar la puerta.**

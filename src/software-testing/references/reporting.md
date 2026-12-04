@@ -34,7 +34,7 @@ Un defecto que no se puede reproducir no es un defecto reportable: es una observ
 
 ## Métricas honestas
 
-- **Ejecutados:** los que llegaron a ejecutarse. Los bloqueados cuentan en su propia línea, no como superados ni como fallados.
+- **Ejecutados:** el total de la ronda que cuadra la puerta: superados más fallados más bloqueados, cada uno en su línea. Un bloqueado antes del primer paso no llegó a ejecutarse: nunca cuenta como superado ni como fallado. Un total que excluya a los bloqueados exige cambiar también la puerta (`E08`) y declarar el criterio nuevo.
 - **Superados:** con evidencia observada. Sin evidencia no son superados, son pendientes optimistas.
 - **Fallados:** con reporte. Un fallo sin reporte es una anécdota.
 - **Bloqueados:** con el motivo y lo que se pidió para desbloquear.

@@ -39,6 +39,8 @@ python scripts/redactor.py check <fichero> --json
 - Con `--strict`, cualquier aviso también devuelve 1.
 - Un aviso no es una orden. La puerta detecta señales; corregirlas o justificarlas es criterio del revisor.
 
+La puerta es el suelo mecánico del fichero en producto y procedimiento: los defectos deterministas que la hacen salir con 1 no admiten excepción pactada con quien corrige. La guía de [tipografía-y-ritmo](tipografia-y-ritmo.md) es editorial y sí admite excepciones de soporte: cuando el medio impone otra grafía, gana la del medio y se declara aparte; la decisión del revisor queda escrita, no aprobada por silencio.
+
 La puerta no comprueba significado, hechos, cobertura, voz ni calidad del argumento. No sustituye a la auditoría ni a la revisión de quien publica.
 
 ## Falsos positivos
