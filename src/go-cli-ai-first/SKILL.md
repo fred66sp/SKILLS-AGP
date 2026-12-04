@@ -2,7 +2,7 @@
 name: go-cli-ai-first
 description: "Diseña, implementa y revisa CLIs en Go pensadas para agentes de IA y para personas: fija un contrato estable de comandos, flags, stdin/stdout/stderr, salida JSON, códigos de salida y errores machine-readable; exige modo no interactivo, `--dry-run`, confirmación explícita para operaciones destructivas, idempotencia, cancelación por señal y salida acotada. Úsala cuando haya que crear una CLI, añadir o cambiar comandos, flags o formato de salida, o auditar si una CLI existente es segura y automatizable. No la uses para diseño de producto, interfaces gráficas, APIs HTTP, arquitectura de microservicios, ni para reglas generales de estilo, errores o pruebas de Go, que tienen sus propias skills."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # CLI Go para agentes
@@ -85,6 +85,7 @@ Aplica las capas de `go-testing-and-verification`. En la CLI cubre además:
 - Si un comando destructivo no puede mostrar su plan antes de ejecutar, no lo implementes: falta una fase de previsualización.
 - Si el proyecto usa una biblioteca de CLI con convenciones propias, respeta sus nombres y códigos, pero conserva las invariantes de flujo, seguridad y JSON.
 - Si el esquema JSON ya existe y no se puede cambiar, adáptate a él y documenta las diferencias; no impongas el sobre de esta skill sobre un contrato publicado.
+- Si el proyecto expone el perfil CLI de AIF (aif 0.2), sus códigos de salida —`2` invalid, `3` unknown_operation, `4` denied, `1` failed— mandan en ese proyecto: decláralos en el contrato del comando y conserva las invariantes de flujo, seguridad y JSON.
 - Si no hay TTY y el comando necesita una decisión, devuelve `2` con la flag exacta que falta. No leas `stdin` a ciegas.
 - Si la cancelación deja trabajo parcial, declara si la operación es atómica o reanudable. No prometas atomicidad que el código no garantiza.
 

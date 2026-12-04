@@ -2,7 +2,7 @@
 name: software-testing
 description: "Aplica método de prueba al software: entiende el riesgo, elige qué probar con niveles y técnicas de diseño, ejecuta con evidencia y cierra con un informe honesto que separa lo comprobado de lo no verificado. Se activa al planificar una ronda de pruebas, diseñar casos, fijar prioridades y criterio de salida, triar fallos o escribir informes de pruebas y defectos. No ejecuta la puerta del lenguaje ni sustituye al runner del proyecto, que pertenecen a las skills de verificación por lenguaje; tampoco conduce navegadores (playwright-cli-usage) ni decide calidad visual (web-interface-visual-design)."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Pruebas de software con método

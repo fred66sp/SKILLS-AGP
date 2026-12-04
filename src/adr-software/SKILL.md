@@ -2,7 +2,7 @@
 name: adr-software
 description: "Crea y mantiene Architecture Decision Records (ADR) con contrato de agente: decide si una decisión merece un ADR, captura la intención sin interrogar, redacta contexto, decisión, alcance, alternativas, consecuencias y verificación en formato simple o MADR, y valida el resultado con una puerta determinista. Úsala cuando haya que proponer, redactar, revisar, aceptar, rechazar, deprecar o sustituir un ADR, inicializar el directorio y el índice, o comprobar sus convenciones. No la uses para diseñar la arquitectura, para PRD o requisitos de producto, ni para documentación general del proyecto."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # ADR de software
@@ -31,6 +31,7 @@ Escribe ADR para que un agente pueda implementar la decisión sin volver a pregu
 2. Localiza el directorio y la convención existentes: `docs/decisions/`, `adr/`, `docs/adr/`, `docs/adrs/` o `decisions/`. Si el repositorio ya tiene numeración, nombres con guiones o un índice, esa convención manda.
 3. Si no existe directorio, decide con el responsable entre `docs/decisions/` y `adr/`. No crees una estructura nueva cuando ya hay una equivalente.
 4. Si el encargo mezcla varias decisiones, sepáralas en ADR distintos antes de redactar. Una decisión por registro.
+5. Si el proyecto guarda las decisiones en una base o un tablero y el directorio versionado es una exportación generada no editable —p. ej. `docs/decisions/` con aviso «generada: no se edita a mano»—, no ejecutes el paso de escritura sobre archivos: opera con la herramienta del tablero y comprueba la deriva con su propia puerta (por ejemplo `adr export --check`). La redacción y la puerta de revisión de esta skill siguen aplicando al contenido.
 
 **Paso 2: Comprobar duplicados y predecesores.**
 1. Busca en el directorio por título, tema y enlaces. Un ADR existente puede cubrir la decisión, contradecirla o haber sido sustituido.

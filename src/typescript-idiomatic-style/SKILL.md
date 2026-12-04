@@ -2,7 +2,7 @@
 name: typescript-idiomatic-style
 description: "Diseña y escribe TypeScript idiomático y type-first para librerías, servicios y CLIs: tsconfig estricto, uniones discriminadas, tipos branded, type guards, genéricos, tipos condicionales y mapeados, operador satisfies, objetos const en lugar de enum, módulos y exports, referencias de proyecto solo cuando el build lo exige, y reglas de CLI con citty y @clack/prompts. Úsala cuando haya que crear, refactorizar o revisar tipos, APIs y código TypeScript, elegir estructura de módulos o dependencias, o construir una CLI de TypeScript. No la uses para validación de datos en runtime, pruebas ni gates de CI, que tienen su propia skill."
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Estilo y diseño idiomático en TypeScript
@@ -77,6 +77,7 @@ Esta skill posee los tipos, la estructura de módulos, las dependencias y la for
 - Si el build se vuelve lento, mide antes de añadir project references. No conviertas una optimización no medida en deuda estructural.
 - Si el usuario pide una abstracción genérica sin dos usos reales, entrega la versión concreta y explica en una línea qué la haría merecer la abstracción.
 - Si la CLI necesita un framework que el proyecto no tiene, no lo añadas sin justificar la dependencia y su coste de mantenimiento.
+- Si la CLI ya existe con otro parser, no la migres en un cambio funcional: gana la convención escrita del proyecto y la migración se propone aparte con su coste demostrado.
 - Si el dato entra por HTTP, formulario, entorno o API de terceros, no lo valides con un type guard: pasa a `typescript-testing-and-verification`.
 - Si una regla de este contrato choca con una convención escrita del proyecto, gana la convención cuando no contradiga el lenguaje.
 

@@ -39,7 +39,7 @@ La regla global basta como red de seguridad, pero las recetas exigen su alternat
 
 ## Evidencia de render (lo que cierra)
 
-1. **Qué se entrega**: la secuencia completa observada en render — no el código ni la intención. Con navegador disponible, conforme a `playwright-cli-usage`: abrir, esperar estado estable, recorrer los disparos.
+1. **Qué se entrega**: la secuencia completa observada en render — no el código ni la intención. Con navegador disponible, conforme a `playwright-cli-usage`: su puerta de confirmación manda —briefing y sí explícito antes de abrir— y sin ella la evidencia de render se declara pendiente; después, abrir, esperar estado estable y recorrer los disparos.
 2. **Matriz mínima**: cada coreografía observada con (a) reduce desactivado, (b) reduce activado, en (c) móvil 390px y (d) escritorio 1440px. Un estado que no aparece en la matriz se declara pendiente; no se da por verificado.
 3. **Lo que se declara siempre**: duración observada de las transiciones de escena, si el foco quedó donde se prometió, y qué comprobación quedó pendiente por falta de herramienta.
 4. **Capturas**: una captura congela un instante; para transición sirve como referencia del estado final o de un frame de la pose, no como evidencia de la trayectoria. La trayectoria se declara observada en vivo o es pendiente.
