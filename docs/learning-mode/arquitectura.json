@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de la skill learning-mode",
+    "subtitle": "La estrategia de interacción se superpone a la skill del dominio: la forma cambia, el método y sus verificaciones no; sin estado entre sesiones.",
+    "locale": "es",
+    "output": "docs/learning-mode/arquitectura.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "persona",
+      "type": "external",
+      "label": "Persona",
+      "sublabel": "pide comprender o resolver",
+      "icon": "person",
+      "pos": [40, 60],
+      "size": [150, 62]
+    },
+    {
+      "id": "agente",
+      "type": "external",
+      "label": "Agente anfitrión",
+      "sublabel": "descubre y compone",
+      "pos": [240, 60],
+      "size": [160, 62]
+    },
+    {
+      "id": "learning",
+      "type": "frontend",
+      "label": "learning-mode",
+      "sublabel": "estrategia de interacción",
+      "tag": "sin dominio propio",
+      "pos": [460, 60],
+      "size": [180, 66]
+    },
+    {
+      "id": "fundamentos",
+      "type": "database",
+      "label": "fundamentos.md",
+      "sublabel": "justifica la decisión",
+      "tag": "JiT",
+      "pos": [700, 54],
+      "size": [170, 60]
+    },
+    {
+      "id": "ejemplos",
+      "type": "database",
+      "label": "ejemplos.md",
+      "sublabel": "tono y bloqueo",
+      "tag": "JiT",
+      "pos": [700, 130],
+      "size": [170, 60]
+    },
+    {
+      "id": "dominio",
+      "type": "security",
+      "label": "Skill del dominio",
+      "sublabel": "pasos · verificaciones · criterios",
+      "tag": "conserva sus restricciones",
+      "pos": [460, 240],
+      "size": [180, 70]
+    },
+    {
+      "id": "salida",
+      "type": "frontend",
+      "label": "Salida combinada",
+      "sublabel": "socrática-adaptativa",
+      "tag": "rigor técnico íntegro",
+      "pos": [700, 240],
+      "size": [180, 70],
+      "icon": "success"
+    },
+    {
+      "id": "ordinaria",
+      "type": "external",
+      "label": "Respuesta ordinaria",
+      "sublabel": "sin intención de aprender",
+      "tag": "no se activa",
+      "pos": [240, 240],
+      "size": [170, 62]
+    },
+    {
+      "id": "estado",
+      "type": "external",
+      "label": "Sin estado",
+      "sublabel": "sin persistencia ni perfiles",
+      "tag": "solo el contexto",
+      "pos": [40, 430],
+      "size": [170, 62]
+    },
+    {
+      "id": "gate",
+      "type": "backend",
+      "label": "check-repo.py",
+      "sublabel": "contrato · enrutador · página",
+      "tag": "puerta del repositorio",
+      "pos": [700, 430],
+      "size": [180, 66]
+    },
+    {
+      "id": "docs",
+      "type": "external",
+      "label": "Página de docs",
+      "sublabel": "index · flujo · arquitectura",
+      "pos": [940, 430],
+      "size": [180, 62]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Paquete de la skill",
+      "wraps": ["learning", "fundamentos", "ejemplos"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Superficie que compone",
+      "wraps": ["dominio", "salida", "gate"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "encarga",
+      "from": "persona",
+      "to": "agente",
+      "label": "encarga",
+      "variant": "emphasis"
+    },
+    {
+      "id": "carga",
+      "from": "agente",
+      "to": "learning",
+      "label": "carga",
+      "variant": "emphasis"
+    },
+    {
+      "id": "justifica",
+      "from": "learning",
+      "to": "fundamentos",
+      "label": "consulta",
+      "variant": "dashed"
+    },
+    {
+      "id": "calibra",
+      "from": "learning",
+      "to": "ejemplos",
+      "label": "consulta",
+      "variant": "dashed"
+    },
+    {
+      "id": "compone",
+      "from": "learning",
+      "to": "dominio",
+      "label": "compone, no sustituye",
+      "variant": "emphasis"
+    },
+    {
+      "id": "aporta-forma",
+      "from": "learning",
+      "to": "salida",
+      "label": "forma y asistencia",
+      "variant": "emphasis"
+    },
+    {
+      "id": "aporta-rigor",
+      "from": "dominio",
+      "to": "salida",
+      "label": "método y verificación",
+      "variant": "emphasis"
+    },
+    {
+      "id": "falso",
+      "from": "learning",
+      "to": "ordinaria",
+      "label": "si no pide aprender",
+      "variant": "dashed"
+    },
+    {
+      "id": "sin-estado",
+      "from": "estado",
+      "to": "learning",
+      "label": "no se guarda",
+      "variant": "dashed"
+    },
+    {
+      "id": "comprueba",
+      "from": "salida",
+      "to": "gate",
+      "label": "se comprueba",
+      "variant": "security"
+    },
+    {
+      "id": "documenta",
+      "from": "gate",
+      "to": "docs",
+      "label": "documenta",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "El paquete de la skill",
+      "items": [
+        "SKILL.md fija la directiva, la activación y desactivación, las tres modalidades, el ciclo flexible, la escalera y la composición",
+        "references/fundamentos.md justifica una decisión pedagógica; references/ejemplos.md calibra el tono y la respuesta ante un bloqueo",
+        "No hay scripts: la skill no ejecuta operaciones deterministas y su puerta es la del repositorio"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "La superposición",
+      "items": [
+        "learning-mode aporta solo la estrategia de interacción; el conocimiento, los procedimientos y las verificaciones son de la skill del dominio",
+        "La skill del dominio conserva íntegras sus restricciones de seguridad, exactitud y verificación: el modo no las relaja",
+        "Sin skill del dominio también se activa por su encargo: explicar una idea general no exige una skill especializada"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Lo que no existe",
+      "items": [
+        "Sin persistencia, sin perfiles y sin memoria entre sesiones: el contexto de la conversación es todo el estado",
+        "No hay itinerario rígido ni máquina de estados: el ciclo se recorre, se repite o se omite",
+        "Los gestos son un diseño informado por la evidencia, no una prueba de que la persona haya comprendido"
+      ]
+    }
+  ]
+}

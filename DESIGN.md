@@ -189,6 +189,7 @@ El acento de cada skill vive en `docs/assets/site.css`, en un bloque `:root[data
 | `go-testing-and-verification` | #15803d | #0d9488 |
 | `javascript-idiomatic-style` | #b45309 | #d97706 |
 | `javascript-testing-and-verification` | #0e7490 | #0891b2 |
+| `learning-mode` | #a21caf | #7c3aed |
 | `playwright-cli-usage` | #0e7490 | #2563eb |
 | `prd-cartographer` | #1e40af | #0ea5e9 |
 | `python-idiomatic-style` | #2b5b84 | #3b82f6 |

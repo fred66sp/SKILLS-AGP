@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo de trabajo de la skill learning-mode",
+    "subtitle": "De la petición a la respuesta: distinguir la intención de aprender, elegir modalidad, escalar la asistencia, liberar la solución y desactivar sin resistencia.",
+    "locale": "es",
+    "output": "docs/learning-mode/flujo-de-trabajo.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "persona",
+      "label": "Petición de la persona"
+    },
+    {
+      "id": "modo",
+      "label": "learning-mode: decidir y acompañar"
+    },
+    {
+      "id": "dominio",
+      "label": "Skill del dominio"
+    },
+    {
+      "id": "cierre",
+      "label": "Salida y control",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "activar",
+      "label": "Activar",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "decidir",
+      "label": "Decidir",
+      "fromCol": 1,
+      "toCol": 1,
+      "variant": "emphasis"
+    },
+    {
+      "id": "modalidad",
+      "label": "Modalidad",
+      "fromCol": 2,
+      "toCol": 2
+    },
+    {
+      "id": "asistencia",
+      "label": "Asistencia",
+      "fromCol": 3,
+      "toCol": 3
+    },
+    {
+      "id": "cerrar",
+      "label": "Liberar, desactivar y responder",
+      "fromCol": 4,
+      "toCol": 4,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "peticion",
+    "intencion",
+    "modalidad",
+    "escalera",
+    "liberacion",
+    "entrega"
+  ],
+  "nodes": [
+    {
+      "id": "peticion",
+      "lane": "persona",
+      "col": 0,
+      "type": "external",
+      "label": "Petición",
+      "sublabel": "lenguaje natural",
+      "tag": "declarado",
+      "icon": "start",
+      "width": 116
+    },
+    {
+      "id": "ordinaria",
+      "lane": "persona",
+      "col": 1,
+      "type": "external",
+      "label": "Ordinaria",
+      "sublabel": "solo información",
+      "tag": "no pide aprender",
+      "width": 116
+    },
+    {
+      "id": "intencion",
+      "lane": "modo",
+      "col": 1,
+      "type": "frontend",
+      "label": "¿Aprender?",
+      "sublabel": "propósito",
+      "tag": "no el formato",
+      "width": 116
+    },
+    {
+      "id": "modalidad",
+      "lane": "modo",
+      "col": 2,
+      "type": "backend",
+      "label": "Modalidad",
+      "sublabel": "tres modalidades",
+      "tag": "se alternan",
+      "width": 116
+    },
+    {
+      "id": "dominio",
+      "lane": "dominio",
+      "col": 2,
+      "type": "database",
+      "label": "Dominio",
+      "sublabel": "pasos y criterios",
+      "tag": "íntegras",
+      "width": 116
+    },
+    {
+      "id": "escalera",
+      "lane": "modo",
+      "col": 3,
+      "type": "backend",
+      "label": "Escalera",
+      "sublabel": "nivel 1 → 6",
+      "tag": "sube y baja",
+      "width": 116
+    },
+    {
+      "id": "liberacion",
+      "lane": "modo",
+      "col": 4,
+      "type": "security",
+      "label": "Liberación",
+      "sublabel": "solución razonada",
+      "tag": "cuatro criterios",
+      "width": 116
+    },
+    {
+      "id": "entrega",
+      "lane": "cierre",
+      "col": 4,
+      "type": "external",
+      "label": "Salida directa",
+      "sublabel": "solución · código",
+      "tag": "calidad del dominio",
+      "icon": "success",
+      "width": 116
+    }
+  ],
+  "edges": [
+    {
+      "id": "evalua",
+      "from": "peticion",
+      "to": "intencion",
+      "label": "evalúa la intención",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "falsa",
+      "from": "intencion",
+      "to": "ordinaria",
+      "label": "falso disparo",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "activa",
+      "from": "intencion",
+      "to": "modalidad",
+      "label": "intención de aprender",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "presta",
+      "from": "dominio",
+      "to": "modalidad",
+      "label": "aporta el conocimiento",
+      "variant": "dashed",
+      "role": "main"
+    },
+    {
+      "id": "escala",
+      "from": "modalidad",
+      "to": "escalera",
+      "label": "baja base, sube por bloqueo",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "cambia",
+      "from": "escalera",
+      "to": "modalidad",
+      "label": "la persona cambia",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "libera",
+      "from": "escalera",
+      "to": "liberacion",
+      "label": "el esfuerzo ya no rinde",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "entrega",
+      "from": "liberacion",
+      "to": "entrega",
+      "label": "entrega lo pedido",
+      "variant": "emphasis",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "La intención manda",
+      "items": [
+        "Se activa por el propósito declarado o evidente, no por el tono, el cargo o el historial",
+        "Una pregunta técnica puede ser información o aprendizaje: «¿qué firma tiene?» no es «¿por qué se diseña así?»",
+        "Ante señales mixtas, se atiende primero la urgencia y el modo se aplica solo a la parte que pide comprensión"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "La asistencia es proporcional",
+      "items": [
+        "Se empieza por el nivel más bajo que permita avanzar y se declara la pista, no el resultado",
+        "Sube un nivel ante bloqueo; baja uno tras un logro contrastado, con un gesto de verificación, no con un interrogatorio",
+        "Se libera la solución si se pide, tras dos intentos fallidos, tras dos «no sé» o ante una concepción equivocada"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "El control es de la persona",
+      "items": [
+        "La desactivación es inmediata y sin negociación: no se reanuda por iniciativa propia",
+        "No hay persistencia: ni perfiles ni preferencias guardadas; el contexto de la conversación es todo el estado",
+        "La liberación pide una autoexplicación y una variación cercana, sin paternalismo ni moraleja"
+      ]
+    }
+  ]
+}

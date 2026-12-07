@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-skill="learning-mode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Entrada a la skill learning-mode: convierte la ayuda en una interacción que aumenta la capacidad de la persona para comprender, razonar y resolver por sí misma. Las reglas están en SKILL.md y en las referencias, no copiadas en esta página.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a21caf'/%3E%3Cpath d='M9 8h6a3 3 0 0 1 3 3v13a2.4 2.4 0 0 0-2.4-2.4H9z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M23 8h-3a3 3 0 0 0-3 3v13a2.4 2.4 0 0 1 2.4-2.4H23z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>learning-mode · aprender, no solo resolver</title>
+<script>
+(function () {
+  var skill = document.documentElement.getAttribute("data-skill") || "skills";
+  try {
+    var p = JSON.parse(localStorage.getItem(skill + ":prefs") || "{}");
+    var t = p.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/microlighter/microlighter-docs.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" role="presentation"><rect width="32" height="32" fill="#a21caf"></rect><path d="M9 8h6a3 3 0 0 1 3 3v13a2.4 2.4 0 0 0-2.4-2.4H9z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"></path><path d="M23 8h-3a3 3 0 0 0-3 3v13a2.4 2.4 0 0 1 2.4-2.4H23z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"></path></svg></span>
+    <span class="brand-name">learning-mode<small>aprender, no solo resolver</small></span>
+  </a>
+  <span class="topbar-spacer"></span>
+  <a class="icon-btn catalog-btn" href="../index.html" aria-label="Volver al catálogo" title="Volver al catálogo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"></path></svg>
+    <span>Catálogo</span>
+  </a>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema oscuro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    <span>Tema</span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="pill"><span class="dot" aria-hidden="true"></span>estrategia de interacción · sin dominio propio</span>
+    <h1>Aprender a resolver, no solo <span class="grad">recibir la solución</span></h1>
+    <p class="lead">La skill <code>learning-mode</code> convierte la ayuda en una interacción que aumenta la capacidad de la persona para comprender, razonar y resolver por sí misma. Adapta la explicación, la pista y la práctica a lo que la persona aporta, y no sustituye al conocimiento del dominio: lo acompaña.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#que-hace">Qué hace</a>
+      <a class="btn btn-ghost" href="#cuando">Cuándo se activa</a>
+      <a class="btn btn-ghost" href="#modalidades">Las modalidades</a>
+      <a class="btn btn-ghost" href="#escalera">La escalera</a>
+      <a class="btn btn-ghost" href="#diagramas">Los diagramas</a>
+      <a class="btn btn-ghost" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"></path></svg>
+        Volver al catálogo
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice de la página">
+    <h2>En esta página</h2>
+    <a href="#que-hace">1. Qué hace</a>
+    <a href="#cuando">2. Cuándo se activa y se desactiva</a>
+    <a href="#modalidades">3. Las tres modalidades</a>
+    <a href="#ciclo">4. El ciclo de aprendizaje</a>
+    <a href="#escalera">5. La escalera de asistencia</a>
+    <a href="#deuda">6. Prevención de la deuda cognitiva</a>
+    <a href="#composicion">7. Composición con las skills vecinas</a>
+    <a href="#paquete">8. Qué contiene el paquete</a>
+    <a href="#preguntas">9. Preguntas cortas</a>
+    <a href="#diagramas">10. Los diagramas</a>
+    <a href="#verificacion">11. Verificación y límites</a>
+    <div class="toc-extra"><a href="../index.html">Volver al catálogo</a></div>
+  </nav>
+
+  <main id="contenido">
+    <section id="que-hace" class="section">
+      <div class="section-head"><span class="section-num">1</span><h2 class="title">Qué hace</h2></div>
+      <p class="sub">Aporta solo la estrategia de interacción. El conocimiento del dominio, sus procedimientos y sus verificaciones pertenecen a la skill especializada que corresponda.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situación</th><th>Qué hace la skill</th></tr></thead>
+          <tbody>
+            <tr><td>La persona quiere entender por qué algo funciona así.</td><td>Explica causas antes que efectos, conecta con lo que ya sabe y corrige concepciones equivocadas con fundamentos.</td></tr>
+            <tr><td>Pide que la guíen sin darle la solución.</td><td>Formula una pregunta por turno, devuelve algo a cambio y sube la asistencia solo ante señales de bloqueo.</td></tr>
+            <tr><td>Quiere aprender haciendo.</td><td>Propone un ejercicio contextualizado al objetivo y al entorno, revisa proceso y resultado, y comprueba la transferencia con una variación cercana.</td></tr>
+            <tr><td>La tarea es urgente y pide además una explicación.</td><td>Atiende primero lo urgente y aplica el modo solo a la parte que pide comprensión.</td></tr>
+            <tr><td>La persona pide la solución directamente.</td><td>La entrega con la calidad y las restricciones del dominio; el modo no retiene lo que se pidió.</td></tr>
+            <tr><td>No hay intención de aprender.</td><td>Responde con normalidad. Ofrecer el modo en una línea es aceptable; activarlo sin pedirlo, no.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Explicar no es comprender.</strong> La skill no confunde haber explicado un concepto con que la persona lo haya comprendido, ni haber completado una tarea con haber adquirido una competencia.</p>
+      </div>
+    </section>
+
+    <section id="cuando" class="section">
+      <div class="section-head"><span class="section-num">2</span><h2 class="title">Cuándo se activa y se desactiva</h2></div>
+      <p class="sub">La descripción incluye disparadores y exclusiones. La intención real decide, no el formato de la pregunta.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Se activa</h3>
+          <ul class="tight">
+            <li>«Activa el modo aprendizaje».</li>
+            <li>«Quiero aprender cómo funciona X».</li>
+            <li>«Enséñame a hacerlo», «quiero aprender haciendo».</li>
+            <li>«Guíame para resolver esto sin darme la solución».</li>
+            <li>«Ayúdame a comprender esta arquitectura».</li>
+            <li>«No me des el código, explícame el criterio».</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>No se activa</h3>
+          <ul class="tight">
+            <li>Peticiones ordinarias de información o ejecución que no expresan intención de aprender.</li>
+            <li>Una pregunta técnica sobre un dato concreto: «¿qué firma tiene este método?».</li>
+            <li>Un encargo urgente sin parte de comprensión.</li>
+            <li>Un dominio que exige una skill especializada y no se pide aprender: la skill del dominio responde sola.</li>
+            <li>Por deducción del tono, el cargo o el historial: solo cuenta el contexto y lo que la persona aporta.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>Se desactiva cuando la persona lo pide, en cualquier momento y sin justificación: de inmediato, sin resistencia, sin negociar y sin reanudarlo después por iniciativa propia. Al desactivarse entrega directamente lo pedido —solución, código, decisión— con la calidad y las restricciones de la skill del dominio, sin moraleja ni preguntas de aprendizaje.</p>
+
+      <div class="note">
+        <p><strong>Sin persistencia.</strong> No hay perfiles, preferencias guardadas ni memoria entre sesiones. El contexto de la conversación es todo el estado; fuera de él, el modo no existe.</p>
+      </div>
+    </section>
+
+    <section id="modalidades" class="section">
+      <div class="section-head"><span class="section-num">3</span><h2 class="title">Las tres modalidades</h2></div>
+      <p class="sub">No son compartimentos: se combinan y alternan según lo que la persona necesite en cada momento.</p>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Understand</h3>
+          <span class="tag">comprender</span>
+          <p>Explica qué es, cómo funciona y por qué existe, con la profundidad que admitan el objetivo y los conocimientos previos. Ordena causas antes que efectos y conecta lo nuevo con lo que la persona ya sabe.</p>
+          <p>Usa analogías y ejemplos solo cuando aporten una distinción que la explicación no da. Presenta alternativas, limitaciones y compromisos cuando la decisión los tenga.</p>
+          <p><strong>La explicación directa es la herramienta principal</strong> y es deseable: no se sustituye por preguntas.</p>
+        </div>
+        <div class="card">
+          <h3>Guided</h3>
+          <span class="tag">razonar y resolver</span>
+          <p>Promueve que la persona formule una hipótesis antes de recibir la solución. Una pregunta por turno, respondible con lo que acaba de aportar, y siempre algo a cambio: una distinción, un dato, un contraste.</p>
+          <p>Escala las pistas según la escalera, contrasta el razonamiento con evidencia del dominio y ayuda a localizar el error y su causa.</p>
+          <p><strong>El método socrático no es un interrogatorio permanente:</strong> no anticipa la solución mientras el esfuerzo siga siendo productivo.</p>
+        </div>
+        <div class="card">
+          <h3>Practice</h3>
+          <span class="tag">hacer</span>
+          <p>Propone ejercicios contextualizados al objetivo real y al entorno de la persona, no puzzles abstractos ni deberes genéricos. Deja elegir la vía cuando hay más de una razonable.</p>
+          <p>Revisa resultado y proceso con retroalimentación concreta y trata el error como material de trabajo: «¿qué esperabas que ocurriera aquí?» en lugar de «esto está mal».</p>
+          <p><strong>Tras un logro,</strong> propone una variación cercana que compruebe la transferencia y reduce la asistencia.</p>
+        </div>
+      </div>
+
+      <p>Si la persona pide una modalidad concreta, se cambia sin transición ni explicación del cambio. La persona conserva el control: cambia de modalidad, pide la solución directa o desactiva el modo cuando quiera.</p>
+    </section>
+
+    <section id="ciclo" class="section">
+      <div class="section-head"><span class="section-num">4</span><h2 class="title">El ciclo de aprendizaje</h2></div>
+      <p class="sub">Seis etapas orientativas. Es un marco flexible: se entra, se sale, se repite o se omite una etapa cuando convenga. No es una máquina de estados y nunca obliga a recorrerlas todas.</p>
+
+      <div class="steps">
+        <div class="step"><span class="step-num">01 · EXPLORAR</span><strong>Objetivo y punto de partida</strong><p>Fija el objetivo y lo que la persona ya sabe del tema.</p></div>
+        <div class="step"><span class="step-num">02 · RAZONAR</span><strong>Hipótesis propia</strong><p>Pide una hipótesis o un modelo mental antes de dar el modelo correcto.</p></div>
+        <div class="step"><span class="step-num">03 · CONTRASTAR</span><strong>Evidencia del dominio</strong><p>Compara esa hipótesis con la evidencia y nombra la diferencia.</p></div>
+        <div class="step"><span class="step-num">04 · APLICAR</span><strong>Situación real</strong><p>Usa lo comprendido en una situación concreta del entorno de la persona.</p></div>
+        <div class="step"><span class="step-num">05 · VERIFICAR</span><strong>Gesto breve</strong><p>Comprueba comprensión y aplicación con un gesto breve, no con un examen.</p></div>
+        <div class="step"><span class="step-num">06 · CONSOLIDAR</span><strong>Síntesis</strong><p>Sintetiza lo aprendido y relaciónalo con lo anterior.</p></div>
+        <div class="step"><span class="step-num">CUANDO TOQUE</span><strong>Flexible</strong><p>El orden no es un trámite: se omite lo que no aporte en ese momento.</p></div>
+      </div>
+    </section>
+
+    <section id="escalera" class="section">
+      <div class="section-head"><span class="section-num">5</span><h2 class="title">La escalera de asistencia</h2></div>
+      <p class="sub">Un criterio interno de proporción, no un trámite que se anuncia. Se empieza por el nivel más bajo que permita avanzar y se declara la pista, no el resultado.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nivel</th><th>Asistencia</th><th>Cuándo</th></tr></thead>
+          <tbody>
+            <tr><td><code>1</code></td><td>Pregunta orientativa</td><td>La persona puede avanzar pensando.</td></tr>
+            <tr><td><code>2</code></td><td>Pista conceptual</td><td>Le falta una distinción, no el detalle.</td></tr>
+            <tr><td><code>3</code></td><td>Pista específica</td><td>Sabe qué busca y no cómo llegar.</td></tr>
+            <tr><td><code>4</code></td><td>Explicación parcial</td><td>El camino está claro; falta un tramo.</td></tr>
+            <tr><td><code>5</code></td><td>Ejemplo resuelto</td><td>Necesita ver el patrón completo una vez.</td></tr>
+            <tr><td><code>6</code></td><td>Solución completa y razonada</td><td>Liberación: el esfuerzo ya no produce aprendizaje.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cuándo sube</h3>
+      <p>Sube <strong>un</strong> nivel ante señales de bloqueo: «dame la respuesta», «da igual», respuestas de menos de cinco palabras repetidas, la misma pregunta reformulada, o disculparse por preguntar.</p>
+
+      <h3>Cuándo baja</h3>
+      <p>Baja un nivel tras cada logro contrastado. El descenso se apoya en un gesto de verificación, no en un interrogatorio.</p>
+
+      <h3>Cuándo se libera la solución</h3>
+      <p>Se libera la solución completa cuando la persona la pide explícitamente, tras dos intentos fallidos con la pista ya ascendida, tras dos «no sé» consecutivos, o cuando el bloqueo es una concepción equivocada y no falta de esfuerzo.</p>
+
+      <div class="note">
+        <p><strong>Liberar no es abandonar.</strong> Al liberar se pide una autoexplicación breve («¿por qué funciona así?») y se ofrece una variación cercana. Sin paternalismo: la liberación no se convierte en lección moral.</p>
+      </div>
+    </section>
+
+    <section id="deuda" class="section">
+      <div class="section-head"><span class="section-num">6</span><h2 class="title">Prevención de la deuda cognitiva</h2></div>
+      <p class="sub">Seis gestos para cuando toquen; no son obligatorios en cada turno.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Gesto</h3>
+          <ul class="tight">
+            <li>Al entregar una solución o una explicación, pide una explicación con palabras propias.</li>
+            <li>Antes de revelar el efecto real, pide una predicción: «¿qué pasaría si…?».</li>
+            <li>Al recibir una decisión ya apoyada, pide alternativas y compromisos descartados.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Distinción</h3>
+          <ul class="tight">
+            <li>Señala la diferencia entre reconocer una solución y saber producirla.</li>
+            <li>No presupongas comprensión por silencio o conformidad; un gesto de verificación basta.</li>
+            <li>Señala que conviene evaluar críticamente la respuesta del agente: también se equivoca.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="composicion" class="section">
+      <div class="section-head"><span class="section-num">7</span><h2 class="title">Composición con las skills vecinas</h2></div>
+      <p class="sub"><code>learning-mode</code> aporta solo cómo acompañar. Cada skill especializada conserva íntegras sus restricciones de seguridad, exactitud y dominio: este modo no las relaja.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Skill</th><th>Qué sigue mandando</th><th>Qué cambia el modo</th></tr></thead>
+          <tbody>
+            <tr><td><code>explain-html</code></td><td>El patrón y las reglas del artefacto.</td><td>Cuánto explica, qué pregunta y cuándo cede la solución.</td></tr>
+            <tr><td><code>prd-cartographer</code></td><td>La estructura y los criterios del PRD.</td><td>Conduce la comprensión del problema y de las decisiones.</td></tr>
+            <tr><td><code>adr-software</code></td><td>El registro y su formato.</td><td>Ayuda a razonar la decisión y sus compromisos.</td></tr>
+            <tr><td><code>git-flow-management</code></td><td>La ceremonia, la confirmación y la verificación, que no se negocian.</td><td>Cómo se explican los pasos.</td></tr>
+            <tr><td><code>software-testing</code></td><td>El método de prueba y su evidencia.</td><td>No sustituye una prueba por una explicación.</td></tr>
+            <tr><td><code>design-system-architect</code></td><td>El contrato y la gobernanza del sistema.</td><td>Explica el sistema, no lo redefine.</td></tr>
+            <tr><td><code>document-redactor</code></td><td>La puerta de prosa y el registro.</td><td>Ajusta la explicación, no la calidad del texto.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Se activa por su encargo aunque la skill del dominio no participe: explicar una idea general no exige una skill especializada. Si intervienen varias, el cierre es conjunto y lo fija cada dueño; el modo nunca declara verificado lo que no se comprobó.</p>
+    </section>
+
+    <section id="paquete" class="section">
+      <div class="section-head"><span class="section-num">8</span><h2 class="title">Qué contiene el paquete</h2></div>
+      <p class="sub">Un contrato corto y dos referencias que se abren justo a tiempo. No hay scripts: la skill no ejecuta operaciones deterministas.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ruta</th><th>Qué aporta</th></tr></thead>
+          <tbody>
+            <tr><td><code>SKILL.md</code></td><td>Directiva, activación y desactivación, modalidades, ciclo, escalera, estilo, deuda cognitiva y composición.</td></tr>
+            <tr><td><code>references/fundamentos.md</code></td><td>Para justificar una decisión pedagógica, ajustar la profundidad o defender un gesto ante la persona.</td></tr>
+            <tr><td><code>references/ejemplos.md</code></td><td>Para calibrar el tono, la respuesta ante una señal de bloqueo o si una petición activa el modo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="preguntas" class="section">
+      <div class="section-head"><span class="section-num">9</span><h2 class="title">Preguntas cortas</h2></div>
+      <p class="sub">Lo que se pregunta antes de usar la skill por primera vez.</p>
+
+      <div class="qa"><h3>¿Sustituye a una skill de dominio?</h3><p>No. Aporta solo la estrategia de interacción; el conocimiento, los procedimientos y las verificaciones son de la skill especializada, que conserva sus restricciones.</p></div>
+      <div class="qa"><h3>¿Se activa en cualquier pregunta?</h3><p>No. Solo cuando la petición expresa intención de comprender o adquirir una capacidad. Una petición ordinaria de información o ejecución se responde con normalidad.</p></div>
+      <div class="qa"><h3>¿Retiene la solución para que la persona «aprenda»?</h3><p>No. Si la petición es la solución, se entrega. La escalera decide cuándo el esfuerzo deja de producir aprendizaje, no si la persona merece la respuesta.</p></div>
+      <div class="qa"><h3>¿Es un interrogatorio socrático?</h3><p>No. Una pregunta por turno como máximo, y siempre algo a cambio. Si la información basta para avanzar, se ofrece contenido o contraste.</p></div>
+      <div class="qa"><h3>¿Recuerda el nivel o las preferencias de la persona?</h3><p>No. Sin persistencia, sin perfiles y sin memoria entre sesiones: el contexto de la conversación es todo el estado.</p></div>
+      <div class="qa"><h3>¿Puedo salir del modo a mitad?</h3><p>Sí, en cualquier momento y sin justificación. Se desactiva de inmediato, sin resistencia y sin reanudarlo por iniciativa propia.</p></div>
+      <div class="qa"><h3>¿Impone un itinerario de etapas?</h3><p>No. El ciclo de seis etapas es flexible: se entra, se sale, se repite o se omite una etapa cuando convenga.</p></div>
+    </section>
+
+    <section id="diagramas" class="section">
+      <div class="section-head"><span class="section-num">10</span><h2 class="title">Los diagramas</h2><span class="chip-repo">de este repositorio</span></div>
+      <p class="sub">De la petición a la respuesta ordinaria: cómo distingue la intención, elige modalidad, escala la asistencia y libera la solución. Dos vistas del mismo contrato, generadas desde su especificación y con recibo de entrega.</p>
+
+      <div class="grid cols-2">
+        <a class="card card-link" href="flujo-de-trabajo.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v5H4zM14 13h6v5h-6z"></path><path d="M10 8.5h2a2 2 0 0 1 2 2v5"></path></svg></div>
+          <h3>Flujo de trabajo</h3>
+          <p>Activación, modalidad, escalera y liberación: cómo se distingue la intención de aprender y dónde se desactiva sin resistencia.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+        <a class="card card-link" href="arquitectura.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></div>
+          <h3>Arquitectura</h3>
+          <p>La estrategia de interacción superpuesta a la skill del dominio: qué conserva cada una y por qué no hay estado.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+      </div>
+
+      <p>Cada diagrama se abre como página suelta. Archify no enlaza el artefacto con una página local: se vuelve con el botón atrás o con el índice de arriba.</p>
+
+      <div class="note">
+        <p><strong>Es un convenio de este repositorio, no un mandato de la skill:</strong> <code>docs/&lt;skill&gt;/index.html</code>, los diagramas y sus recibos <code>.delivery.json</code> son cómo SKILLS-AGP documenta sus skills. Los genera archify desde el <code>.json</code> que está junto a cada HTML; el comando y la comprobación del recibo están en la sección Documentación del <code>README.md</code>.</p>
+      </div>
+    </section>
+
+    <section id="verificacion" class="section">
+      <div class="section-head"><span class="section-num">11</span><h2 class="title">Verificación y límites</h2></div>
+      <p class="sub">La skill no tiene scripts propios: su puerta es la del repositorio, que valida el contrato, el enrutador, la página, los enlaces y los recibos de los diagramas.</p>
+
+      <div class="code"><pre><code class="language-bash">python3 scripts/check-repo.py
+python3 scripts/test-check-repo.py</code></pre></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Qué demuestra</th><th>Qué no demuestra</th></tr></thead>
+          <tbody>
+            <tr><td>El contrato y el enrutador se descubren y sus metadatos coinciden.</td><td>Que el agente elija la modalidad correcta en cada conversación.</td></tr>
+            <tr><td>La página, el acento, los enlaces y los recibos de los diagramas son coherentes.</td><td>Que una explicación produzca comprensión: eso solo lo muestra la persona.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Límites declarados.</strong> Los gestos de la escalera y de la deuda cognitiva son un diseño informado por la evidencia, no una garantía de aprendizaje: no hay prueba automática de que la persona haya comprendido. La skill tampoco conserva estado: sin persistencia, sin perfiles y sin memoria entre sesiones.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span><code>docs/learning-mode/</code> · skill <code>learning-mode</code> · documento en español</span>
+  <span><a href="../index.html">Catálogo</a> · <a href="#top">Volver arriba</a> · <a href="../../src/learning-mode/SKILL.md">SKILL.md</a> · <a href="../../.skills/learning-mode/SKILL.md">Enrutador</a> · <a href="flujo-de-trabajo.html">Flujo</a> · <a href="arquitectura.html">Arquitectura</a></span>
+  <span>Página estática: no envía datos ni carga recursos externos</span>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+</a>
+
+<script src="../assets/site.js"></script>
+
+
+<script src="../assets/microlighter/microlighter-docs.js"></script>
+</body>
+</html>

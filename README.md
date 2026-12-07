@@ -307,6 +307,14 @@ Catálogo demostrativo: [`docs/explain-html/demo/index.html`](docs/explain-html/
 
 Precedencia: la documentación duradera del repositorio es de `document-management-software`; la identidad y el sistema visual de un producto, de `design-system-architect`; la implementación de una interfaz real, de `web-interface-visual-design`. `explain-html` cubre el paso previo: explorar, decidir, probar y comunicar.
 
+### `learning-mode`
+
+Convierte la ayuda en una interacción que aumenta la capacidad de la persona para comprender, razonar y resolver por sí misma, sin sustituir al conocimiento del dominio. Se activa solo cuando la petición expresa intención de aprender —«activa el modo aprendizaje», «quiero aprender cómo funciona X», «guíame para resolver esto sin darme la solución», «quiero aprender haciendo»— y no ante peticiones ordinarias de información o ejecución. Alterna tres modalidades —Understand, Guided y Practice—, recorre un ciclo de seis etapas flexible y escala la asistencia en seis niveles: sube uno por bloqueo, baja uno por logro contrastado y libera la solución completa por cuatro criterios, pidiendo entonces una autoexplicación y una variación cercana. Previene la deuda cognitiva con seis gestos acotados y se compone con las skills especializadas, que conservan íntegras sus restricciones de seguridad, exactitud y verificación. No tiene scripts, perfiles ni persistencia: el contexto de la conversación es todo el estado. Sus gestos son un diseño informado por la evidencia, no una prueba automática de comprensión.
+
+Contrato completo: [`src/learning-mode/SKILL.md`](src/learning-mode/SKILL.md).
+
+Documentación: [`docs/learning-mode/index.html`](docs/learning-mode/index.html), con diagramas de flujo de trabajo y arquitectura.
+
 ## Skills en uso
 
 Skills de terceros fijadas a una versión concreta, para que todas las máquinas trabajen con lo mismo. No son de autoría propia: no se editan aquí, se actualizan sustituyéndolas.
@@ -348,6 +356,7 @@ Documentación: [`docs/skill-creator/index.html`](docs/skill-creator/index.html)
 | [`.skills/security-engineering/SKILL.md`](.skills/security-engineering/SKILL.md) | [`src/security-engineering/SKILL.md`](src/security-engineering/SKILL.md) |
 | [`.skills/playwright-cli-usage/SKILL.md`](.skills/playwright-cli-usage/SKILL.md) | [`src/playwright-cli-usage/SKILL.md`](src/playwright-cli-usage/SKILL.md) |
 | [`.skills/explain-html/SKILL.md`](.skills/explain-html/SKILL.md) | [`src/explain-html/SKILL.md`](src/explain-html/SKILL.md) |
+| [`.skills/learning-mode/SKILL.md`](.skills/learning-mode/SKILL.md) | [`src/learning-mode/SKILL.md`](src/learning-mode/SKILL.md) |
 
 `python scripts/check-repo.py` comprueba que cada enrutador resuelve su contrato desde su propio directorio, que el nombre del enrutador y el del contrato coinciden y que no hay enrutadores huérfanos ni skills canónicas sin enrutador.
 
@@ -493,6 +502,9 @@ Cada skill declara su versión independiente en `metadata.version`; el procedimi
 - `docs/playwright-cli-usage/index.html`: página de entrada a la skill del navegador, con la puerta de confirmación, la escalera de uso, el paquete y el reconocimiento del entorno.
 - `docs/playwright-cli-usage/flujo-de-trabajo.html`: diagrama del flujo, de la pregunta al cierre con la puerta de confirmación.
 - `docs/playwright-cli-usage/arquitectura.html`: diagrama del contrato, sus referencias y la sesión confirmada.
+- `docs/learning-mode/index.html`: página de entrada a la skill de modo aprendizaje, con las tres modalidades, el ciclo, la escalera de asistencia y la composición con las skills del dominio.
+- `docs/learning-mode/flujo-de-trabajo.html`: diagrama del flujo, de la petición a la salida directa con la activación, la escalera y la liberación.
+- `docs/learning-mode/arquitectura.html`: diagrama de la estrategia de interacción superpuesta a la skill del dominio y de la ausencia de estado.
 
 Los diagramas son artefactos de [archify](https://github.com/tt-a1i/archify) 3.2.0. Cada uno tiene su especificación (`*.json`) y su recibo de entrega (`*.delivery.json`) con el `sha256` del HTML y del spec. Para regenerarlos hace falta archify 3.2.0 y el checkout local en `archify/`, ignorado por Git, con el parche local aplicado —los ajustes y su diff versionados en [`docs/archify-local-patch.md`](docs/archify-local-patch.md)—; el comando es el mismo en todas las carpetas de `docs/<skill>/`:
 

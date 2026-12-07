@@ -67,6 +67,8 @@
 :root[data-skill="javascript-idiomatic-style"][data-theme="dark"] {--accent: #fbbf24;--accent-2: #fbbf24;--accent-3: #22d3ee;--accent-soft: rgba(96, 165, 250, .14)}
 :root[data-skill="javascript-testing-and-verification"] {--accent: #0e7490;--accent-2: #0891b2;--accent-3: #b45309;--accent-soft: rgba(14, 116, 144, .10)}
 :root[data-skill="javascript-testing-and-verification"][data-theme="dark"] {--accent: #22d3ee;--accent-2: #22d3ee;--accent-3: #fbbf24;--accent-soft: rgba(96, 165, 250, .14)}
+:root[data-skill="learning-mode"] {--accent: #a21caf;--accent-2: #7c3aed;--accent-3: #0d9488;--accent-soft: rgba(162, 28, 175, .10)}
+:root[data-skill="learning-mode"][data-theme="dark"] {--accent: #e879f9;--accent-2: #a78bfa;--accent-3: #5eead4;--accent-soft: rgba(232, 121, 249, .14)}
 :root[data-skill="playwright-cli-usage"] {--accent: #0e7490;--accent-2: #2563eb;--accent-3: #b45309;--accent-soft: rgba(14, 116, 144, .10)}
 :root[data-skill="playwright-cli-usage"][data-theme="dark"] {--accent: #67e8f9;--accent-2: #93c5fd;--accent-3: #fbbf24;--accent-soft: rgba(103, 232, 249, .14)}
 :root[data-skill="prd-cartographer"] {--accent: #1e40af;--accent-2: #0ea5e9;--accent-3: #6366f1;--accent-soft: rgba(30, 64, 175, .10)}

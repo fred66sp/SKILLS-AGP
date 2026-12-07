@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "1bdb5325-96ee-47d1-bf9e-bd5ad54aac8c",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/learning-mode/flujo-de-trabajo.json",
+  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/learning-mode/flujo-de-trabajo.html",
+  "specification": {
+    "sha256": "5a41e8ee013397978943948731c8af85da77ed79aa932b37e04dea547ef8ee4a",
+    "bytes": 6133
+  },
+  "artifact": {
+    "sha256": "e9b4a44dfa88e909497d0cf2efbe71a5983e576754d3e746d22a55179ae0810a",
+    "bytes": 829530
+  }
+}

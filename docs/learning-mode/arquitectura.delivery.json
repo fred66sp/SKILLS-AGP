@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b6d3edaa-103c-49b7-9905-dbcbef6a069d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/learning-mode/arquitectura.json",
+  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/learning-mode/arquitectura.html",
+  "specification": {
+    "sha256": "2787d5ab92ba82c2bad5261d2d43edd5b5e2252791a19323e045951db4091e46",
+    "bytes": 6175
+  },
+  "artifact": {
+    "sha256": "097137cdbc7bae18c0a019e8a53bbaac334eb6472f86199eddb7e0e8ed9f7992",
+    "bytes": 837136
+  }
+}
