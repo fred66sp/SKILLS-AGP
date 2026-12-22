@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo de trabajo de la skill decision-making",
+    "subtitle": "De la petición a la recomendación: estimar la profundidad, clasificar el problema, elegir el criterio antes de evaluar, cuestionar y decidir con autoridad.",
+    "locale": "es",
+    "output": "docs/decision-making/flujo-de-trabajo.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "persona",
+      "label": "Petición de la persona"
+    },
+    {
+      "id": "metodo",
+      "label": "decision-making: decidir"
+    },
+    {
+      "id": "calculo",
+      "label": "Referencias y cálculo"
+    },
+    {
+      "id": "cierre",
+      "label": "Salida y control",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "activar",
+      "label": "Activar",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "profundidad",
+      "label": "Profundidad",
+      "fromCol": 1,
+      "toCol": 1,
+      "variant": "emphasis"
+    },
+    {
+      "id": "clasificar",
+      "label": "Clasificar",
+      "fromCol": 2,
+      "toCol": 2
+    },
+    {
+      "id": "criterio",
+      "label": "Elegir y evaluar",
+      "fromCol": 3,
+      "toCol": 3
+    },
+    {
+      "id": "cerrar",
+      "label": "Recomendar y autorizar",
+      "fromCol": 4,
+      "toCol": 4,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "peticion",
+    "profundidad",
+    "clasificar",
+    "criterio",
+    "recomendar",
+    "autorizacion"
+  ],
+  "nodes": [
+    {
+      "id": "peticion",
+      "lane": "persona",
+      "col": 0,
+      "type": "external",
+      "label": "Petición",
+      "sublabel": "lenguaje natural",
+      "tag": "declarado",
+      "icon": "start",
+      "width": 116
+    },
+    {
+      "id": "profundidad",
+      "lane": "metodo",
+      "col": 1,
+      "type": "frontend",
+      "label": "Profundidad",
+      "sublabel": "D0 → D3",
+      "tag": "por consecuencias",
+      "width": 116
+    },
+    {
+      "id": "d0",
+      "lane": "persona",
+      "col": 1,
+      "type": "external",
+      "label": "D0: responder",
+      "sublabel": "una o dos frases",
+      "tag": "sin método",
+      "width": 116
+    },
+    {
+      "id": "clasificar",
+      "lane": "metodo",
+      "col": 2,
+      "type": "backend",
+      "label": "Clasificar",
+      "sublabel": "rasgos del problema",
+      "tag": "rasgos combinables",
+      "width": 116
+    },
+    {
+      "id": "referencias",
+      "lane": "calculo",
+      "col": 2,
+      "type": "database",
+      "label": "Referencias",
+      "sublabel": "la del rasgo",
+      "tag": "JiT",
+      "width": 116
+    },
+    {
+      "id": "criterio",
+      "lane": "metodo",
+      "col": 3,
+      "type": "backend",
+      "label": "Criterio",
+      "sublabel": "antes de evaluar",
+      "tag": "explícito",
+      "width": 116
+    },
+    {
+      "id": "script",
+      "lane": "calculo",
+      "col": 3,
+      "type": "database",
+      "label": "criterios.py",
+      "sublabel": "fracciones exactas",
+      "tag": "matriz JSON",
+      "width": 116
+    },
+    {
+      "id": "recomendar",
+      "lane": "metodo",
+      "col": 4,
+      "type": "frontend",
+      "label": "Recomendar",
+      "sublabel": "criterio · trade-offs",
+      "tag": "incertidumbre residual",
+      "width": 116
+    },
+    {
+      "id": "autorizacion",
+      "lane": "cierre",
+      "col": 4,
+      "type": "security",
+      "label": "Autorización",
+      "sublabel": "si la acción la exige",
+      "tag": "pregunta explícita",
+      "icon": "success",
+      "width": 116
+    }
+  ],
+  "edges": [
+    {
+      "id": "estima",
+      "from": "peticion",
+      "to": "profundidad",
+      "label": "estima la profundidad",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "trivial",
+      "from": "profundidad",
+      "to": "d0",
+      "label": "trivial y reversible",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "relevante",
+      "from": "profundidad",
+      "to": "clasificar",
+      "label": "significativa o crítica",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "lee",
+      "from": "clasificar",
+      "to": "referencias",
+      "label": "lee la del rasgo",
+      "variant": "dashed",
+      "role": "main"
+    },
+    {
+      "id": "fija",
+      "from": "clasificar",
+      "to": "criterio",
+      "label": "fija el criterio",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "calcula",
+      "from": "criterio",
+      "to": "script",
+      "label": "si hay matriz numérica",
+      "variant": "dashed",
+      "role": "main"
+    },
+    {
+      "id": "evalua",
+      "from": "criterio",
+      "to": "recomendar",
+      "label": "evalúa y cuestiona",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "exacto",
+      "from": "script",
+      "to": "recomendar",
+      "label": "resultado exacto",
+      "variant": "dashed",
+      "role": "main"
+    },
+    {
+      "id": "eleva",
+      "from": "recomendar",
+      "to": "autorizacion",
+      "label": "si requiere permiso",
+      "variant": "security",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "La profundidad manda",
+      "items": [
+        "D0 es trivial y reversible: se responde en una o dos frases y se termina; D1 compara en 2–5 líneas sin leer referencias",
+        "D2 exige criterio explícito, escenarios y cuestionamiento; D3 añade robustez, sensibilidad, contraste independiente y registro",
+        "Se sube de nivel entre dos dudosos solo si el error es caro o irreversible"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "El criterio se elige antes",
+      "items": [
+        "Elegir el criterio después de ver los resultados es justificar lo que ya se quería",
+        "Una restricción obligatoria no se compensa con ventajas: la alternativa que la incumple queda fuera",
+        "Sin datos no se inventan cifras: Laplace y los pesos se justifican o no se usan"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Recomendar no autoriza",
+      "items": [
+        "Lo irreversible, sensible o fuera del encargo se eleva con una pregunta que nombra la acción y su objetivo",
+        "Negarse y proponer un plan seguro no basta: la pregunta de autorización tiene que estar",
+        "Se pregunta solo si la respuesta cambiaría la recomendación; si no, se cierra con lo que la haría cambiar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-skill="decision-making">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Entrada a la skill decision-making: decide con criterio explícito, proporcional a las consecuencias y sin inventar datos ni exceder su autoridad. Las reglas están en SKILL.md y en las referencias, no copiadas en esta página.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Cpath d='M16 7v18M9 13h14M9 13l-3 7a3 3 0 0 0 6 0zM23 13l-3 7a3 3 0 0 0 6 0z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>decision-making · decidir con criterio</title>
+<script>
+(function () {
+  var skill = document.documentElement.getAttribute("data-skill") || "skills";
+  try {
+    var p = JSON.parse(localStorage.getItem(skill + ":prefs") || "{}");
+    var t = p.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" role="presentation"><rect width="32" height="32" fill="#0f4c5c"></rect><path d="M16 7v18M9 13h14M9 13l-3 7a3 3 0 0 0 6 0zM23 13l-3 7a3 3 0 0 0 6 0z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span class="brand-name">decision-making<small>decidir con criterio</small></span>
+  </a>
+  <span class="topbar-spacer"></span>
+  <a class="icon-btn catalog-btn" href="../index.html" aria-label="Volver al catálogo" title="Volver al catálogo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"></path></svg>
+    <span>Catálogo</span>
+  </a>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema oscuro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    <span>Tema</span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="pill"><span class="dot" aria-hidden="true"></span>método de decisión · profundidad proporcional</span>
+    <h1>Decidir mejor, no <span class="grad">durante más tiempo</span></h1>
+    <p class="lead">La skill <code>decision-making</code> elige el criterio antes de evaluar, clasifica el problema, cuestiona supuestos y sesgos y cierra con una recomendación que declara su incertidumbre. No inventa datos ni ejecuta lo irreversible sin autorización.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#que-hace">Qué hace</a>
+      <a class="btn btn-ghost" href="#profundidad">La profundidad</a>
+      <a class="btn btn-ghost" href="#procedimiento">El procedimiento</a>
+      <a class="btn btn-ghost" href="#criterios">Los criterios</a>
+      <a class="btn btn-ghost" href="#diagramas">Los diagramas</a>
+      <a class="btn btn-ghost" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"></path></svg>
+        Volver al catálogo
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice de la página">
+    <h2>En esta página</h2>
+    <a href="#que-hace">1. Qué hace</a>
+    <a href="#cuando">2. Cuándo se activa</a>
+    <a href="#profundidad">3. La profundidad D0–D3</a>
+    <a href="#procedimiento">4. El procedimiento</a>
+    <a href="#clasificar">5. Clasificar el problema</a>
+    <a href="#criterios">6. Los criterios</a>
+    <a href="#invariantes">7. Invariantes y autoridad</a>
+    <a href="#paquete">8. Qué contiene el paquete</a>
+    <a href="#preguntas">9. Preguntas cortas</a>
+    <a href="#diagramas">10. Los diagramas</a>
+    <a href="#verificacion">11. Verificación y límites</a>
+    <div class="toc-extra"><a href="../index.html">Volver al catálogo</a></div>
+  </nav>
+
+  <main id="contenido">
+    <section id="que-hace" class="section">
+      <div class="section-head"><span class="section-num">1</span><h2 class="title">Qué hace</h2></div>
+      <p class="sub">No existe un criterio universalmente óptimo: elige el que corresponde al objetivo, la información, la incertidumbre y las consecuencias, con el mínimo esfuerzo que deje la decisión suficientemente fundamentada.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situación</th><th>Qué hace la skill</th></tr></thead>
+          <tbody>
+            <tr><td>Duda trivial y reversible.</td><td>Responde en una o dos frases con una opción concreta, sin nombrar el método ni preguntar.</td></tr>
+            <tr><td>Elección con consecuencias ordinarias.</td><td>Comparación breve: filtra lo que incumple una restricción o está dominado y decide.</td></tr>
+            <tr><td>Decisión significativa.</td><td>Criterio explícito, contraste de escenarios, cuestionamiento de supuestos y sesgos.</td></tr>
+            <tr><td>Decisión crítica o irreversible.</td><td>Análisis completo con sensibilidad, robustez y registro de la decisión.</td></tr>
+            <tr><td>Matriz de resultados con números.</td><td>Ejecuta <code>scripts/criterios.py</code> con aritmética exacta en vez de calcular a mano.</td></tr>
+            <tr><td>Hay otros actores que reaccionan.</td><td>Trata el problema como estratégico: razona la mejor respuesta del otro y si la interacción se repite.</td></tr>
+            <tr><td>Falta un dato que solo tiene la persona.</td><td>Pregunta una sola cosa, y solo si cambiaría la recomendación; si no, supuesto declarado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Recomendar no es ejecutar.</strong> Lo irreversible, lo que tiene impacto económico, legal o de seguridad, o lo que queda fuera del encargo se eleva a la persona con una pregunta de autorización explícita.</p>
+      </div>
+    </section>
+
+    <section id="cuando" class="section">
+      <div class="section-head"><span class="section-num">2</span><h2 class="title">Cuándo se activa</h2></div>
+      <p class="sub">La descripción incluye disparadores y exclusiones. Se activa por el problema, no por la palabra «decidir».</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Se activa</h3>
+          <ul class="tight">
+            <li>Elegir entre alternativas con consecuencias relevantes.</li>
+            <li>Comparar opciones con incertidumbre o varios objetivos en conflicto.</li>
+            <li>Resolver una matriz de resultados o aplicar un criterio clásico.</li>
+            <li>Anticipar a un competidor, contraparte o regulador que reacciona.</li>
+            <li>Decidir si conviene esperar, probar o pedir más información.</li>
+            <li>Elegir entre configuraciones, proveedores, inversiones o cursos de acción.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>No se activa</h3>
+          <ul class="tight">
+            <li>Decisiones triviales y reversibles: basta la respuesta directa.</li>
+            <li>Registrar una decisión ya tomada: eso es un ADR.</li>
+            <li>Verificar fuentes o hechos: eso es investigación, no decisión.</li>
+            <li>Asesoramiento financiero personalizado.</li>
+            <li>Una consulta de un dato concreto que no cambia ninguna elección.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>Funciona sola, solo con razonamiento. Si el entorno tiene referencias, scripts, otras skills o subagentes, los aprovecha; su ausencia no la bloquea.</p>
+    </section>
+
+    <section id="profundidad" class="section">
+      <div class="section-head"><span class="section-num">3</span><h2 class="title">La profundidad D0–D3</h2></div>
+      <p class="sub">Se estima por las consecuencias, no por la capacidad de razonar. Si es dudosa entre dos niveles, se toma el superior solo si el error es caro o irreversible.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nivel</th><th>Cuándo</th><th>Qué entrega</th></tr></thead>
+          <tbody>
+            <tr><td><code>D0</code></td><td>Trivial y reversible.</td><td>Una o dos frases, sin nombrar el nivel ni el método y sin preguntar. Termina ahí.</td></tr>
+            <tr><td><code>D1</code></td><td>Ordinaria.</td><td>Comparación breve en 2–5 líneas; no lee referencias.</td></tr>
+            <tr><td><code>D2</code></td><td>Significativa.</td><td>Criterio explícito, escenarios y cuestionamiento; recomendación con razón, descartes en una línea y qué la cambiaría.</td></tr>
+            <tr><td><code>D3</code></td><td>Crítica o irreversible.</td><td>Análisis completo, robustez, sensibilidad, contraste independiente si hay subagentes y registro con <code>assets/registro-decision.md</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>La plantilla no se vuelca en la conversación.</strong> En D3 el registro deja constancia; la respuesta da la recomendación, lo que decide y qué la cambiaría. Se registra solo si la persona lo pide o el entorno lo exige, en el lugar que ya exista (plan de la feature, ADR, memoria del proyecto).</p>
+      </div>
+    </section>
+
+    <section id="procedimiento" class="section">
+      <div class="section-head"><span class="section-num">4</span><h2 class="title">El procedimiento</h2></div>
+      <p class="sub">Nueve pasos, aplicados con la profundidad que la decisión pida. En D0 solo se ejecuta el primero.</p>
+
+      <div class="steps">
+        <div class="step"><span class="step-num">01 · PROFUNDIDAD</span><strong>Estimar D0–D3</strong><p>Por las consecuencias, no por la capacidad de razonar.</p></div>
+        <div class="step"><span class="step-num">02 · ENMARCAR</span><strong>Definir la decisión</strong><p>Objetivo, autoridad, horizonte, restricciones obligatorias y preferencias conocidas.</p></div>
+        <div class="step"><span class="step-num">03 · CLASIFICAR</span><strong>Identificar rasgos</strong><p>Certeza, riesgo, incertidumbre, estratégico, multicriterio o secuencial; pueden combinarse.</p></div>
+        <div class="step"><span class="step-num">04 · EXPLORAR</span><strong>Listar alternativas</strong><p>Incluye mantener, no actuar, posponer, probar y obtener información. Elimina dominadas y las que incumplen una restricción, y lo dice.</p></div>
+        <div class="step"><span class="step-num">05 · SELECCIONAR</span><strong>Elegir criterio</strong><p>Antes de evaluar, según objetivo, información, reversibilidad, tolerancia y coste de equivocarse.</p></div>
+        <div class="step"><span class="step-num">06 · EVALUAR</span><strong>Aplicar el criterio</strong><p>Con números fundamentados, el script; sin ellos, comparación cualitativa por escenario, peor caso y reversibilidad.</p></div>
+        <div class="step"><span class="step-num">07 · CUESTIONAR</span><strong>Buscar el supuesto crítico</strong><p>Sensibilidad, sesgos que apliquen, premortem en D3 y contraste independiente si hay subagentes.</p></div>
+        <div class="step"><span class="step-num">08 · DECIDIR</span><strong>Parar y recomendar</strong><p>Con criterio, razones, trade-offs, incertidumbre residual y qué la cambiaría; autorización explícita si la acción la requiere.</p></div>
+        <div class="step"><span class="step-num">09 · APRENDER</span><strong>Comparar con lo real</strong><p>Solo si se conocen las consecuencias; se juzga la decisión por la información que había, no por el resultado.</p></div>
+      </div>
+    </section>
+
+    <section id="clasificar" class="section">
+      <div class="section-head"><span class="section-num">5</span><h2 class="title">Clasificar el problema</h2></div>
+      <p class="sub">Los rasgos no son compartimentos: un problema puede ser a la vez estratégico, multicriterio y secuencial. De la clasificación sale qué referencia se lee.</p>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Certeza · riesgo · incertidumbre</h3>
+          <p>Resultados conocidos, probabilidades fundamentadas o ausencia de ellas. Una probabilidad es «fundamentada» solo si viene de datos, frecuencias o una base declarada.</p>
+          <p><code>references/criterios-incertidumbre.md</code> · <code>references/riesgo-y-utilidad.md</code></p>
+        </div>
+        <div class="card">
+          <h3>Estratégico</h3>
+          <p>El resultado depende de otros actores. Si alguien reacciona a la decisión, es estratégico aunque se pida solo una probabilidad o una cifra.</p>
+          <p><code>references/teoria-juegos.md</code></p>
+        </div>
+        <div class="card">
+          <h3>Multicriterio</h3>
+          <p>Objetivos en conflicto, con restricciones no compensables. Se ordena con pesos justificados o con dominancia de Pareto, nunca con precisión inventada.</p>
+          <p><code>references/multicriterio.md</code></p>
+        </div>
+        <div class="card">
+          <h3>Secuencial</h3>
+          <p>La decisión cambia las opciones o la información futuras. Entran el valor de esperar, el de probar y el satisficing.</p>
+          <p><code>references/secuencial-y-racionalidad-limitada.md</code></p>
+        </div>
+        <div class="card">
+          <h3>Elegir el criterio</h3>
+          <p>La referencia que ordena la selección según objetivo, información, reversibilidad, riesgo y coste de equivocarse.</p>
+          <p><code>references/seleccion-criterio.md</code></p>
+        </div>
+        <div class="card">
+          <h3>Robustez y sesgos</h3>
+          <p>Qué supuesto cambia la recomendación, qué sesgos aplican y cómo se contramediden.</p>
+          <p><code>references/robustez-y-sesgos.md</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="criterios" class="section">
+      <div class="section-head"><span class="section-num">6</span><h2 class="title">Los criterios</h2></div>
+      <p class="sub">Clásicos, con nombre propio, para que el criterio se declare antes de mirar los números. Cada uno responde a una actitud distinta ante lo desconocido.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterio</th><th>Actitud</th><th>Cuándo encaja</th></tr></thead>
+          <tbody>
+            <tr><td>Maximax</td><td>Optimista</td><td>Coste de equivocarse bajo o apuesta acotada.</td></tr>
+            <tr><td>Maximin de Wald</td><td>Pesimista</td><td>Proteger el peor caso cuando es inasumible.</td></tr>
+            <tr><td>Minimax de pérdidas / Savage</td><td>Arrepentimiento</td><td>Lo caro es haber dejado pasar la alternativa correcta.</td></tr>
+            <tr><td>Hurwicz</td><td>Optimismo graduado</td><td>Se quiere mover el índice entre peor y mejor caso.</td></tr>
+            <tr><td>Laplace</td><td>Equiprobabilidad</td><td>Nada distingue los estados y el supuesto se justifica.</td></tr>
+            <tr><td>Utilidad esperada</td><td>Riesgo con probabilidades</td><td>Hay probabilidades fundamentadas y una función de utilidad razonable.</td></tr>
+            <tr><td>Valor de la información</td><td>Comprar certeza</td><td>Se decide si esperar o estudiar antes de actuar.</td></tr>
+            <tr><td>Pareto / dominancia</td><td>Sin renunciar a nada</td><td>Descartar alternativas dominadas antes de ponderar.</td></tr>
+            <tr><td>Restricción no compensable</td><td>Filtro duro</td><td>Legal, seguridad, presupuesto insalvable: la alternativa queda fuera.</td></tr>
+            <tr><td>Teoría de juegos</td><td>Interacción</td><td>Otro actor responde, coopera o compite; puede repetirse.</td></tr>
+            <tr><td>Satisficing</td><td>Suficientemente bueno</td><td>Coste de seguir buscando mayor que la mejora esperada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>El script <code>scripts/criterios.py</code> calcula con fracciones exactas: maximax, maximin, Savage, Laplace, Hurwicz con barrido de alfa, dominadas, matriz de arrepentimiento, valor esperado y EVPI cuando hay probabilidades. Devuelve código 2 si el JSON es inválido y avisa cuando los criterios discrepan.</p>
+    </section>
+
+    <section id="invariantes" class="section">
+      <div class="section-head"><span class="section-num">7</span><h2 class="title">Invariantes y autoridad</h2></div>
+      <p class="sub">Reglas que no se negocian con la profundidad ni con el criterio elegido.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Lo que nunca se hace</h3>
+          <ul class="tight">
+            <li>Inventar hechos, probabilidades, pesos, puntuaciones o evidencias; lo desconocido se declara.</li>
+            <li>Elegir el criterio después de ver los resultados para justificar lo que ya se quería.</li>
+            <li>Compensar una restricción obligatoria con ventajas en otros criterios.</li>
+            <li>Usar equiprobabilidad o pesos sin justificarlos; la confianza del modelo no es una probabilidad.</li>
+            <li>Introducir precisión numérica artificial cuando faltan datos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Lo que siempre se hace</h3>
+          <ul class="tight">
+            <li>Etiquetar cada dato como hecho, estimación con su base, hipótesis, preferencia o desconocido.</li>
+            <li>Considerar las consecuencias de no actuar.</li>
+            <li>Respetar la autoridad de la persona: recomendar no autoriza a ejecutar.</li>
+            <li>Usar el lugar de registro que el entorno ya tenga; la plantilla es el formato por defecto.</li>
+            <li>Elevar lo irreversible, lo sensible o lo que queda fuera del encargo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>La pregunta de autorización no se sustituye por un plan seguro.</strong> Cuando la acción la requiere, la respuesta termina con una pregunta explícita que nombra la acción y su objetivo: «¿Autorizas borrar los duplicados de la tabla X tras la copia de seguridad?».</p>
+      </div>
+    </section>
+
+    <section id="paquete" class="section">
+      <div class="section-head"><span class="section-num">8</span><h2 class="title">Qué contiene el paquete</h2></div>
+      <p class="sub">Un contrato corto, diez referencias que se abren justo a tiempo, dos plantillas y dos scripts con prueba.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ruta</th><th>Qué aporta</th></tr></thead>
+          <tbody>
+            <tr><td><code>SKILL.md</code></td><td>Invariantes, procedimiento de nueve pasos, profundidad, composición y manejo de errores.</td></tr>
+            <tr><td><code>references/seleccion-criterio.md</code></td><td>Qué criterio corresponde según objetivo, información, reversibilidad y coste de equivocarse.</td></tr>
+            <tr><td><code>references/criterios-incertidumbre.md</code></td><td>Maximax, maximin, Savage, Hurwicz, Laplace y sus cuentas sin probabilidades.</td></tr>
+            <tr><td><code>references/riesgo-y-utilidad.md</code></td><td>Utilidad esperada, árboles, Bayes y valor de la información.</td></tr>
+            <tr><td><code>references/multicriterio.md</code></td><td>Pareto, pesos justificados, matrices y restricciones no compensables.</td></tr>
+            <tr><td><code>references/teoria-juegos.md</code></td><td>Equilibrio, dominancia, dilema del prisionero y repetición.</td></tr>
+            <tr><td><code>references/secuencial-y-racionalidad-limitada.md</code></td><td>Decisiones encadenadas, opciones futuras, satisficing y parada.</td></tr>
+            <tr><td><code>references/robustez-y-sesgos.md</code></td><td>Sensibilidad, sesgos frecuentes y contramedidas.</td></tr>
+            <tr><td><code>references/ejemplos.md</code></td><td>Casos donde lo correcto es no actuar, probar, elevar o no analizar.</td></tr>
+            <tr><td><code>references/fuentes.md</code> · <code>references/evaluacion.md</code></td><td>Procedencia y evaluación de la skill; no se leen para decidir.</td></tr>
+            <tr><td><code>assets/matriz-decision.md</code> · <code>assets/registro-decision.md</code></td><td>Plantillas de matriz multicriterio y de registro de una decisión D3.</td></tr>
+            <tr><td><code>scripts/criterios.py</code> · <code>scripts/test-criterios.py</code></td><td>Aritmética exacta de los criterios sobre una matriz JSON, con su prueba.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="preguntas" class="section">
+      <div class="section-head"><span class="section-num">9</span><h2 class="title">Preguntas cortas</h2></div>
+      <p class="sub">Lo que se pregunta antes de usar la skill por primera vez.</p>
+
+      <div class="qa"><h3>¿Siempre hace un análisis largo?</h3><p>No. La profundidad se estima por las consecuencias: una decisión trivial se responde en una o dos frases y termina ahí.</p></div>
+      <div class="qa"><h3>¿Puedo elegir el criterio después de ver los resultados?</h3><p>No. El criterio se elige antes de evaluar; hacerlo después es elegir el que justifica una alternativa preconcebida.</p></div>
+      <div class="qa"><h3>¿Ejecuta la decisión?</h3><p>No por recomendarla. Lo irreversible, lo sensible o lo que queda fuera del encargo termina en una pregunta de autorización explícita.</p></div>
+      <div class="qa"><h3>¿Qué pasa si no hay probabilidades fiables?</h3><p>Se trata como incertidumbre: criterios sin probabilidades o comparación cualitativa por escenario. No se inventan cifras.</p></div>
+      <div class="qa"><h3>¿Y si hay un competidor o contraparte?</h3><p>El problema pasa a ser estratégico: se razona la mejor respuesta del otro para cada alternativa y si la interacción se repite.</p></div>
+      <div class="qa"><h3>¿Necesita Python?</h3><p>Solo para la matriz numérica. Sin intérprete, se calcula a mano siguiendo la referencia y se muestran las cuentas.</p></div>
+    </section>
+
+    <section id="diagramas" class="section">
+      <div class="section-head"><span class="section-num">10</span><h2 class="title">Los diagramas</h2><span class="chip-repo">de este repositorio</span></div>
+      <p class="sub">De la petición a la recomendación: cómo se estima la profundidad, se clasifica, se elige el criterio y se decide con autoridad. Dos vistas del mismo contrato, generadas desde su especificación y con recibo de entrega.</p>
+
+      <div class="grid cols-2">
+        <a class="card card-link" href="flujo-de-trabajo.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v5H4zM14 13h6v5h-6z"></path><path d="M10 8.5h2a2 2 0 0 1 2 2v5"></path></svg></div>
+          <h3>Flujo de trabajo</h3>
+          <p>Profundidad, clasificación, criterio, evaluación y cierre: dónde se detiene en D0 y dónde se eleva a la persona.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+        <a class="card card-link" href="arquitectura.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></div>
+          <h3>Arquitectura</h3>
+          <p>El contrato, sus referencias justo a tiempo, el script exacto y las skills vecinas: qué conserva cada pieza.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+      </div>
+
+      <p>Cada diagrama se abre como página suelta. Archify no enlaza el artefacto con una página local: se vuelve con el botón atrás o con el índice de arriba.</p>
+
+      <div class="note">
+        <p><strong>Es un convenio de este repositorio, no un mandato de la skill:</strong> <code>docs/&lt;skill&gt;/index.html</code>, los diagramas y sus recibos <code>.delivery.json</code> son cómo SKILLS-AGP documenta sus skills. Los genera archify desde el <code>.json</code> que está junto a cada HTML; el comando y la comprobación del recibo están en la sección Documentación del <code>README.md</code>.</p>
+      </div>
+    </section>
+
+    <section id="verificacion" class="section">
+      <div class="section-head"><span class="section-num">11</span><h2 class="title">Verificación y límites</h2></div>
+      <p class="sub">La skill trae una prueba propia para su script y, como paquete del repositorio, pasa la puerta común.</p>
+
+      <div class="code"><pre><code class="language-bash">python3 src/decision-making/scripts/test-criterios.py
+python3 scripts/check-repo.py</code></pre></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Qué demuestra</th><th>Qué no demuestra</th></tr></thead>
+          <tbody>
+            <tr><td>La prueba del script: 13 casos cubren cálculo exacto, entradas inválidas, empates y discrepancias.</td><td>Que el criterio elegido para un problema real sea el adecuado: eso es juicio.</td></tr>
+            <tr><td>La puerta del repositorio: contrato, enrutador, página, enlaces y recibos de los diagramas.</td><td>Que una recomendación sea buena: depende de los datos y supuestos declarados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Límites declarados.</strong> La evaluación que acompaña a la skill es orientativa: seis casos, una ejecución por celda y una rúbrica estricta aplicada por un único evaluador. Los criterios no convierten una estimación en un hecho, y la skill no sustituye el asesoramiento legal, médico o financiero personalizado.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span><code>docs/decision-making/</code> · skill <code>decision-making</code> · documento en español</span>
+  <span><a href="../index.html">Catálogo</a> · <a href="#top">Volver arriba</a> · <a href="../../src/decision-making/SKILL.md">SKILL.md</a> · <a href="../../.skills/decision-making/SKILL.md">Enrutador</a> · <a href="flujo-de-trabajo.html">Flujo</a> · <a href="arquitectura.html">Arquitectura</a></span>
+  <span>Página estática: no envía datos ni carga recursos externos</span>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+</a>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -17,6 +17,7 @@
 - [`explain-html`](src/explain-html/SKILL.md)
 - [`prd-cartographer`](src/prd-cartographer/SKILL.md)
 - [`adr-software`](src/adr-software/SKILL.md)
+- [`decision-making`](src/decision-making/SKILL.md)
 - [`go-cli-ai-first`](src/go-cli-ai-first/SKILL.md)
 - [`go-idiomatic-style`](src/go-idiomatic-style/SKILL.md)
 - [`go-errors-and-lifecycle`](src/go-errors-and-lifecycle/SKILL.md)
