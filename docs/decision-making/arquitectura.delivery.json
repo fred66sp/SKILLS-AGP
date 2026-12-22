@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6111dcc8-f740-49bf-be53-f684691651f4",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/decision-making/arquitectura.json",
+  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/decision-making/arquitectura.html",
+  "specification": {
+    "sha256": "05bdbd949bf16f6288edb0dd13cd4ecad0ad77ff079d1b888f8d95b8aaabac43",
+    "bytes": 6513
+  },
+  "artifact": {
+    "sha256": "bfa5ff55fd50c9e4aa2ddd66c7962815c2dee080f649814588afd32344fd06f7",
+    "bytes": 835684
+  }
+}

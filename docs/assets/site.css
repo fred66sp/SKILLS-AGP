@@ -67,6 +67,8 @@
 :root[data-skill="javascript-idiomatic-style"][data-theme="dark"] {--accent: #fbbf24;--accent-2: #fbbf24;--accent-3: #22d3ee;--accent-soft: rgba(96, 165, 250, .14)}
 :root[data-skill="javascript-testing-and-verification"] {--accent: #0e7490;--accent-2: #0891b2;--accent-3: #b45309;--accent-soft: rgba(14, 116, 144, .10)}
 :root[data-skill="javascript-testing-and-verification"][data-theme="dark"] {--accent: #22d3ee;--accent-2: #22d3ee;--accent-3: #fbbf24;--accent-soft: rgba(96, 165, 250, .14)}
+:root[data-skill="decision-making"] {--accent: #0f4c5c;--accent-2: #2563eb;--accent-3: #b45309;--accent-soft: rgba(15, 76, 92, .10)}
+:root[data-skill="decision-making"][data-theme="dark"] {--accent: #5eead4;--accent-2: #93c5fd;--accent-3: #fbbf24;--accent-soft: rgba(94, 234, 212, .14)}
 :root[data-skill="learning-mode"] {--accent: #a21caf;--accent-2: #7c3aed;--accent-3: #0d9488;--accent-soft: rgba(162, 28, 175, .10)}
 :root[data-skill="learning-mode"][data-theme="dark"] {--accent: #e879f9;--accent-2: #a78bfa;--accent-3: #5eead4;--accent-soft: rgba(232, 121, 249, .14)}
 :root[data-skill="playwright-cli-usage"] {--accent: #0e7490;--accent-2: #2563eb;--accent-3: #b45309;--accent-soft: rgba(14, 116, 144, .10)}

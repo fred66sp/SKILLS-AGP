@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de la skill decision-making",
+    "subtitle": "Un contrato de método, referencias justo a tiempo, plantillas y un script exacto: la decisión es del agente, la autoridad de la persona.",
+    "locale": "es",
+    "output": "docs/decision-making/arquitectura.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "persona",
+      "type": "external",
+      "label": "Persona",
+      "sublabel": "encarga la decisión",
+      "icon": "person",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "agente",
+      "type": "external",
+      "label": "Agente anfitrión",
+      "sublabel": "descubre y carga",
+      "pos": [
+        240,
+        60
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "decision",
+      "type": "frontend",
+      "label": "decision-making",
+      "sublabel": "método de decisión",
+      "tag": "sin dominio propio",
+      "pos": [
+        460,
+        60
+      ],
+      "size": [
+        180,
+        66
+      ]
+    },
+    {
+      "id": "contrato",
+      "type": "database",
+      "label": "SKILL.md",
+      "sublabel": "invariantes y 9 pasos",
+      "tag": "contrato",
+      "pos": [
+        700,
+        54
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "referencias",
+      "type": "database",
+      "label": "references/",
+      "sublabel": "10 métodos",
+      "tag": "JiT según el rasgo",
+      "pos": [
+        700,
+        130
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "plantillas",
+      "type": "database",
+      "label": "assets/",
+      "sublabel": "matriz · registro",
+      "tag": "plantillas",
+      "pos": [
+        700,
+        206
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "script",
+      "type": "backend",
+      "label": "criterios.py",
+      "sublabel": "fracciones exactas",
+      "tag": "con prueba propia",
+      "pos": [
+        940,
+        130
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "vecinas",
+      "type": "security",
+      "label": "Skills vecinas",
+      "sublabel": "adr · seguridad · PRD",
+      "tag": "conservan su contrato",
+      "pos": [
+        460,
+        240
+      ],
+      "size": [
+        180,
+        70
+      ]
+    },
+    {
+      "id": "salida",
+      "type": "frontend",
+      "label": "Recomendación",
+      "sublabel": "criterio · trade-offs",
+      "tag": "incertidumbre residual",
+      "pos": [
+        878,
+        240
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "icon": "success"
+    },
+    {
+      "id": "gate",
+      "type": "backend",
+      "label": "check-repo.py",
+      "sublabel": "contrato · enrutador · página",
+      "tag": "puerta del repositorio",
+      "pos": [
+        700,
+        430
+      ],
+      "size": [
+        180,
+        66
+      ]
+    },
+    {
+      "id": "docs",
+      "type": "external",
+      "label": "Página de docs",
+      "sublabel": "index · flujo · arquitectura",
+      "pos": [
+        940,
+        430
+      ],
+      "size": [
+        180,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Paquete de la skill",
+      "wraps": [
+        "decision",
+        "contrato",
+        "referencias",
+        "plantillas",
+        "script"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Superficie que compone",
+      "wraps": [
+        "vecinas",
+        "salida",
+        "gate"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "encarga",
+      "from": "persona",
+      "to": "agente",
+      "label": "encarga",
+      "variant": "emphasis"
+    },
+    {
+      "id": "carga",
+      "from": "agente",
+      "to": "decision",
+      "label": "carga",
+      "variant": "emphasis"
+    },
+    {
+      "id": "aplica",
+      "from": "decision",
+      "to": "contrato",
+      "label": "aplica",
+      "variant": "emphasis"
+    },
+    {
+      "id": "consulta",
+      "from": "decision",
+      "to": "referencias",
+      "label": "consulta",
+      "variant": "dashed"
+    },
+    {
+      "id": "calcula",
+      "from": "decision",
+      "to": "script",
+      "label": "calcula",
+      "variant": "emphasis"
+    },
+    {
+      "id": "constancia",
+      "from": "decision",
+      "to": "plantillas",
+      "label": "deja constancia",
+      "variant": "dashed"
+    },
+    {
+      "id": "compone",
+      "from": "decision",
+      "to": "vecinas",
+      "label": "compone, no sustituye",
+      "variant": "emphasis"
+    },
+    {
+      "id": "forma",
+      "from": "decision",
+      "to": "salida",
+      "label": "método y cierre",
+      "variant": "emphasis"
+    },
+    {
+      "id": "comprueba",
+      "from": "salida",
+      "to": "gate",
+      "label": "se comprueba",
+      "variant": "security"
+    },
+    {
+      "id": "documenta",
+      "from": "gate",
+      "to": "docs",
+      "label": "documenta",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "El paquete de la skill",
+      "items": [
+        "SKILL.md fija invariantes, procedimiento de nueve pasos, profundidad D0–D3, composición y manejo de errores",
+        "references/ tiene diez métodos y se abre solo la que el rasgo del problema pide; fuentes y evaluación no se leen para decidir",
+        "assets/ guarda la matriz multicriterio y el registro D3; scripts/criterios.py hace la aritmética exacta y su prueba la cubre"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Profundidad proporcional",
+      "items": [
+        "Se estima por las consecuencias, no por la capacidad de razonar: D0 termina en una o dos frases",
+        "D1 no lee referencias; D2 contrasta escenarios y supuestos; D3 añade sensibilidad, robustez y contraste independiente",
+        "La profundidad no relaja las invariantes: no se compensa una restricción ni se inventan datos"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Autoridad y registro",
+      "items": [
+        "Recomendar no autoriza a ejecutar: lo irreversible o sensible se eleva con una pregunta explícita",
+        "El registro usa el lugar que el entorno ya tenga; la plantilla es solo el formato por defecto",
+        "Funciona sola con razonamiento: sin referencias accesibles, las invariantes y el procedimiento bastan"
+      ]
+    }
+  ]
+}

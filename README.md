@@ -88,6 +88,14 @@ Crea y mantiene Architecture Decision Records con contrato de agente. Antes de e
 
 Contrato completo: [`src/adr-software/SKILL.md`](src/adr-software/SKILL.md).
 
+### `decision-making`
+
+Decide de forma fundamentada y proporcional a las consecuencias: estima una profundidad D0–D3, enmarca la decisión con su autoridad y restricciones, clasifica el problema —certeza, riesgo, incertidumbre, interacción estratégica, multicriterio, secuencial— y elige el criterio **antes** de evaluar: maximax, maximin de Wald, minimax de pérdidas, arrepentimiento de Savage, Hurwicz, Laplace, utilidad esperada, valor de la información, Pareto, restricciones no compensables, teoría de juegos o satisficing. Un problema con actores que reaccionan se trata como estratégico aunque se pida solo una cifra. Cuestiona el supuesto que cambiaría la recomendación, revisa sesgos y comprueba la robustez. Mantiene invariantes anti-invención: no fabrica hechos, probabilidades ni pesos; etiqueta cada dato como hecho, estimación, hipótesis, preferencia o desconocido; una restricción obligatoria no se compensa; y recomendar no autoriza a ejecutar: lo irreversible o sensible se eleva con una pregunta de autorización explícita. Incluye `scripts/criterios.py`, aritmética exacta con fracciones sobre una matriz JSON, y su prueba.
+
+Contrato completo: [`src/decision-making/SKILL.md`](src/decision-making/SKILL.md).
+
+Documentación: [`docs/decision-making/index.html`](docs/decision-making/index.html), con diagramas de flujo de trabajo y arquitectura.
+
 ### `go-cli-ai-first`
 
 Fija el contrato de una CLI en Go antes de implementarla. El consumidor principal es un agente, así que los comandos y las flags no cambian sin motivo: `stdout` lleva el resultado, `stderr` el diagnóstico y el JSON de éxito o de error tiene un sobre estable. Los códigos de salida son acotados; el modo no interactivo, `--dry-run` y `--yes` cubren la automatización y lo destructivo. Añade idempotencia, salida limitada, cancelación por señal y ayuda como mecanismo de descubrimiento. Incluye una ficha de comando y una referencia con la gramática, el sobre JSON y las reglas de compatibilidad.
@@ -357,6 +365,7 @@ Documentación: [`docs/skill-creator/index.html`](docs/skill-creator/index.html)
 | [`.skills/playwright-cli-usage/SKILL.md`](.skills/playwright-cli-usage/SKILL.md) | [`src/playwright-cli-usage/SKILL.md`](src/playwright-cli-usage/SKILL.md) |
 | [`.skills/explain-html/SKILL.md`](.skills/explain-html/SKILL.md) | [`src/explain-html/SKILL.md`](src/explain-html/SKILL.md) |
 | [`.skills/learning-mode/SKILL.md`](.skills/learning-mode/SKILL.md) | [`src/learning-mode/SKILL.md`](src/learning-mode/SKILL.md) |
+| [`.skills/decision-making/SKILL.md`](.skills/decision-making/SKILL.md) | [`src/decision-making/SKILL.md`](src/decision-making/SKILL.md) |
 
 `python scripts/check-repo.py` comprueba que cada enrutador resuelve su contrato desde su propio directorio, que el nombre del enrutador y el del contrato coinciden y que no hay enrutadores huérfanos ni skills canónicas sin enrutador.
 
@@ -396,6 +405,7 @@ python src/playwright-cli-usage/scripts/test-preflight.py
 python src/document-redactor/scripts/test-redactor.py
 python src/software-testing/scripts/test-case-check.py
 python src/design-system-architect/scripts/test-design-system.py
+python src/decision-making/scripts/test-criterios.py
 python src/explain-html/scripts/test-check-artifact.py
 python src/explain-html/scripts/check-artifact.py docs/explain-html/demo/index.html \
   docs/explain-html/demo/demo-exploracion.html \
@@ -505,6 +515,9 @@ Cada skill declara su versión independiente en `metadata.version`; el procedimi
 - `docs/learning-mode/index.html`: página de entrada a la skill de modo aprendizaje, con las tres modalidades, el ciclo, la escalera de asistencia y la composición con las skills del dominio.
 - `docs/learning-mode/flujo-de-trabajo.html`: diagrama del flujo, de la petición a la salida directa con la activación, la escalera y la liberación.
 - `docs/learning-mode/arquitectura.html`: diagrama de la estrategia de interacción superpuesta a la skill del dominio y de la ausencia de estado.
+- `docs/decision-making/index.html`: página de entrada a la skill de toma de decisiones, con la profundidad D0–D3, el procedimiento de nueve pasos, los criterios clásicos y las invariantes de autoridad.
+- `docs/decision-making/flujo-de-trabajo.html`: diagrama del flujo, de la petición a la recomendación con la profundidad, la clasificación y la autorización.
+- `docs/decision-making/arquitectura.html`: diagrama del contrato, las referencias justo a tiempo, el script exacto y las skills vecinas.
 
 Los diagramas son artefactos de [archify](https://github.com/tt-a1i/archify) 3.2.0. Cada uno tiene su especificación (`*.json`) y su recibo de entrega (`*.delivery.json`) con el `sha256` del HTML y del spec. Para regenerarlos hace falta archify 3.2.0 y el checkout local en `archify/`, ignorado por Git, con el parche local aplicado —los ajustes y su diff versionados en [`docs/archify-local-patch.md`](docs/archify-local-patch.md)—; el comando es el mismo en todas las carpetas de `docs/<skill>/`:
 

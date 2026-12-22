@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "30a38446-d6a0-4ec6-8e18-c49cf2be6fd9",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/decision-making/flujo-de-trabajo.json",
+  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/decision-making/flujo-de-trabajo.html",
+  "specification": {
+    "sha256": "eadcf42be970c730190cba176f729ba241b342275e147074c69c7e88f0e4150c",
+    "bytes": 6508
+  },
+  "artifact": {
+    "sha256": "2199ba3254ced6c5bc9829cae1daa0dd753694a88979451796e7a7f20357e4c3",
+    "bytes": 831702
+  }
+}
