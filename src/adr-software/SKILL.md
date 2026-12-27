@@ -2,7 +2,7 @@
 name: adr-software
 description: "Crea y mantiene Architecture Decision Records (ADR) con contrato de agente: decide si una decisión merece un ADR, captura la intención sin interrogar, redacta contexto, decisión, alcance, alternativas, consecuencias y verificación en formato simple o MADR, y valida el resultado con una puerta determinista. Úsala cuando haya que proponer, redactar, revisar, aceptar, rechazar, deprecar o sustituir un ADR, inicializar el directorio y el índice, o comprobar sus convenciones. No la uses para diseñar la arquitectura, para PRD o requisitos de producto, ni para documentación general del proyecto."
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
 ---
 
 # ADR de software
@@ -47,8 +47,8 @@ Escribe ADR para que un agente pueda implementar la decisión sin volver a pregu
 5. Si el cambio altera la decisión, el motivo, el alcance, las alternativas o la relación con otros ADR, vuelve a preguntar. Detente cuando puedas redactar todas las secciones sin inventar nada; si dudas de alguna, pregunta una vez más.
 
 **Paso 4: Decidir si procede un ADR.**
-1. Crea un ADR cuando la decisión sea difícil de revertir, afecte a varios módulos o equipos, imponga una restricción duradera, tenga alternativas reales o su coste de cambio sea alto.
-2. No crees un ADR para una decisión trivial, reversible y local, para un detalle de implementación sin consecuencias ni para una preferencia sin impacto. Si no procede, dilo y no generes el archivo.
+1. Crea un ADR solo cuando la decisión cumpla las tres condiciones: es difícil de revertir (su coste de cambio futuro es alto, afecta a varios módulos o equipos o impone una restricción duradera), resulta sorprendente sin contexto (un lector futuro se preguntará por qué se hizo así) y es el resultado de un trade-off real (había alternativas y se eligió una por motivos concretos).
+2. Si falta cualquiera de las tres, no crees un ADR: una decisión trivial, reversible o local, un detalle de implementación sin consecuencias o una preferencia sin impacto no lo necesitan. Dilo y no generes el archivo; si la persona pide uno, explica qué condición falta.
 3. Si la decisión no está tomada, redacta el ADR como `proposed` con las preguntas abiertas visibles. No la presentes como aceptada.
 
 **Paso 5: Redactar.**

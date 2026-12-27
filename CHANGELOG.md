@@ -22,6 +22,18 @@ Las categorías —Añadido, Corregido, Modificado— vienen de [Keep a Changelo
 
 ### Modificado
 
+- `CONTRIBUTING.md`: criterios de descomposición de tareas adaptados de `to-tickets` de mattpocock/skills (MIT): slices verticales con comportamiento observable, dependencias explícitas con la operación de bloqueo del tablero, trabajo por frontera de tareas listas y refactores anchos con expand-contract. Sin contradecir `.tasks-ai/AGENTS.md` ni el contrato de etiquetas. (sk-86.)
+
+- `docs/best-practices-create-skills/README.md` y `README.md`: nueva sección «Escribir documentos para agentes» con las dos cargas, punteros de contexto con ramas de disparo, divulgación progresiva, palabras guía, poda de no-ops y criterios de finalización; la guía declara la inspiración en `writing-for-agents` de mattpocock/skills (MIT) y el README añade esa fuente con la regla de reescribir ideas y conservar atribución si se reutiliza texto literal. (sk-81.)
+
+- Skill `adr-software` 0.2.0: el criterio de procedencia del ADR exige las tres condiciones —difícil de revertir, sorprendente sin contexto y resultado de un trade-off real—; si falta una, no se crea el ADR y se explica cuál falta. Página sincronizada. (sk-82.)
+
+- Skill `decision-making` 1.2.0: el Paso 2 gana la frontera de decisiones adaptada de `grilling`, con una pregunta por turno: el agente investiga los hechos, la persona decide, cada pregunta lleva recomendación y el proceso termina cuando la frontera está vacía. Nueva referencia `references/frontera-de-decisiones.md`, página y recuento de referencias sincronizados. (sk-83.)
+
+- Skill `software-testing` 0.3.0: `references/test-design.md` añade la elección de seam con nota de qué captura y qué no, y los anti-patrones de test acoplado a la implementación, tautológico, mock drift y slicing horizontal. El contrato pide fijar el seam antes de escribir pruebas junto a la implementación. Página sincronizada. (sk-84.)
+
+- Skill `git-flow-management` 1.1.0: nueva referencia `references/pull-request.md` con resumen visual mínimo, evidencia antes/después y peligro del merge (puerta de una o dos direcciones y blast radius), solo cuando el repositorio ya tiene mecanismo de PR. Contrato y página sincronizados. (sk-85.)
+
 - `CONTRIBUTING.md`: el protocolo de experimentos admite brazos que restan. Junto a los seis puntos, una entrada «Ablación» declara cómo se corre un brazo con una pieza del entorno ya activa desactivada —referencia, script, memoria o puerta— sobre el mismo lote y el mismo modelo congelados, y qué se anota cuando no hay diferencia medible. No añade clase de veredicto: reusa las cuatro. (sk-70.)
 
 - `README.md`, `CONTRIBUTING.md`, `PRODUCT.md` y `llms.txt`: los mapas documentales describen la configuración real. `opencode.json` solo declara el `$schema` y los agentes y enrutadores globales viven en el estado local de cada máquina; se retira la referencia obsoleta a `.opencode/context.md` como bitácora —el tablero de `.tasks-ai/` ya cubre esa responsabilidad— y `llms.txt` enlaza el contrato de `animations-expert`, que faltaba. (sk-69.)

@@ -70,6 +70,17 @@ Cualquier otra cosa entra por una rama corta. Ante la duda, rama.
 
 El tablero tasks-ai de `.tasks-ai/` es el registro del trabajo pendiente y en curso; sustituye a `BACKLOG.md`, retirado. Se trabaja en una tarea por cambio y la tarea se crea antes de tocar ficheros. Al empezar, pasa a `in_progress`; los avances, las decisiones y los bloqueos van en comentarios en el momento en que surgen. El commit va antes que el cierre: el tablero no guarda estado de Git, así que no registra ramas, hashes ni si el cambio está publicado. Las órdenes están en [`.tasks-ai/AGENTS.md`](.tasks-ai/AGENTS.md) y las reglas de etiquetas en [`.tasks-ai/CONTRATO_ETIQUETAS.md`](.tasks-ai/CONTRATO_ETIQUETAS.md).
 
+### Descomposición de tareas
+
+Al abrir una épica o planificar un trabajo, aplica estas reglas adaptadas de `to-tickets` de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT):
+
+- **Slice vertical:** cada tarea recorre todas las capas necesarias para entregar un comportamiento observable de extremo a extremo; no es una capa suelta. Debe poder demostrarse o verificarse por sí sola y caber en una sesión con contexto nuevo.
+- **Dependencias explícitas:** si una tarea necesita otra antes de empezar, se declara con la operación de bloqueo del tablero (`tasks_block` por AIF) en lugar de dejar la relación en la prosa. Una tarea sin bloqueantes abiertos está lista para empezar.
+- **Frontera:** se trabaja por frontera, el conjunto de tareas abiertas cuyos bloqueantes están cerrados. En una cadena lineal, el orden es de arriba abajo; en un grafo, cualquier tarea de la frontera puede elegirse. No se pre-descompone el trabajo que todavía no se puede formular con precisión: se anota en la épica como pendiente de especificar y se convierte en tarea cuando la frontera lo aclara.
+- **Refactor ancho con expand-contract:** una migración mecánica que rompe miles de llamadas a la vez no se fuerza en un slice vertical. Primero se expande la forma nueva junto a la vieja para que nada se rompa; luego se migran los llamadores por lotes, cada lote una tarea bloqueada por la expansión; por último se contrata: se elimina la forma vieja en una tarea bloqueada por todos los lotes.
+- **Antes de crear tareas hijas de una épica**, comprueba que la petición original y el criterio observable de cada hija están en su descripción y que la épica sigue abierta hasta que cierren todas.
+
+
 ## Evaluar una skill con experimentos
 
 Las puertas del repositorio (`check-repo.py`, versionado, enrutadores, recibos) comprueban que una skill está bien formada; no comprueban que funciona. Si una skill funciona lo decide un experimento con criterios previos: **ninguna fase, versión o afirmación de «funciona» se cierra sin un protocolo ejecutado con sus criterios fijados de antemano, y una salida convincente sin criterio previo no es prueba.** Esta regla la consumen las demás unidades de trabajo; ni sk-5 ni sk-6 la redefinen.
