@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-skill="code-review">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Entrada a la skill code-review: revisa un diff desde un punto fijo en dos ejes separados, Standards y Spec, con subagentes en paralelo y hallazgos citados. Las reglas están en SKILL.md y en las referencias, no copiadas en esta página.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23701a75'/%3E%3Cpath d='M8 9h16M8 16h10M8 23h13' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M21 14l3 3-3 3' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>code-review · revisión en dos ejes</title>
+<script>
+(function () {
+  var skill = document.documentElement.getAttribute("data-skill") || "skills";
+  try {
+    var p = JSON.parse(localStorage.getItem(skill + ":prefs") || "{}");
+    var t = p.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" role="presentation"><rect width="32" height="32" fill="#701a75"></rect><path d="M8 9h16M8 16h10M8 23h13" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"></path><path d="M21 14l3 3-3 3" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span class="brand-name">code-review<small>revisión en dos ejes</small></span>
+  </a>
+  <span class="topbar-spacer"></span>
+  <a class="icon-btn catalog-btn" href="../index.html" aria-label="Volver al catálogo" title="Volver al catálogo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"></path></svg>
+    <span>Catálogo</span>
+  </a>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema oscuro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    <span>Tema</span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="pill"><span class="dot" aria-hidden="true"></span>revisión de código · dos ejes separados</span>
+    <h1>Revisar el diff <span class="grad">sin mezclar</span> ejes</h1>
+    <p class="lead">La skill <code>code-review</code> revisa los cambios desde un punto fijo en dos ejes: <strong>Standards</strong> pregunta si el código sigue los estándares documentados del repositorio y el baseline de smells; <strong>Spec</strong> pregunta si hace lo que pedía la spec de origen. Cada eje corre en un subagente con contexto nuevo y el informe no los fusiona.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#que-hace">Qué hace</a>
+      <a class="btn btn-ghost" href="#cuando">Cuándo se activa</a>
+      <a class="btn btn-ghost" href="#procedimiento">El procedimiento</a>
+      <a class="btn btn-ghost" href="#ejes">Los dos ejes</a>
+      <a class="btn btn-ghost" href="#diagramas">Los diagramas</a>
+      <a class="btn btn-ghost" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"></path></svg>
+        Volver al catálogo
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice de la página">
+    <h2>En esta página</h2>
+    <a href="#que-hace">1. Qué hace</a>
+    <a href="#cuando">2. Cuándo se activa</a>
+    <a href="#procedimiento">3. El procedimiento</a>
+    <a href="#ejes">4. Los dos ejes</a>
+    <a href="#invariantes">5. Invariantes y precedencia</a>
+    <a href="#paquete">6. Qué contiene el paquete</a>
+    <a href="#preguntas">7. Preguntas cortas</a>
+    <a href="#diagramas">8. Los diagramas</a>
+    <a href="#verificacion">9. Verificación y límites</a>
+    <div class="toc-extra"><a href="../index.html">Volver al catálogo</a></div>
+  </nav>
+
+  <main id="contenido">
+    <section id="que-hace" class="section">
+      <div class="section-head"><span class="section-num">1</span><h2 class="title">Qué hace</h2></div>
+      <p class="sub">Revisa el diff entre el árbol de trabajo y un punto fijo que indica la persona, en dos ejes deliberadamente separados que se lanzan en paralelo y se presentan sin fusionar.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situación</th><th>Qué hace la skill</th></tr></thead>
+          <tbody>
+            <tr><td>La persona da una ref: commit, rama, tag, <code>HEAD~5</code>.</td><td>Fija el punto fijo, calcula el diff con <code>git diff --merge-base</code> más los no rastreados y lista los commits.</td></tr>
+            <tr><td>La ref no resuelve o el diff está vacío.</td><td>Falla pronto, con un mensaje claro, antes de lanzar subagentes.</td></tr>
+            <tr><td>Hay referencias de issue en los commits o una spec en el repo.</td><td>Identifica la spec de origen y lanza el eje Spec con su ruta o contenido.</td></tr>
+            <tr><td>No hay spec disponible.</td><td>Omite el subagente de Spec; el informe dice «sin spec» y no inventa requisitos.</td></tr>
+            <tr><td>Eje Standards.</td><td>Lee los estándares documentados del repositorio y añade el baseline de 12 smells de Fowler como heurística.</td></tr>
+            <tr><td>La ref está bien y hay material.</td><td>Lanza dos subagentes en paralelo con contexto nuevo, uno por eje, y agrega sus informes.</td></tr>
+            <tr><td>Informe final.</td><td>Dos bloques, <code>## Standards</code> y <code>## Spec</code>, con cada hallazgo citado y peor hallazgo por eje.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Revisar no es arreglar.</strong> La skill no edita código, no hace commits y no ejecuta la suite: informa de hallazgos citados para que la persona decida.</p>
+      </div>
+    </section>
+
+    <section id="cuando" class="section">
+      <div class="section-head"><span class="section-num">2</span><h2 class="title">Cuándo se activa</h2></div>
+      <p class="sub">La descripción incluye disparadores y exclusiones. Se activa por la petición de revisar un diff, no por la palabra «revisar».</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Se activa</h3>
+          <ul class="tight">
+            <li>Revisar una rama, un PR o cambios en curso.</li>
+            <li>«Revisa desde X» con un commit, rama, tag o merge-base.</li>
+            <li>Comprobar si el diff sigue las convenciones del repositorio.</li>
+            <li>Comprobar si el diff implementa la spec o el issue de origen.</li>
+            <li>Separar la conformidad con los estándares del cumplimiento de la spec.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>No se activa</h3>
+          <ul class="tight">
+            <li>Cazar bugs de ejecución en el diff: eso es otra revisión.</li>
+            <li>Probar comportamiento o diseñar casos: eso es <code>software-testing</code>.</li>
+            <li>Auditar seguridad o modelar amenazas: eso es <code>security-engineering</code>.</li>
+            <li>Revisar todo el código base sin un diff concreto.</li>
+            <li>Ejecutar la suite o la puerta de un lenguaje: eso es la skill de verificación del lenguaje.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>Si la persona no indica punto fijo, la skill pregunta cuál es y se detiene; no lo adivina.</p>
+    </section>
+
+    <section id="procedimiento" class="section">
+      <div class="section-head"><span class="section-num">3</span><h2 class="title">El procedimiento</h2></div>
+      <p class="sub">Cinco pasos. Los pasos 1 y 2 fallan pronto si no hay ref válida o diff; el paso 4 es donde aparecen los subagentes.</p>
+
+      <div class="steps">
+        <div class="step"><span class="step-num">01 · FIJAR</span><strong>Fijar el punto fijo</strong><p>Comprueba que la ref resuelve con <code>git rev-parse</code>, calcula <code>git diff --merge-base &lt;ref&gt;</code> con los no rastreados y lista los commits. Falla aquí si la ref no resuelve o el diff está vacío.</p></div>
+        <div class="step"><span class="step-num">02 · SPEC</span><strong>Identificar la spec</strong><p>Referencias en los commits, ruta indicada, fichero bajo <code>docs/</code>, <code>specs/</code> o <code>.scratch/</code> que coincida con la rama o feature; si no, preguntar. Sin spec, el eje Spec se omite.</p></div>
+        <div class="step"><span class="step-num">03 · ESTÁNDARES</span><strong>Reunir los estándares</strong><p>Busca los ficheros documentados del repositorio (<code>CONTRIBUTING.md</code> o <code>CODING_STANDARDS.md</code> obligatorios si existen) y añade el baseline completo de 12 smells.</p></div>
+        <div class="step"><span class="step-num">04 · LANZAR</span><strong>Lanzar los dos subagentes</strong><p>En paralelo y con contexto nuevo: Standards con el diff, commits, estándares y baseline pegado entero; Spec con el diff, commits y su spec. Ambos encargos prohíben reinvocar la skill o lanzar más subagentes.</p></div>
+        <div class="step"><span class="step-num">05 · AGREGAR</span><strong>Presentar sin fusionar</strong><p>Informe bajo <code>## Standards</code> y <code>## Spec</code>, con cada hallazgo citado; cierre con recuento por eje y peor hallazgo de cada uno, sin ganador único entre ejes.</p></div>
+      </div>
+
+      <div class="code"><pre><code class="language-bash">git rev-parse --verify &lt;ref&gt;^{commit}
+git diff --merge-base &lt;ref&gt; --stat
+git diff --merge-base &lt;ref&gt;
+git ls-files --others --exclude-standard
+git log &lt;ref&gt;..HEAD --oneline</code></pre></div>
+    </section>
+
+    <section id="ejes" class="section">
+      <div class="section-head"><span class="section-num">4</span><h2 class="title">Los dos ejes</h2></div>
+      <p class="sub">Un cambio puede aprobar uno y suspender el otro; por eso se informan por separado. La spec de origen es la fuente del eje Spec y los estándares del repositorio, la del eje Standards.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Standards</th><th>Spec</th></tr></thead>
+          <tbody>
+            <tr><td>Pregunta</td><td>¿Está bien construido?</td><td>¿Es lo que se pedía?</td></tr>
+            <tr><td>Lee</td><td>Estándares documentados del repositorio y baseline de smells</td><td>Issue o spec de origen</td></tr>
+            <tr><td>Reporta</td><td>Vulneraciones documentadas (pueden ser duras) y smells (siempre juicio)</td><td>Requisitos ausentes o parciales, scope creep, requisitos mal implementados</td></tr>
+            <tr><td>Cita cada hallazgo</td><td>Fichero de estándar y regla + ruta, o nombre del smell + hunk</td><td>Línea de la spec</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>El baseline de smells</h3>
+          <p>Doce smells de Fowler con qué es y cómo arreglarlo: nombre misterioso, código duplicado, envidia de funcionalidad, grupos de datos, obsesión por primitivos, condicionales repetidos, cirugía por escopeta, cambio divergente, generalidad especulativa, cadenas de mensajes, intermediario y herencia rechazada.</p>
+          <p><code>references/olores-de-codigo.md</code></p>
+        </div>
+        <div class="card">
+          <h3>Reglas del baseline</h3>
+          <p>El estándar documentado del repositorio siempre sobrescribe al baseline. Cada smell se etiqueta como juicio («posible Feature Envy»), nunca como violación dura. Se omite lo que el tooling ya fuerza.</p>
+          <p>Solo se omite el eje Spec si no hay spec; no se inventan requisitos a partir del código.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="invariantes" class="section">
+      <div class="section-head"><span class="section-num">5</span><h2 class="title">Invariantes y precedencia</h2></div>
+      <p class="sub">Reglas que no se negocian con el tamaño del diff ni con la prisa.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Lo que nunca se hace</h3>
+          <ul class="tight">
+            <li>Lanzar subagentes antes de comprobar que la ref resuelve y el diff no está vacío.</li>
+            <li>Fusionar, reordenar o elegir un ganador único entre ejes.</li>
+            <li>Reportar un hallazgo sin cita: regla y ruta, smell y hunk, o línea de spec.</li>
+            <li>Inventar requisitos cuando no hay spec.</li>
+            <li>Presentar un smell como violación dura o dejar que el baseline pise un estándar documentado.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Lo que siempre se hace</h3>
+          <ul class="tight">
+            <li>Preguntar el punto fijo si no lo da la persona.</li>
+            <li>Incluir los no rastreados no ignorados en el alcance y declarar los binarios no revisados.</li>
+            <li>Correr cada eje en un subagente con contexto nuevo y paralelo.</li>
+            <li>Advertir a los subagentes que no reinvoquen la skill ni lancen más subagentes.</li>
+            <li>Cerrar con recuento y peor hallazgo por eje, sin compararlos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>Precedencia.</strong> <code>software-testing</code> y las skills de verificación por lenguaje poseen el método de prueba, el runner y la puerta del lenguaje; <code>security-engineering</code> posee el análisis de amenazas y la auditoría de seguridad. Esta skill revisa el diff contra estándares y spec y deriva lo que no es suyo.</p>
+      </div>
+    </section>
+
+    <section id="paquete" class="section">
+      <div class="section-head"><span class="section-num">6</span><h2 class="title">Qué contiene el paquete</h2></div>
+      <p class="sub">Un contrato corto y tres referencias planas que se abren justo a tiempo. No hay scripts propios.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ruta</th><th>Qué aporta</th></tr></thead>
+          <tbody>
+            <tr><td><code>SKILL.md</code></td><td>Invariantes, procedimiento de cinco pasos, plantilla de cierre, precedencia y manejo de errores.</td></tr>
+            <tr><td><code>references/olores-de-codigo.md</code></td><td>Baseline completo de los 12 smells de Fowler: qué es cada uno y cómo arreglarlo.</td></tr>
+            <tr><td><code>references/prompts-subagentes.md</code></td><td>Plantillas de encargo para los subagentes de Standards y Spec, con la regla de no delegar en cadena.</td></tr>
+            <tr><td><code>references/fuentes.md</code></td><td>Procedencia (inspiración MIT y Fowler) y límites declarados; no se lee al revisar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="preguntas" class="section">
+      <div class="section-head"><span class="section-num">7</span><h2 class="title">Preguntas cortas</h2></div>
+      <p class="sub">Lo que se pregunta antes de usar la skill por primera vez.</p>
+
+      <div class="qa"><h3>¿Qué cuenta como punto fijo?</h3><p>Un commit, rama, tag, <code>main</code> o <code>HEAD~5</code>: cualquier ref que resuelva. El diff es <code>git diff --merge-base &lt;ref&gt;</code> más los no rastreados; también se revisan los cambios sin confirmar.</p></div>
+      <div class="qa"><h3>¿Puedo revisar sin spec?</h3><p>Sí, pero el eje Spec se omite y el informe dice «sin spec». No se inventan requisitos a partir del código.</p></div>
+      <div class="qa"><h3>¿Por qué no fusiona los dos ejes?</h3><p>Porque un cambio puede seguir todos los estándares e implementar lo que no era, o cumplir el issue y romper las convenciones. Un veredicto mezclado deja que un eje que pasa oculte al que falla.</p></div>
+      <div class="qa"><h3>¿Los smells son violaciones?</h3><p>No: son juicios etiquetados como «posible …». Un estándar documentado del repositorio siempre manda sobre el baseline, y lo que ya fuerza el tooling se omite.</p></div>
+      <div class="qa"><h3>¿Y si un subagente falla o no cita?</h3><p>Se declara el fallo bajo su eje; no se rellenan hallazgos ni se inventan citas.</p></div>
+      <div class="qa"><h3>¿Arregla el código?</h3><p>No. La revisión es de solo lectura: informa con citas y la persona decide qué corregir.</p></div>
+    </section>
+
+    <section id="diagramas" class="section">
+      <div class="section-head"><span class="section-num">8</span><h2 class="title">Los diagramas</h2><span class="chip-repo">de este repositorio</span></div>
+      <p class="sub">Del punto fijo al informe: cómo se fija el alcance, se identifican spec y estándares, se lanzan los dos ejes en paralelo y se agregan sin fusionar. Dos vistas del mismo contrato, generadas desde su especificación y con recibo de entrega.</p>
+
+      <div class="grid cols-2">
+        <a class="card card-link" href="flujo-de-trabajo.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v5H4zM14 13h6v5h-6z"></path><path d="M10 8.5h2a2 2 0 0 1 2 2v5"></path></svg></div>
+          <h3>Flujo de trabajo</h3>
+          <p>Fijar el punto fijo, identificar spec y estándares, lanzar Standards y Spec en paralelo y agregar dos bloques separados.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+        <a class="card card-link" href="arquitectura.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></div>
+          <h3>Arquitectura</h3>
+          <p>El contrato, sus tres referencias justo a tiempo, el alcance que da git, los dos subagentes y las skills vecinas: qué conserva cada pieza.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+      </div>
+
+      <p>Cada diagrama se abre como página suelta. Archify no enlaza el artefacto con una página local: se vuelve con el botón atrás o con el índice de arriba.</p>
+
+      <div class="note">
+        <p><strong>Es un convenio de este repositorio, no un mandato de la skill:</strong> <code>docs/&lt;skill&gt;/index.html</code>, los diagramas y sus recibos <code>.delivery.json</code> son cómo SKILLS-AGP documenta sus skills. Los genera archify desde el <code>.json</code> que está junto a cada HTML; el comando y la comprobación del recibo están en la sección Documentación del <code>README.md</code>.</p>
+      </div>
+    </section>
+
+    <section id="verificacion" class="section">
+      <div class="section-head"><span class="section-num">9</span><h2 class="title">Verificación y límites</h2></div>
+      <p class="sub">La skill no trae script propio; como paquete del repositorio pasa la puerta común y sus diagramas se comprueban con su recibo.</p>
+
+      <div class="code"><pre><code class="language-bash">python3 scripts/check-repo.py
+node archify/archify/bin/archify.mjs check docs/code-review/flujo-de-trabajo.html
+node archify/archify/bin/archify.mjs check docs/code-review/arquitectura.html</code></pre></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Qué demuestra</th><th>Qué no demuestra</th></tr></thead>
+          <tbody>
+            <tr><td>La puerta del repositorio: contrato, enrutador, página, enlaces y recibos de los diagramas.</td><td>Que una revisión concreta detecte todos los problemas del diff: los hallazgos son pistas citadas.</td></tr>
+            <tr><td>Los recibos de archify: 9/9 comprobaciones y coincidencia de <code>sha256</code> con spec y HTML en LF.</td><td>Que el juicio sobre smells sea convergente: otra pasada puede producir hallazgos nuevos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Límites declarados.</strong> El informe es una lista de hipótesis citadas, no una prueba de corrección. Cada hallazgo debe citar su regla, smell o línea de spec para poder comprobarse antes de actuar. La revisión no ejecuta la suite, no certifica seguridad y solo cubre el diff desde el punto fijo indicado.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span><code>docs/code-review/</code> · skill <code>code-review</code> · documento en español</span>
+  <span><a href="../index.html">Catálogo</a> · <a href="#top">Volver arriba</a> · <a href="../../src/code-review/SKILL.md">SKILL.md</a> · <a href="../../.skills/code-review/SKILL.md">Enrutador</a> · <a href="flujo-de-trabajo.html">Flujo</a> · <a href="arquitectura.html">Arquitectura</a></span>
+  <span>Página estática: no envía datos ni carga recursos externos</span>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+</a>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

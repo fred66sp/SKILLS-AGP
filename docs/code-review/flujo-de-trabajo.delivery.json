@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "21e6d667-c52d-4343-a428-7548d7f5faa1",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/alfredo/PROJECTS/SKILLS-AGP/docs/code-review/flujo-de-trabajo.json",
+  "output": "/home/alfredo/PROJECTS/SKILLS-AGP/docs/code-review/flujo-de-trabajo.html",
+  "specification": {
+    "sha256": "11e04587b52617312db909e672f45cc7cd7700d46e9241877379e1c69f6c71f3",
+    "bytes": 5407
+  },
+  "artifact": {
+    "sha256": "f3ef0276057923f083f8ca616ecfbcee467d54741bc9fded727b6a5563742987",
+    "bytes": 825651
+  }
+}

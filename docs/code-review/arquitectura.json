@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de la skill code-review",
+    "subtitle": "Un contrato de revisión en dos ejes, tres referencias justo a tiempo y ningún script propio: revisa sin tocar código.",
+    "locale": "es",
+    "output": "docs/code-review/arquitectura.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "persona",
+      "type": "external",
+      "label": "Persona",
+      "sublabel": "indica el punto fijo",
+      "icon": "person",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "agente",
+      "type": "external",
+      "label": "Agente anfitrión",
+      "sublabel": "descubre y carga",
+      "pos": [
+        240,
+        60
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "revision",
+      "type": "frontend",
+      "label": "code-review",
+      "sublabel": "revisión en dos ejes",
+      "tag": "solo lectura",
+      "pos": [
+        460,
+        60
+      ],
+      "size": [
+        180,
+        66
+      ]
+    },
+    {
+      "id": "contrato",
+      "type": "database",
+      "label": "SKILL.md",
+      "sublabel": "invariantes y 5 pasos",
+      "tag": "contrato",
+      "pos": [
+        700,
+        54
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "smells",
+      "type": "database",
+      "label": "olores-de-codigo.md",
+      "sublabel": "12 smells con arreglo",
+      "tag": "baseline",
+      "pos": [
+        700,
+        124
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "prompts",
+      "type": "database",
+      "label": "prompts-subagentes.md",
+      "sublabel": "Standards y Spec",
+      "tag": "encargos",
+      "pos": [
+        700,
+        194
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "subagentes",
+      "type": "backend",
+      "label": "Dos subagentes",
+      "sublabel": "paralelos y aislados",
+      "tag": "sin delegar en cadena",
+      "pos": [
+        940,
+        130
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "git",
+      "type": "backend",
+      "label": "git",
+      "sublabel": "rev-parse · diff · log",
+      "tag": "punto fijo",
+      "pos": [
+        240,
+        200
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "vecinas",
+      "type": "security",
+      "label": "Skills vecinas",
+      "sublabel": "testing · verificación · seguridad",
+      "tag": "conservan su contrato",
+      "pos": [
+        460,
+        300
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "salida",
+      "type": "frontend",
+      "label": "Informe",
+      "sublabel": "Standards · Spec",
+      "tag": "peor por eje",
+      "pos": [
+        878,
+        240
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "icon": "success"
+    },
+    {
+      "id": "gate",
+      "type": "backend",
+      "label": "check-repo.py",
+      "sublabel": "contrato · enrutador · página",
+      "tag": "puerta del repositorio",
+      "pos": [
+        700,
+        430
+      ],
+      "size": [
+        180,
+        66
+      ]
+    },
+    {
+      "id": "docs",
+      "type": "external",
+      "label": "Página de docs",
+      "sublabel": "index · flujo · arquitectura",
+      "pos": [
+        940,
+        430
+      ],
+      "size": [
+        180,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Paquete de la skill",
+      "wraps": [
+        "revision",
+        "contrato",
+        "smells",
+        "prompts",
+        "subagentes"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Superficie que compone",
+      "wraps": [
+        "vecinas",
+        "salida",
+        "gate"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "encarga",
+      "from": "persona",
+      "to": "agente",
+      "label": "encarga revisar",
+      "variant": "emphasis"
+    },
+    {
+      "id": "carga",
+      "from": "agente",
+      "to": "revision",
+      "label": "carga",
+      "variant": "emphasis"
+    },
+    {
+      "id": "aplica",
+      "from": "revision",
+      "to": "contrato",
+      "label": "aplica",
+      "variant": "emphasis"
+    },
+    {
+      "id": "consulta-smells",
+      "from": "revision",
+      "to": "smells",
+      "label": "baseline",
+      "variant": "dashed"
+    },
+    {
+      "id": "consulta-prompts",
+      "from": "revision",
+      "to": "prompts",
+      "label": "encargos",
+      "variant": "dashed"
+    },
+    {
+      "id": "fija",
+      "from": "revision",
+      "to": "git",
+      "label": "fija alcance",
+      "variant": "dashed"
+    },
+    {
+      "id": "lanza",
+      "from": "revision",
+      "to": "subagentes",
+      "label": "lanza en paralelo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "compone",
+      "from": "revision",
+      "to": "vecinas",
+      "label": "deriva lo ajeno",
+      "variant": "emphasis"
+    },
+    {
+      "id": "agrega",
+      "from": "subagentes",
+      "to": "salida",
+      "label": "dos informes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "comprueba",
+      "from": "salida",
+      "to": "gate",
+      "label": "se comprueba",
+      "variant": "security"
+    },
+    {
+      "id": "documenta",
+      "from": "gate",
+      "to": "docs",
+      "label": "documenta",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "El paquete de la skill",
+      "items": [
+        "SKILL.md fija invariantes, procedimiento de cinco pasos, precedencia y manejo de errores",
+        "references/ guarda el baseline de 12 smells, las plantillas de encargo y fuentes; no hay scripts propios",
+        "El diff se obtiene con git; la revisión no ejecuta la suite ni modifica el código"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Sin fusionar ejes",
+      "items": [
+        "Standards y Spec corren en subagentes distintos con contexto nuevo y en paralelo",
+        "Cada hallazgo cita regla y ruta, smell y hunk, o línea de la spec; sin cita no se reporta",
+        "El cierre da peor hallazgo por eje y declina elegir un ganador único entre ejes"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Límites y precedencia",
+      "items": [
+        "La ref mala o el diff vacío paran antes de lanzar subagentes; sin spec el eje Spec se omite y se dice",
+        "El estándar documentado del repo sobrescribe el baseline; los smells son juicio y lo que fuerza el tooling se omite",
+        "software-testing, las skills de verificación por lenguaje y security-engineering conservan su dominio"
+      ]
+    }
+  ]
+}

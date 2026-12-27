@@ -97,6 +97,14 @@ Contrato completo: [`src/decision-making/SKILL.md`](src/decision-making/SKILL.md
 
 Documentación: [`docs/decision-making/index.html`](docs/decision-making/index.html), con diagramas de flujo de trabajo y arquitectura.
 
+### `code-review`
+
+Revisa el diff desde un punto fijo —commit, rama, tag o merge-base— en dos ejes independientes que no se fusionan ni se reordenan. El eje Standards comprueba el cumplimiento de los estándares documentados del repositorio y, como heurística, el baseline de doce smells de Fowler: el estándar del repo sobrescribe y los smells son juicio, nunca violación dura. El eje Spec contrasta el diff con la spec de origen y, si no existe, lo declara sin inventar requisitos. Ambos ejes corren en subagentes paralelos con contexto nuevo; cada hallazgo cita la regla, el smell con su hunk o la línea de la spec. Falla pronto con ref inválida o diff vacío, antes de lanzar ningún subagente.
+
+Contrato completo: [`src/code-review/SKILL.md`](src/code-review/SKILL.md).
+
+Documentación: [`docs/code-review/index.html`](docs/code-review/index.html), con diagramas de flujo de trabajo y arquitectura.
+
 ### `go-cli-ai-first`
 
 Fija el contrato de una CLI en Go antes de implementarla. El consumidor principal es un agente, así que los comandos y las flags no cambian sin motivo: `stdout` lleva el resultado, `stderr` el diagnóstico y el JSON de éxito o de error tiene un sobre estable. Los códigos de salida son acotados; el modo no interactivo, `--dry-run` y `--yes` cubren la automatización y lo destructivo. Añade idempotencia, salida limitada, cancelación por señal y ayuda como mecanismo de descubrimiento. Incluye una ficha de comando y una referencia con la gramática, el sobre JSON y las reglas de compatibilidad.
@@ -254,6 +262,16 @@ Contrato completo: [`src/software-testing/SKILL.md`](src/software-testing/SKILL.
 
 Documentación: [`docs/software-testing/index.html`](docs/software-testing/index.html), con diagramas de flujo de trabajo y arquitectura.
 
+### `diagnosing-bugs`
+
+Conduce la depuración de un defecto o una regresión de rendimiento con loop rojo/verde antes de teorizar: exige un comando concreto ya ejecutado, rápido, determinista y capaz de ponerse rojo con el síntoma exacto; sin él no se avanza salvo justificación explícita. Redacta secretos, reproduce y minimiza hasta que cada elemento sea carga útil, ordena 3–5 hipótesis falsables, instrumenta cambiando una variable cada vez con logs etiquetados y corrige con un test de regresión en un seam correcto —o documenta que no existe— antes de limpiar la instrumentación. Declara su precedencia con `software-testing`, las skills de verificación por lenguaje y `security-engineering`.
+
+Contrato completo: [`src/diagnosing-bugs/SKILL.md`](src/diagnosing-bugs/SKILL.md).
+
+Documentación: [`docs/diagnosing-bugs/index.html`](docs/diagnosing-bugs/index.html), con diagramas de flujo de trabajo y arquitectura.
+
+Precedencia de la depuración: `diagnosing-bugs` posee el método del diagnóstico y el loop rojo/verde; `software-testing` posee el diseño de casos y el informe, las skills de verificación por lenguaje ejecutan la puerta del proyecto y `security-engineering` posee el tratamiento de secretos y superficie de ataque. Redactar la salida no autoriza a exponer credenciales ni sustituye la verificación del lenguaje.
+
 ### Precedencia de las pruebas
 
 El método, el diseño de casos y el informe son de `software-testing`; la suite y la puerta del lenguaje siguen en la skill de verificación de cada lenguaje, la conducción del navegador en `playwright-cli-usage`, el juicio visual en `web-interface-visual-design` y las pruebas de seguridad en `security-engineering`. Diseñar la prueba no autoriza a ejecutar la puerta del proyecto: cada contrato manda en su capa.
@@ -367,6 +385,8 @@ Documentación: [`docs/skill-creator/index.html`](docs/skill-creator/index.html)
 | [`.skills/explain-html/SKILL.md`](.skills/explain-html/SKILL.md) | [`src/explain-html/SKILL.md`](src/explain-html/SKILL.md) |
 | [`.skills/learning-mode/SKILL.md`](.skills/learning-mode/SKILL.md) | [`src/learning-mode/SKILL.md`](src/learning-mode/SKILL.md) |
 | [`.skills/decision-making/SKILL.md`](.skills/decision-making/SKILL.md) | [`src/decision-making/SKILL.md`](src/decision-making/SKILL.md) |
+| [`.skills/code-review/SKILL.md`](.skills/code-review/SKILL.md) | [`src/code-review/SKILL.md`](src/code-review/SKILL.md) |
+| [`.skills/diagnosing-bugs/SKILL.md`](.skills/diagnosing-bugs/SKILL.md) | [`src/diagnosing-bugs/SKILL.md`](src/diagnosing-bugs/SKILL.md) |
 
 `python scripts/check-repo.py` comprueba que cada enrutador resuelve su contrato desde su propio directorio, que el nombre del enrutador y el del contrato coinciden y que no hay enrutadores huérfanos ni skills canónicas sin enrutador.
 
@@ -519,6 +539,12 @@ Cada skill declara su versión independiente en `metadata.version`; el procedimi
 - `docs/decision-making/index.html`: página de entrada a la skill de toma de decisiones, con la profundidad D0–D3, el procedimiento de nueve pasos, los criterios clásicos y las invariantes de autoridad.
 - `docs/decision-making/flujo-de-trabajo.html`: diagrama del flujo, de la petición a la recomendación con la profundidad, la clasificación y la autorización.
 - `docs/decision-making/arquitectura.html`: diagrama del contrato, las referencias justo a tiempo, el script exacto y las skills vecinas.
+- `docs/diagnosing-bugs/index.html`: página de entrada a la skill de diagnóstico de defectos, con el loop rojo/verde, las fases, la precedencia y los límites.
+- `docs/diagnosing-bugs/flujo-de-trabajo.html`: diagrama del flujo, del síntoma al cierre verificado con el loop rojo/verde como primera puerta.
+- `docs/diagnosing-bugs/arquitectura.html`: diagrama del contrato, las referencias, el método y las skills vecinas.
+- `docs/code-review/index.html`: página de entrada a la skill de revisión de código, con los dos ejes, el baseline de smells, el procedimiento y los límites.
+- `docs/code-review/flujo-de-trabajo.html`: diagrama del flujo, del punto fijo al informe separado por eje.
+- `docs/code-review/arquitectura.html`: diagrama del contrato, las referencias, los subagentes y las skills vecinas.
 
 Los diagramas son artefactos de [archify](https://github.com/tt-a1i/archify) 3.2.0. Cada uno tiene su especificación (`*.json`) y su recibo de entrega (`*.delivery.json`) con el `sha256` del HTML y del spec. Para regenerarlos hace falta archify 3.2.0 y el checkout local en `archify/`, ignorado por Git, con el parche local aplicado —los ajustes y su diff versionados en [`docs/archify-local-patch.md`](docs/archify-local-patch.md)—; el comando es el mismo en todas las carpetas de `docs/<skill>/`:
 

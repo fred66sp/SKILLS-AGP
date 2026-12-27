@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-skill="diagnosing-bugs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Entrada a la skill diagnosing-bugs: un bucle rojo/verde fiable y rápido antes de teorizar, redacción de secretos, repro minimizado, 3–5 hipótesis falsables, instrumentación etiquetada y cierre con prueba de regresión. Las reglas están en SKILL.md y en las referencias, no copiadas en esta página.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c2d12'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M18.5 18.5L26 26M11 14h6M14 11v6' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>diagnosing-bugs · diagnosticar con un bucle rojo</title>
+<script>
+(function () {
+  var skill = document.documentElement.getAttribute("data-skill") || "skills";
+  try {
+    var p = JSON.parse(localStorage.getItem(skill + ":prefs") || "{}");
+    var t = p.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" role="presentation"><rect width="32" height="32" fill="#7c2d12"></rect><circle cx="14" cy="14" r="6" fill="none" stroke="#ffffff" stroke-width="2"></circle><path d="M18.5 18.5L26 26M11 14h6M14 11v6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path></svg></span>
+    <span class="brand-name">diagnosing-bugs<small>diagnosticar con un bucle rojo</small></span>
+  </a>
+  <span class="topbar-spacer"></span>
+  <a class="icon-btn catalog-btn" href="../index.html" aria-label="Volver al catálogo" title="Volver al catálogo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"></path></svg>
+    <span>Catálogo</span>
+  </a>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema oscuro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    <span>Tema</span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="pill"><span class="dot" aria-hidden="true"></span>diagnóstico · bucle rojo/verde · evidencia</span>
+    <h1>Diagnosticar con un <span class="grad">bucle rojo</span>, no con una corazonada</h1>
+    <p class="lead">La skill <code>diagnosing-bugs</code> exige una señal fiable que falle con el síntoma exacto antes de teorizar: redacta secretos, reproduce y minimiza, ordena 3–5 hipótesis falsables, instrumenta de una en una y cierra con prueba de regresión en un seam correcto. Sin bucle no hay diagnóstico.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#que-hace">Qué hace</a>
+      <a class="btn btn-ghost" href="#bucle">El bucle</a>
+      <a class="btn btn-ghost" href="#procedimiento">El procedimiento</a>
+      <a class="btn btn-ghost" href="#hipotesis">Hipótesis</a>
+      <a class="btn btn-ghost" href="#diagramas">Los diagramas</a>
+      <a class="btn btn-ghost" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"></path></svg>
+        Volver al catálogo
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice de la página">
+    <h2>En esta página</h2>
+    <a href="#que-hace">1. Qué hace</a>
+    <a href="#cuando">2. Cuándo se activa</a>
+    <a href="#bucle">3. El bucle rojo/verde</a>
+    <a href="#procedimiento">4. El procedimiento</a>
+    <a href="#construccion">5. Construir el bucle</a>
+    <a href="#hipotesis">6. Hipótesis e instrumentación</a>
+    <a href="#invariantes">7. Invariantes y precedencia</a>
+    <a href="#paquete">8. Qué contiene el paquete</a>
+    <a href="#preguntas">9. Preguntas cortas</a>
+    <a href="#diagramas">10. Los diagramas</a>
+    <a href="#verificacion">11. Verificación y límites</a>
+    <div class="toc-extra"><a href="../index.html">Volver al catálogo</a></div>
+  </nav>
+
+  <main id="contenido">
+    <section id="que-hace" class="section">
+      <div class="section-head"><span class="section-num">1</span><h2 class="title">Qué hace</h2></div>
+      <p class="sub">Convierte un defecto difícil en un bucle rojo/verde fiable y rápido antes de permitir una sola hipótesis. Después el diagnóstico es mecánico: reproducir, minimizar, ordenar hipótesis, instrumentar y cerrar con una prueba que fije el defecto.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situación</th><th>Qué hace la skill</th></tr></thead>
+          <tbody>
+            <tr><td>Defecto difícil que no cede a primera vista.</td><td>Construye y aprieta un comando que falla con el síntoma exacto; recién entonces permite teorizar.</td></tr>
+            <tr><td>Fallo intermitente o de condiciones de carrera.</td><td>Sube la tasa de reproducción hasta que sea depurable, en lugar de esperar un repro limpio.</td></tr>
+            <tr><td>Regresión de rendimiento con antes y después.</td><td>Establece una línea base, mide, bisecta y solo después arregla; los logs no son la primera herramienta.</td></tr>
+            <tr><td>Regresión entre dos estados conocidos.</td><td>Automatiza el «arrancar en X y comprobar» para <code>git bisect run</code> o compara versiones con un bucle diferencial.</td></tr>
+            <tr><td>Solo una persona puede reproducirlo.</td><td>Último recurso: un script hombre-en-el-bucle que guía con instrucciones y captura observaciones redactadas.</td></tr>
+            <tr><td>No hay canal de prueba fiable.</td><td>Se detiene, lista lo intentado y pide acceso, un artefacto capturado redactado o permiso de instrumentación temporal.</td></tr>
+            <tr><td>Causa confirmada.</td><td>Prueba de regresión en un seam correcto o hueco documentado, limpieza con grep e hipótesis correcta en el cierre.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Redactar no es opcional.</strong> Todo comando, salida o artefacto que se muestre lleva los secretos sustituidos por <code>&lt;REDACTED&gt;</code>. Las credenciales viven en variables de entorno y de un artefacto capturado se citan solo las líneas con señal.</p>
+      </div>
+    </section>
+
+    <section id="cuando" class="section">
+      <div class="section-head"><span class="section-num">2</span><h2 class="title">Cuándo se activa</h2></div>
+      <p class="sub">La descripción incluye disparadores y exclusiones. Se activa por un fallo con síntoma concreto, no por cualquier pregunta sobre código.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Se activa</h3>
+          <ul class="tight">
+            <li>Diagnosticar o depurar un defecto con síntoma concreto: roto, lanza error, salida incorrecta.</li>
+            <li>Un fallo intermitente o que baila entre ejecuciones.</li>
+            <li>Una regresión de rendimiento con antes y después.</li>
+            <li>Buscar la causa raíz entre dos estados o versiones conocidas.</li>
+            <li>Convertir un repro manual en una prueba de regresión fiable.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>No se activa</h3>
+          <ul class="tight">
+            <li>Preguntas rápidas que no requieren diagnóstico.</li>
+            <li>Auditorías de rendimiento sin síntoma: no es un barrido proactivo.</li>
+            <li>Planificar una ronda de pruebas o cerrar un informe: eso es <code>software-testing</code>.</li>
+            <li>Ejecutar el runner o la puerta del lenguaje: eso es la skill de verificación del lenguaje.</li>
+            <li>Seguridad ofensiva o modelado de amenazas: eso es <code>security-engineering</code>.</li>
+            <li>Implementar una feature test-first, sin un defecto que diagnosticar.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>Funciona sola si hay acceso al sistema que falla. Si el entorno tiene referencias, otras skills o subagentes, los compone sin sustituir sus contratos.</p>
+    </section>
+
+    <section id="bucle" class="section">
+      <div class="section-head"><span class="section-num">3</span><h2 class="title">El bucle rojo/verde</h2></div>
+      <p class="sub">La puerta entre diagnosticar y suponer. El bucle es un comando o script que responde una sola pregunta: ¿este defecto está presente ahora?</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Condición</th><th>Qué exige</th><th>Señal de fallo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Rojo</strong></td><td>Afirma el síntoma exacto de la persona, no solo «no lanza error».</td><td>Pasa con el defecto presente o afirma otra cosa.</td></tr>
+            <tr><td><strong>Determinista</strong></td><td>Mismo veredicto en cada ejecución; en intermitentes, tasa alta y fijada.</td><td>Unas veces rojo y otras verde sin control de la variabilidad.</td></tr>
+            <tr><td><strong>Rápido</strong></td><td>Segundos por vuelta, no minutos.</td><td>Cada ejecución exige montar medio sistema.</td></tr>
+            <tr><td><strong>Ejecutable por el agente</strong></td><td>Se lanza sin supervisión; la persona solo entra en el último recurso.</td><td>Necesita clics manuales para llegar al punto del fallo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Sin bucle no se pasa a la fase siguiente.</strong> Si te sorprendes leyendo código para formar una teoría antes de tener un comando rojo nombrado y ya ejecutado, detente. Si no es construible, se lista lo intentado, se declara lo que falta y no se avanza salvo justificación explícita.</p>
+      </div>
+    </section>
+
+    <section id="procedimiento" class="section">
+      <div class="section-head"><span class="section-num">4</span><h2 class="title">El procedimiento</h2></div>
+      <p class="sub">Seis fases con criterio de salida. Cada fase es una puerta: no se entra en la siguiente hasta cumplir la anterior.</p>
+
+      <div class="steps">
+        <div class="step"><span class="step-num">01 · REDACTAR</span><strong>Preparar la evidencia</strong><p>Secretos fuera de lo que se muestra; variables de entorno para credenciales; síntoma exacto anotado.</p></div>
+        <div class="step"><span class="step-num">02 · BUCLE</span><strong>Construir y apretar</strong><p>Comando nombrado, ya ejecutado al menos una vez, rojo con el síntoma exacto y capaz de volverse verde.</p></div>
+        <div class="step"><span class="step-num">03 · REPRODUCIR</span><strong>Reproducir y minimizar</strong><p>Mismo fallo del usuario, repetible; se quita una pieza por vuelta hasta que cada elemento sea imprescindible.</p></div>
+        <div class="step"><span class="step-num">04 · HIPÓTESIS</span><strong>Ordenar 3–5 falsables</strong><p>Cada una con predicción; se muestran ordenadas antes de probar ninguna; si no admite predicción, no es hipótesis.</p></div>
+        <div class="step"><span class="step-num">05 · INSTRUMENTAR</span><strong>Una variable por sonda</strong><p>Depurador o logs dirigidos; cada log con prefijo único para que la limpieza sea un grep.</p></div>
+        <div class="step"><span class="step-num">06 · CORREGIR</span><strong>Regresión y limpieza</strong><p>Prueba antes del arreglo en seam correcto; se reejecuta el repro original, se limpia y se nombra la hipótesis correcta.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>Un fallo intermitente no exige un repro limpio.</strong> Exige una tasa de reproducción lo bastante alta para experimentar: repeticiones, paralelismo, estrés, ventanas de tiempo e inyección de esperas. Un fallo al 50 % se diagnostica; al 1 %, no.</p>
+      </div>
+    </section>
+
+    <section id="construccion" class="section">
+      <div class="section-head"><span class="section-num">5</span><h2 class="title">Construir el bucle</h2></div>
+      <p class="sub">La vía más barata que alcance el código real del defecto. El detalle de cada una está en <code>references/construccion-del-loop.md</code>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Orden</th><th>Vía</th><th>Cuándo encaja</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Prueba que falla en el seam</strong> (unitaria, integración o extremo a extremo).</td><td>Llega al defecto y deja el repro ya convertido en activo reutilizable.</td></tr>
+            <tr><td>2</td><td><strong>Curl o script HTTP</strong> contra el servidor de desarrollo.</td><td>El fallo está en una ruta, un contrato o una cabecera.</td></tr>
+            <tr><td>3</td><td><strong>Invocación de CLI</strong> con fixture, comparada con una salida conocida.</td><td>El defecto se observa en la salida de un comando.</td></tr>
+            <tr><td>4</td><td><strong>Navegador sin interfaz</strong> que afirma sobre DOM, consola o red.</td><td>Defectos de render, eventos o estado del cliente.</td></tr>
+            <tr><td>5</td><td><strong>Replay de una traza capturada</strong>.</td><td>Depende de datos, payload o eventos reales guardados en disco.</td></tr>
+            <tr><td>6</td><td><strong>Harness desechable</strong> con el subconjunto mínimo del sistema.</td><td>No hay prueba existente y basta una llamada por el camino del defecto.</td></tr>
+            <tr><td>7</td><td><strong>Propiedad o fuzz</strong> con semilla fijada.</td><td>«A veces da mal la salida»; se busca la propiedad que se rompe.</td></tr>
+            <tr><td>8</td><td><strong>Harness de bisección</strong> para <code>git bisect run</code>.</td><td>El fallo apareció entre dos estados conocidos.</td></tr>
+            <tr><td>9</td><td><strong>Bucle diferencial</strong> vieja contra nueva versión o dos configs.</td><td>Regresiones y migraciones con salida comparable.</td></tr>
+            <tr><td>10</td><td><strong>Hombre en el bucle</strong>, script estructurado de preguntas.</td><td>Último recurso si solo una persona puede reproducirlo; nunca se capturan credenciales.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>No se empaquetan scripts propios: el bucle usa las herramientas y el runner del proyecto. Un bucle de 30 segundos que falla a veces vale poco más que ninguno; uno de 2 segundos y determinista es una herramienta de diagnóstico.</p>
+    </section>
+
+    <section id="hipotesis" class="section">
+      <div class="section-head"><span class="section-num">6</span><h2 class="title">Hipótesis e instrumentación</h2></div>
+      <p class="sub">Del espacio acotado por el repro mínimo sale una lista corta de explicaciones que se pueden falsar. El detalle está en <code>references/hipotesis-e-instrumentacion.md</code>.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>3–5 hipótesis falsables</h3>
+          <p>Se generan antes de probar ninguna y se ordenan por probabilidad. Menos de tres anclan en la primera idea; más de cinco rara vez aportan.</p>
+          <p><code>Si &lt;X&gt; es la causa, entonces &lt;cambiar Y&gt; hará desaparecer el fallo; &lt;cambiar Z&gt; lo empeorará.</code></p>
+          <p>Se muestran al usuario antes de probar: su conocimiento del dominio suele reordenarlas. Si no contesta, se sigue con el orden propio.</p>
+        </div>
+        <div class="card">
+          <h3>Sondas y etiquetas</h3>
+          <p>Primero depurador o REPL; después logs dirigidos en las fronteras que separan hipótesis. Nunca registrar todo para filtrar luego.</p>
+          <p>Cada log de depuración lleva un prefijo único, por ejemplo <code>[DEBUG-a4f2]</code>: la limpieza final es un solo grep.</p>
+          <p>Una variable por sonda. Si una hipótesis se falsa, se anota la evidencia y se pasa a la siguiente sin parchear por intuición.</p>
+        </div>
+        <div class="card">
+          <h3>Regresiones de rendimiento</h3>
+          <p>Primero línea base con harness de tiempos, perfilador o plan de consulta; después bisección por etapas, consultas o versiones; luego una sola condición y vuelta a medir.</p>
+          <p>Medir antes de arreglar y registrar la variación. No se comparan medidas tomadas en condiciones distintas.</p>
+        </div>
+        <div class="card">
+          <h3>Cuando todo se falsa</h3>
+          <p>La evidencia ha estrechado el espacio: se vuelve a la fase de hipótesis con lo aprendido y se añaden las nuevas que sugieran las sondas.</p>
+          <p>Si el espacio no se estrecha tras varias vueltas, se revisa el bucle: quizá la señal no captura el síntoma o el repro minimizado perdió una condición necesaria.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="invariantes" class="section">
+      <div class="section-head"><span class="section-num">7</span><h2 class="title">Invariantes y precedencia</h2></div>
+      <p class="sub">Reglas que no se negocian con la prisa ni con la dificultad del fallo.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Lo que nunca se hace</h3>
+          <ul class="tight">
+            <li>Formular hipótesis o tocar el arreglo sin un comando rojo ya ejecutado.</li>
+            <li>Presentar secretos, tokens, cookies, cabeceras o datos personales sin redactar.</li>
+            <li>Reproducir otro fallo vecino distinto del síntoma declarado.</li>
+            <li>Probar varias variables a la vez o registrar todo para filtrar.</li>
+            <li>Escribir una prueba de regresión en un seam superficial que da falsa confianza.</li>
+            <li>Declarar terminado con instrumentación o prototipos en el árbol.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Lo que siempre se hace</h3>
+          <ul class="tight">
+            <li>Redactar como <code>&lt;REDACTED&gt;</code> antes de mostrar; credenciales en variables de entorno y fuera del repositorio.</li>
+            <li>Mostrar invocación y salida roja antes de teorizar; si no hay bucle, declararlo y pedir lo que falta.</li>
+            <li>Ordenar y mostrar 3–5 hipótesis con predicción antes de probar.</li>
+            <li>Cambiar una variable por sonda y etiquetar los logs con un prefijo único.</li>
+            <li>Limpiar con un grep, reejecutar el repro original y nombrar la hipótesis correcta.</li>
+            <li>Documentar la ausencia de seam correcto como hallazgo de arquitectura.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>Precedencia.</strong> <code>software-testing</code> posee el método de prueba, el diseño de casos y el informe; las skills de verificación por lenguaje poseen el runner y la puerta del lenguaje; <code>security-engineering</code> posee el modelado de amenazas y las pruebas de seguridad. Esta skill posee el diagnóstico de un defecto concreto; si el fallo apunta a una vulnerabilidad, se deriva y las invariantes de redacción siguen aplicando.</p>
+      </div>
+    </section>
+
+    <section id="paquete" class="section">
+      <div class="section-head"><span class="section-num">8</span><h2 class="title">Qué contiene el paquete</h2></div>
+      <p class="sub">Un contrato corto y tres referencias planas que se abren justo a tiempo. Sin scripts propios ni documentos humanos dentro de <code>src/</code>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ruta</th><th>Qué aporta</th></tr></thead>
+          <tbody>
+            <tr><td><code>SKILL.md</code></td><td>Invariantes, procedimiento en seis fases, precedencia y manejo de errores.</td></tr>
+            <tr><td><code>references/construccion-del-loop.md</code></td><td>Catálogo de bucles, cómo apretarlos, fallos intermitentes, hombre en el bucle y qué pedir cuando no hay bucle.</td></tr>
+            <tr><td><code>references/hipotesis-e-instrumentacion.md</code></td><td>Hipótesis falsables, elección de sondas, etiquetado de logs, tabla de trabajo y regresiones de rendimiento.</td></tr>
+            <tr><td><code>references/cierre-y-limpieza.md</code></td><td>Seam correcto, prueba de regresión, lista de limpieza e informe de cierre.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>El enrutador del repositorio vive en <code>.skills/diagnosing-bugs/SKILL.md</code> y no copia reglas: apunta al contrato.</p>
+    </section>
+
+    <section id="preguntas" class="section">
+      <div class="section-head"><span class="section-num">9</span><h2 class="title">Preguntas cortas</h2></div>
+      <p class="sub">Lo que se pregunta antes de usar la skill por primera vez.</p>
+
+      <div class="qa"><h3>¿Puedo empezar teorizando si el código da una pista clara?</h3><p>No. La pista puede orientar el bucle, pero no sustituye la señal roja. Primero un comando que falle con el síntoma exacto; después las hipótesis.</p></div>
+      <div class="qa"><h3>¿Y si no puedo construir el bucle?</h3><p>Te detienes, listas lo intentado y pides acceso al entorno, un artefacto capturado y redactado o permiso de instrumentación temporal. No se improvisa una teoría y se presenta como diagnóstico.</p></div>
+      <div class="qa"><h3>¿Cómo trato un fallo intermitente?</h3><p>Subiendo la tasa de reproducción: repeticiones, paralelismo, estrés, ventanas de tiempo y esperas inyectadas. Si no alcanza una tasa depurable, se declara y se pide acceso.</p></div>
+      <div class="qa"><h3>¿Qué hago si no existe un seam correcto?</h3><p>Lo declaras como hallazgo: la arquitectura impide fijar el defecto. No se escribe una prueba superficial que daría falsa confianza.</p></div>
+      <div class="qa"><h3>¿Puedo enseñar la salida del comando tal cual?</h3><p>No. Los secretos se sustituyen por <code>&lt;REDACTED&gt;</code>; las credenciales se leen de variables de entorno y de un artefacto se citan solo las líneas con señal. Si la salida redactada no basta, se pide lo que falta.</p></div>
+      <div class="qa"><h3>¿Sustituye a software-testing o a las skills de verificación?</h3><p>No. software-testing posee el método de prueba y el informe; las skills de verificación por lenguaje poseen el runner y la puerta; security-engineering posee la seguridad ofensiva. Aquí se diagnostica un defecto concreto.</p></div>
+      <div class="qa"><h3>¿Por qué no hay scripts en el paquete?</h3><p>Porque el bucle se construye con las herramientas y el runner del proyecto. Un script propio sería otra pieza a mantener; el contrato y las referencias dan el método y las plantillas de trabajo.</p></div>
+    </section>
+
+    <section id="diagramas" class="section">
+      <div class="section-head"><span class="section-num">10</span><h2 class="title">Los diagramas</h2><span class="chip-repo">de este repositorio</span></div>
+      <p class="sub">Del síntoma al arreglo limpio: cómo el bucle rojo/verde abre la puerta, qué fases siguen y qué conserva cada pieza del paquete. Dos vistas del mismo contrato, generadas desde su especificación y con recibo de entrega.</p>
+
+      <div class="grid cols-2">
+        <a class="card card-link" href="flujo-de-trabajo.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v5H4zM14 13h6v5h-6z"></path><path d="M10 8.5h2a2 2 0 0 1 2 2v5"></path></svg></div>
+          <h3>Flujo de trabajo</h3>
+          <p>Redactar, construir el bucle, reproducir y minimizar, hipótesis, instrumentación y cierre con regresión y limpieza; dónde se para si no hay bucle.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+        <a class="card card-link" href="arquitectura.html">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></div>
+          <h3>Arquitectura</h3>
+          <p>El contrato, las tres referencias justo a tiempo y las skills vecinas: qué consulta cada fase y qué queda fuera del contrato.</p>
+          <span class="go">Abrir el diagrama →</span>
+        </a>
+      </div>
+
+      <p>Cada diagrama se abre como página suelta. Archify no enlaza el artefacto con una página local: se vuelve con el botón atrás o con el índice de arriba.</p>
+
+      <div class="note">
+        <p><strong>Es un convenio de este repositorio, no un mandato de la skill:</strong> <code>docs/&lt;skill&gt;/index.html</code>, los diagramas y sus recibos <code>.delivery.json</code> son cómo SKILLS-AGP documenta sus skills. Los genera archify desde el <code>.json</code> que está junto a cada HTML; el comando y la comprobación del recibo están en la sección Documentación del <code>README.md</code>.</p>
+      </div>
+    </section>
+
+    <section id="verificacion" class="section">
+      <div class="section-head"><span class="section-num">11</span><h2 class="title">Verificación y límites</h2></div>
+      <p class="sub">La skill no trae scripts propios: su verificación es la puerta común del repositorio y la composición de sus diagramas. El método se juzga en la práctica.</p>
+
+      <div class="code"><pre><code class="language-bash">python3 scripts/check-repo.py
+node archify/archify/bin/archify.mjs deliver workflow docs/diagnosing-bugs/flujo-de-trabajo.json docs/diagnosing-bugs/flujo-de-trabajo.html --quality showcase
+node archify/archify/bin/archify.mjs deliver architecture docs/diagnosing-bugs/arquitectura.json docs/diagnosing-bugs/arquitectura.html --quality showcase</code></pre></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Qué demuestra</th><th>Qué no demuestra</th></tr></thead>
+          <tbody>
+            <tr><td>La puerta del repositorio: contrato, enrutadores, página, enlaces y recibos de los diagramas.</td><td>Que un bucle concreto sea fiable o que la causa hallada sea la correcta: lo demuestra la evidencia observada.</td></tr>
+            <tr><td>La composición showcase de archify: 9/9 checks en cada diagrama y su recibo de entrega.</td><td>Que el método se aplique con disciplina en un diagnóstico real.</td></tr>
+            <tr><td>Que el paquete no contiene documentos humanos ni scripts que mantener.</td><td>Que la redacción elimine por completo el riesgo de fuga: la salida publicada exige revisión humana.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Límites declarados.</strong> El método depende de poder ejecutar y observar el sistema; si no se puede construir un bucle ni obtener acceso o un artefacto redactado, se declara el bloqueo en lugar de inventar una causa. La redacción reduce el riesgo de fuga, no lo elimina: los secretos nunca deben pegarse en claro. Cuando no existe un seam correcto, el hueco se documenta y la prueba queda pendiente de la arquitectura.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span><code>docs/diagnosing-bugs/</code> · skill <code>diagnosing-bugs</code> · documento en español</span>
+  <span><a href="../index.html">Catálogo</a> · <a href="#top">Volver arriba</a> · <a href="../../src/diagnosing-bugs/SKILL.md">SKILL.md</a> · <a href="../../.skills/diagnosing-bugs/SKILL.md">Enrutador</a> · <a href="flujo-de-trabajo.html">Flujo</a> · <a href="arquitectura.html">Arquitectura</a></span>
+  <span>Página estática: no envía datos ni carga recursos externos</span>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+</a>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
