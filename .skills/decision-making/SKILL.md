@@ -2,7 +2,7 @@
 name: decision-making
 description: "Toma decisiones fundamentadas y proporcionales: define la decisión, clasifica el problema (certeza, riesgo, incertidumbre, interacción estratégica, multicriterio, secuencial), elige el criterio antes de evaluar (maximax, maximin de Wald, minimax de pérdidas, arrepentimiento de Savage, Hurwicz, Laplace, utilidad esperada, valor de la información, Pareto, restricciones no compensables, teoría de juegos, satisficing), cuestiona supuestos y sesgos, comprueba la robustez y recomienda sin inventar datos ni exceder su autoridad. Úsala cuando haya que elegir entre alternativas con consecuencias relevantes, comparar opciones con incertidumbre o varios objetivos, resolver una matriz de resultados, anticipar a otros actores o decidir si conviene esperar, probar o pedir más información. No la uses para decisiones triviales y reversibles, para registrar una decisión ya tomada (ADR), para verificar fuentes o hechos, ni para asesoramiento financiero personalizado."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Enrutador de la skill decision-making
