@@ -8,10 +8,11 @@ La especificación de [agentskills.io](https://agentskills.io/) es la guía y la
 
 ## De dónde viene
 
-Este repositorio se inspira y se basa en dos fuentes externas:
+Este repositorio se inspira y se basa en tres fuentes externas:
 
 - [github.com/agentskills](https://github.com/agentskills), la organización que mantiene la especificación de Agent Skills y sus guías de creación, que son la referencia estricta del párrafo anterior.
 - [github.com/mgechev/skills-best-practices](https://github.com/mgechev/skills-best-practices), de donde procede la skill de terceros `skill-creator` —fijada a una revisión en la sección Skills en uso— y el modelo de empaquetado que siguen las skills propias: un `SKILL.md` corto con el procedimiento, `references/` que se cargan justo a tiempo, `assets/` para plantillas y `scripts/` para lo determinista.
+- [github.com/mattpocock/skills](https://github.com/mattpocock/skills) (MIT), fuente de las ideas de escritura para agentes, entrevista por frontera de decisiones, revisión en dos ejes y depuración con loop rojo/verde, adaptadas en castellano. Las ideas se reescriben para este repositorio; si se reutiliza texto literal, se conserva el aviso de licencia y la atribución.
 
 ## Estructura
 

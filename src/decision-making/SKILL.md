@@ -2,7 +2,7 @@
 name: decision-making
 description: "Toma decisiones fundamentadas y proporcionales: define la decisión, clasifica el problema (certeza, riesgo, incertidumbre, interacción estratégica, multicriterio, secuencial), elige el criterio antes de evaluar (maximax, maximin de Wald, minimax de pérdidas, arrepentimiento de Savage, Hurwicz, Laplace, utilidad esperada, valor de la información, Pareto, restricciones no compensables, teoría de juegos, satisficing), cuestiona supuestos y sesgos, comprueba la robustez y recomienda sin inventar datos ni exceder su autoridad. Úsala cuando haya que elegir entre alternativas con consecuencias relevantes, comparar opciones con incertidumbre o varios objetivos, resolver una matriz de resultados, anticipar a otros actores o decidir si conviene esperar, probar o pedir más información. No la uses para decisiones triviales y reversibles, para registrar una decisión ya tomada (ADR), para verificar fuentes o hechos, ni para asesoramiento financiero personalizado."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Toma de decisiones
@@ -36,6 +36,7 @@ La skill funciona sola, solo con razonamiento. Herramientas, otras skills o suba
 **Paso 2: Definir (Frame)**
 1. Enuncia la decisión en una frase, el objetivo, quién tiene la autoridad, el horizonte temporal, las restricciones obligatorias y las preferencias conocidas.
 2. Si falta información que cambiaría la decisión y solo el usuario la tiene (objetivo, tolerancia al riesgo, una restricción), pregunta una sola cosa y espera. Si no la cambiaría, sigue con un supuesto declarado.
+3. Si el encargo tiene varias decisiones abiertas, trabaja por **frontera**: resuelve primero los hechos que puedas comprobar tú, formula una sola pregunta por turno de las decisiones cuyos prerrequisitos ya están resueltos, acompaña cada una de tu respuesta recomendada y detente cuando la frontera esté vacía. Lee `references/frontera-de-decisiones.md` antes de empezar la entrevista.
 
 **Paso 3: Clasificar (Classify)**
 1. Identifica qué rasgos tiene el problema; pueden combinarse:

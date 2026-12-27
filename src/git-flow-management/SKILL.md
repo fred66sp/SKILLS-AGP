@@ -2,7 +2,7 @@
 name: git-flow-management
 description: "Gestiona y verifica operaciones Git con ceremonia proporcional al tamaño y al riesgo: permite el commit directo en main en tareas pequeñas y exige rama corta en las normales o complejas, conservando la política que el repositorio declare. Deja siempre los cambios preparados en el stage con un mensaje Conventional Commits en inglés y pide confirmación explícita antes de commitear, antes de borrar una rama ya integrada y antes de cualquier push. Úsala siempre que el agente vaya a realizar o planificar cualquier operación Git: ramas, commits, integraciones, releases, hotfixes, conflictos, publicación y recuperación. No la uses para operaciones ajenas a Git ni para migrar una política de ramas sin encargo explícito."
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Gestión de Git con ceremonia proporcional
@@ -199,6 +199,10 @@ No confundas una falta de historial con una ejecución incompleta o un incumplim
 ## Conflictos e integración
 
 Antes de proponer merge, rebase o cherry-pick, lee [integración y conflictos](references/integration-and-conflicts.md). Muestra origen, destino, commits, posibilidad de fast-forward, riesgo de conflicto y efecto sobre la historia.
+
+## Cuerpo de la pull request
+
+Si el repositorio tiene PR o revisión por rama, redacta el cuerpo con [cuerpo de la pull request](references/pull-request.md): resumen con la vista mínima que explica el cambio, evidencia antes/después y peligro del merge con puerta de una o dos direcciones y blast radius. Si no existe mecanismo de PR, no lo inventes ni rellenes el cuerpo.
 
 Ante conflicto, informa de archivos afectados y ofrece resolver, abortar o pausar. Una resolución es un plan nuevo y requiere confirmación.
 

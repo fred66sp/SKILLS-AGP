@@ -99,6 +99,61 @@ Para compilar el servidor en un binario desplegable, consulta [ruta a la skill].
 ...
 ```
 
+## Escribir documentos para agentes
+
+Estas reglas se inspiran en la disciplina `writing-for-agents` de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) y se adaptan a la especificación de agentskills.io y a la convención de este repositorio.
+
+La documentación para agentes se juzga por cómo cambia el proceso del agente, no por lo que suena bien. Siempre se lee con la misma vara: qué carga añade, qué rama dispara y qué criterio le permite saber cuándo ha terminado.
+
+### Dos cargas
+
+- **Carga de contexto:** lo que ocupa la ventana del agente en cada turno —descripciones de skills, líneas de `AGENTS.md`, cualquier documento que se lee siempre—. Se paga aunque no se use.
+- **Carga cognitiva:** lo que cuesta a la persona recordar qué documento existe y cuándo pedirlo. No se elimina sin coste: la persona es el índice de lo que solo ella sabe que existe.
+
+Un documento que se alcanza por un puntero escapa de la carga de contexto al precio de la línea del puntero; un documento sin puntero depende por completo de la carga cognitiva.
+
+### Punteros de contexto
+
+Un **puntero de contexto** es una referencia que nombra material fuera de contexto y la condición para ir a buscarlo. La `description` de una skill es un puntero; una línea de `AGENTS.md` que nombra un documento también.
+
+- Un puntero declara **qué es** el material y **las ramas** que deben disparar su lectura. Una rama es un caso distinto que el documento resuelve; si dos sinónimos nombran la misma rama, se colapsan.
+- El puntero se poda con más dureza que el cuerpo: cada palabra se paga en cada turno. Se pone delante la palabra que dispara y se quita la identidad que el cuerpo ya explica.
+- Un material obligatorio detrás de un puntero débil es un defecto de varianza: primero se afila el puntero; solo si eso falla se mete el material en el cuerpo.
+
+### Divulgación progresiva
+
+La jerarquía de la información ordena el material por cercanía al uso:
+
+1. **Paso en el archivo:** lo que el agente hace, en orden.
+2. **Referencia en el archivo:** lo que se consulta a demanda; admite un conjunto plano de reglas.
+3. **Referencia revelada:** un archivo separado al que apunta un puntero, cargado solo cuando ese puntero dispara.
+
+La regla de la rama decide qué se revela: lo que necesitan todas las ramas se queda dentro; lo que solo alcanza algunas ramas va detrás de un puntero. La **co-localización** mantiene la definición, las reglas y las advertencias de un concepto bajo el mismo encabezado. La **proliferación** (sprawl) es el fallo contrario: un documento demasiado largo aunque cada línea sea útil; se corrige revelando referencia y dividiendo por rama o secuencia.
+
+### Palabras guía y negación
+
+Una **palabra guía** es un concepto compacto que el agente piensa al ejecutar el documento —`seam`, `bucle rojo`, `slice vertical`—. Repetida como token y no como frase, ancla un comportamiento con pocos tokens.
+
+La **negación** es el fallo al lado: prohibir arrastra el comportamiento prohibido al contexto. Se escribe el comportamiento objetivo en positivo («escribe comentarios de una línea») y la prohibición se reserva para el límite duro que no se puede formular así, siempre acompañada del objetivo.
+
+### Poda
+
+- Cada significado tiene **una sola fuente de verdad**; duplicarlo cuesta mantenimiento y le da más prominencia de la que merece.
+- El entorno —scripts, configuración, `--help`, estructura de carpetas— ya es fuente de verdad. Repetirlo en un documento es una caché que solo se justifica cuando la consulta es cara: la convención no escrita, el motivo de una elección, la trampa que ninguna configuración confiesa.
+- Cada línea se revisa por relevancia. Un documento sin poda acumula **sedimento**: capas obsoletas que nadie se atreve a quitar.
+- Un **no-op** es una instrucción que el modelo ya obedece por defecto. Se detecta ejecutando el documento, no debatiendo sobre el lector; si falla el test, se borra la frase entera, no se recorta.
+
+### Criterios de finalización
+
+Cada paso termina en un **criterio de finalización** que distingue hecho de no hecho. Dos propiedades lo hacen útil:
+
+- **Claridad:** el agente puede decidir si ha terminado. Un límite vago («entendimiento alcanzado») invita a completar antes de tiempo; el remedio barato es afilar el límite, y solo si es irreducible se esconde el resto de la secuencia tras un contexto nuevo.
+- **Exigencia:** el criterio pide trabajo real («cada modelo modificado explicado»), no una lista superficial. Los criterios más fuertes son comprobables y exhaustivos a la vez.
+
+### Prudencia con el harness
+
+Las mecánicas específicas de un harness —por ejemplo `disable-model-invocation` o metadatos propietarios de un agente— solo se adoptan después de verificar que la especificación aplicable y el harness que usamos las reconocen. Una idea de escritura es portable; un campo de frontmatter no.
+
 # Flujo verificado para crear una skill en este repositorio
 
 La guía anterior dice cómo debe ser una skill; esta sección fija en qué orden se construye y con qué comprobación se cierra cada pieza. Nació de una sesión real en la que se creó `animations-expert`: los errores captados allí (diagramas olvidados hasta que la persona los avisó y enrutadores desalineados del contrato) son los que este orden evita. Se sigue de principio a fin en cada skill nueva; una edición de una skill existente recorre el mismo camino piezas a las que toque.

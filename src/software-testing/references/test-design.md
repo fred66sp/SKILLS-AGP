@@ -14,6 +14,21 @@ Qué probar y con qué ángulo. Este documento cubre niveles, tipos, técnicas d
 - El nivel se elige por dónde vive el riesgo, no por costumbre. Un riesgo de contrato se ve en integración; uno de percepción, en sistema o aceptación.
 - Un defecto visto en un nivel alto con causa en uno bajo no se parchea en el alto: baja a la capa que le toca y ahí se cierra con su prueba.
 
+## Seam: dónde se coloca la prueba
+
+Un **seam** es la frontera pública donde se observa comportamiento sin alcanzar el interior del módulo. Las pruebas viven en seams, nunca contra detalles internos.
+
+- Antes de escribir pruebas junto a la implementación, fija el seam acordado con la persona y anota en una línea qué captura y qué no.
+- Prefiere un seam existente al más alto posible: cuanto menos seams nuevos, mejor.
+- Si la prueba solo puede escribirla tocando el interior, el problema es la forma del módulo, no la prueba.
+
+## Anti-patrones
+
+- **Acoplado a la implementación:** dobla colaboradores internos, prueba métodos privados o verifica por un canal lateral (consultar la base en vez de usar la interfaz). La señal: la prueba se rompe al refactorizar sin cambiar el comportamiento.
+- **Tautológico:** el valor esperado se recalcula igual que el código (`esperar(sumar(a, b)).toBe(a + b)`), así que pasa por construcción. El esperado sale de una fuente independiente: un literal conocido, un ejemplo resuelto o la especificación.
+- **Mock drift:** un doble de frontera devuelve, lanza o escribe algo que la dependencia real nunca haría. El comportamiento del doble sale también de una fuente independiente: una respuesta grabada, la documentación o los tipos de la dependencia, o una prueba de contrato.
+- **Slicing horizontal:** escribir todas las pruebas y después toda la implementación. Las pruebas verifican comportamiento imaginado y se vuelven insensibles a los cambios reales. Trabaja en slices verticales: una prueba, una implementación y repetición; cada slice es una bala trazadora que responde a lo que enseñó el ciclo anterior.
+
 ## Tipos
 
 - **Funcionales:** qué hace el sistema. Las técnicas de abajo sirven aquí casi siempre.

@@ -163,6 +163,7 @@ scripts/verify-branch.sh &lt;ancestro&gt; &lt;descendiente&gt; [remoto]</code></
 │   ├── protected-branch-guard.md     # main, develop y cuándo hace falta rama
 │   ├── integration-and-conflicts.md  # método de integración y salida ante un conflicto
 │   ├── flow-verification.md          # qué se comprueba al cerrar y qué significa cada estado
+│   ├── pull-request.md               # resumen, evidencia y peligro del merge
 │   └── recovery-and-dangerous-operations.md   # autorización y orden de recuperación
 ├── assets/
 │   ├── icon.svg                      # el icono que declara agents/openai.yaml
@@ -178,7 +179,7 @@ scripts/verify-branch.sh &lt;ancestro&gt; &lt;descendiente&gt; [remoto]</code></
           <thead><tr><th>Fichero</th><th>Cuándo lo abre el agente</th></tr></thead>
           <tbody>
             <tr><td><code>SKILL.md</code></td><td>Siempre, al disparar la skill.</td></tr>
-            <tr><td><code>references/</code></td><td>Una sola, la que corresponde a la operación en curso: detección de política, commits y ramas, comandos, Git Flow, releases, guardia, integración, verificación o recuperación.</td></tr>
+            <tr><td><code>references/</code></td><td>Una sola, la que corresponde a la operación en curso: detección de política, commits y ramas, comandos, Git Flow, releases, guardia, integración, pull request, verificación o recuperación.</td></tr>
             <tr><td><code>assets/plan-template.md</code></td><td>Antes de cualquier cambio persistente, al presentar el plan.</td></tr>
             <tr><td><code>assets/result-template.md</code></td><td>Al cerrar, siempre, con la evidencia de lo que se hizo.</td></tr>
             <tr><td><code>assets/icon.svg</code></td><td>Nunca al operar: lo declara <code>agents/openai.yaml</code> como icono de la skill.</td></tr>

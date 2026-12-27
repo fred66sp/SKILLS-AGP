@@ -2,7 +2,7 @@
 name: software-testing
 description: "Aplica método de prueba al software: entiende el riesgo, elige qué probar con niveles y técnicas de diseño, ejecuta con evidencia y cierra con un informe honesto que separa lo comprobado de lo no verificado. Se activa al planificar una ronda de pruebas, diseñar casos, fijar prioridades y criterio de salida, triar fallos o escribir informes de pruebas y defectos. No ejecuta la puerta del lenguaje ni sustituye al runner del proyecto, que pertenecen a las skills de verificación por lenguaje; tampoco conduce navegadores (playwright-cli-usage) ni decide calidad visual (web-interface-visual-design)."
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Pruebas de software con método
@@ -59,8 +59,9 @@ Elige el nivel más bajo que reduzca la incertidumbre del riesgo y declara el ni
 
 **Fase C: Diseñar los casos.**
 1. Diseña cada caso desde una técnica: partición de equivalencia, valores límite, tabla de decisión o transición de estados. Un caso sin ángulo declarado es un caso que solo repite otro.
-2. Parte de `assets/test-case.md`. El resultado esperado se escribe antes de ejecutar; lo que se escribe después es una crónica, no una prueba.
-3. Pasa cada caso por `python3 scripts/case-check.py <fichero>` y corrige los defectos de forma. La puerta comprueba forma, no verdad.
+2. Si las pruebas se escriben junto a la implementación, fija antes el seam público donde van y evita los anti-patrones de [test-design](references/test-design.md): acoplamiento a la implementación, prueba tautológica, mock drift y slicing horizontal.
+3. Parte de `assets/test-case.md`. El resultado esperado se escribe antes de ejecutar; lo que se escribe después es una crónica, no una prueba.
+4. Pasa cada caso por `python3 scripts/case-check.py <fichero>` y corrige los defectos de forma. La puerta comprueba forma, no verdad.
 
 **Fase D: Ejecutar y triar.**
 1. Ejecuta en orden de prioridad y actualiza resultado observado, estado y evidencia en el propio caso. Un paso que no deja rastro no es evidencia.
