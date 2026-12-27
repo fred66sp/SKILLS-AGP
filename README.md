@@ -22,6 +22,8 @@ Este repositorio se inspira y se basa en tres fuentes externas:
 | `docs/` | Catálogo de skills, guías y diagramas del repositorio |
 | `.skills/` | Skills de terceros fijadas a una versión, y enrutadores que hacen descubribles a las skills propias |
 | `scripts/` | Validación local de estructura, rutas, recibos, versiones y pruebas de los scripts |
+| `plugins/opencode-skill-log/` | Plugin de OpenCode que registra los usos de skills en JSONL y generador del informe HTML estático |
+| `reports/skill-usage/` | Informe HTML y copia del registro JSONL que lo genera, versionados para compartirlos entre máquinas |
 | `.github/workflows/` | CI que ejecuta la validación y las pruebas en cada push y pull request |
 | `README.md` | Este fichero |
 | `CONTRIBUTING.md` | Política de ramas, commits e integración |
@@ -29,6 +31,7 @@ Este repositorio se inspira y se basa en tres fuentes externas:
 | `.tasks-ai/` | Tablero de tareas del repositorio: instrucciones, contrato de etiquetas, versión y ajustes versionados; base y binario como estado local |
 | `serve.sh` | Servidor del tablero en segundo plano: start, status y stop, con pid y registro en `.run/` |
 | `serve-web.sh` | Servidor HTTP de la documentación HTML en segundo plano: start, status y stop, con pid y registro en `.run/` |
+| `report.sh` | Genera el informe HTML de uso de skills de OpenCode y lo abre en el navegador |
 | `PRODUCT.md` | Contexto de producto que consume el trabajo de diseño: usuarios, propósito, límites y ausencias declaradas |
 | `DESIGN.md` | Sistema visual del catálogo y de las páginas de skill: tokens, tipografía, componentes y reglas |
 | `.gitattributes` | Fin de línea del repositorio: todo texto en LF, sin depender de la máquina que clona |
@@ -44,6 +47,10 @@ El trabajo pendiente y en curso vive en el tablero tasks-ai de `.tasks-ai/`, con
 Tras un clon, el tablero se restaura desde la raíz con un binario de tasks-ai v0.2.0: `tasks-ai init` completa la base y el binario sin tocar lo versionado, y el agente gestiona el tablero por AIF (`tasks-ai aif`), la única superficie de interacción.
 
 `./serve.sh start` deja la interfaz en http://127.0.0.1:8892; `./serve.sh status` dice si sigue en marcha y `./serve.sh stop` la para. El pid y el registro se guardan en `.run/`, fuera de Git.
+
+## Registro y análisis del uso de skills
+
+El plugin `opencode-skill-log` de `plugins/opencode-skill-log/` registra en `~/.local/share/opencode/skill-usage.jsonl` cada uso efectivo de la herramienta `skill` de OpenCode, y `report.py` genera un informe HTML estático y autocontenido en `reports/skill-usage/report.html` junto con una copia del registro en `reports/skill-usage/skill-usage.jsonl`, ambos versionados. `./report.sh` ejecuta el generador y abre el informe en el navegador. El control de permisos sigue siendo el nativo de OpenCode. La instalación global, el formato del registro, las opciones del generador y las consultas con `jq` están en [`docs/opencode-skill-log.md`](docs/opencode-skill-log.md).
 
 ## Skills disponibles
 
@@ -462,6 +469,7 @@ Cada skill declara su versión independiente en `metadata.version`; el procedimi
 - [`docs/assets/site.js`](docs/assets/site.js): comportamiento común de esas páginas: tema, copiar código, vuelta arriba y entrada por scroll.
 - [`docs/best-practices-create-skills/index.html`](docs/best-practices-create-skills/index.html): guía de buenas prácticas en HTML, con los prompts de validación listos para copiar.
 - `docs/best-practices-create-skills/README.md`: fuente Markdown de la guía de buenas prácticas.
+- [`docs/opencode-skill-log.md`](docs/opencode-skill-log.md): registro de uso de skills de OpenCode e informe HTML estático.
 - `docs/git-flow-management/index.html`: página principal de la skill `git-flow-management`.
 - `docs/git-flow-management/flujo-de-trabajo.html`: diagrama del flujo, del encargo al resultado verificado.
 - `docs/git-flow-management/arquitectura.html`: diagrama de las piezas del paquete y sus fronteras.

@@ -39,6 +39,15 @@ jobs:
       - name: Test the repository validator
         run: python scripts/test-check-repo.py
 
+      - name: Test the skill usage plugin
+        run: node --test plugins/opencode-skill-log/index.test.mjs
+
+      - name: Test the skill usage report generator
+        run: python plugins/opencode-skill-log/test_report.py
+
+      - name: Test the skill usage report command
+        run: python plugins/opencode-skill-log/test_report_sh.py
+
       - name: Test skill versioning
         run: python scripts/test-version-skill.py
 

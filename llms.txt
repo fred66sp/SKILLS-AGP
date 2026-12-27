@@ -47,3 +47,5 @@
 
 - [Tablero de tareas](.tasks-ai/AGENTS.md): instrucciones, contrato de etiquetas y ajustes versionados; la base, el binario y las extensiones son estado local que `tasks-ai init` restaura.
 - [serve.sh](serve.sh): `start`, `status` y `stop` del servidor en segundo plano; pid y registro en `.run/`, escucha en 127.0.0.1:8892.
+- [report.sh](report.sh): genera el informe HTML del uso de skills de OpenCode y lo abre en el navegador.
+- [Registro de uso de skills](docs/opencode-skill-log.md): plugin de OpenCode que registra usos de skills en JSONL; el informe HTML y la copia del registro se versionan en `reports/skill-usage/`.
