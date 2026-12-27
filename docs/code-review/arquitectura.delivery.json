@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e3372705-3f90-4f4c-9cd8-5a000d46e946",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/alfredo/PROJECTS/SKILLS-AGP/docs/code-review/arquitectura.json",
+  "output": "/home/alfredo/PROJECTS/SKILLS-AGP/docs/code-review/arquitectura.html",
+  "specification": {
+    "sha256": "4b7ee1f93cadd8cbf96f1eb7e47b3dceba791efe25c0f3f13c81081d0cd80ed4",
+    "bytes": 6761
+  },
+  "artifact": {
+    "sha256": "dab443799a9258e68ab01bbf2ca480edd6fd8f379caecde6478719233e943dcc",
+    "bytes": 838019
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo de trabajo de la skill diagnosing-bugs",
+    "subtitle": "Del síntoma al arreglo limpio: construir un bucle rojo/verde, reproducir y minimizar, ordenar hipótesis falsables, instrumentar y cerrar con prueba de regresión.",
+    "locale": "es",
+    "output": "docs/diagnosing-bugs/flujo-de-trabajo.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "encargo",
+      "label": "Encargo y redacción"
+    },
+    {
+      "id": "bucle",
+      "label": "diagnosing-bugs: bucle y repro"
+    },
+    {
+      "id": "teoria",
+      "label": "Hipótesis e instrumentación"
+    },
+    {
+      "id": "cierre",
+      "label": "Corrección y limpieza",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "activar",
+      "label": "Activar",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "bucle",
+      "label": "Redactar y construir",
+      "fromCol": 1,
+      "toCol": 1,
+      "variant": "emphasis"
+    },
+    {
+      "id": "reproducir",
+      "label": "Reproducir",
+      "fromCol": 2,
+      "toCol": 2
+    },
+    {
+      "id": "teorizar",
+      "label": "Minimizar e hipotetizar",
+      "fromCol": 3,
+      "toCol": 3
+    },
+    {
+      "id": "instrumentar",
+      "label": "Instrumentar",
+      "fromCol": 4,
+      "toCol": 4
+    },
+    {
+      "id": "cerrar",
+      "label": "Corregir, probar y limpiar",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "sintoma",
+    "redactar",
+    "bucle",
+    "repro",
+    "minimizar",
+    "hipotesis",
+    "instrumentar",
+    "regresion",
+    "limpieza"
+  ],
+  "nodes": [
+    {
+      "id": "sintoma",
+      "lane": "encargo",
+      "col": 0,
+      "type": "external",
+      "label": "Síntoma",
+      "sublabel": "roto o lento",
+      "tag": "declarado",
+      "icon": "start"
+    },
+    {
+      "id": "redactar",
+      "lane": "encargo",
+      "col": 1,
+      "type": "frontend",
+      "label": "Redactar",
+      "sublabel": "sin secretos",
+      "tag": "antes de mostrar"
+    },
+    {
+      "id": "bucle",
+      "lane": "bucle",
+      "col": 1,
+      "type": "frontend",
+      "label": "Bucle rojo/verde",
+      "sublabel": "un comando",
+      "tag": "ejecutado y rojo"
+    },
+    {
+      "id": "parada",
+      "lane": "encargo",
+      "col": 2,
+      "type": "security",
+      "label": "Parada",
+      "sublabel": "sin bucle",
+      "tag": "listar intentos y pedir",
+      "icon": "stop"
+    },
+    {
+      "id": "repro",
+      "lane": "bucle",
+      "col": 2,
+      "type": "backend",
+      "label": "Reproducir",
+      "sublabel": "el fallo exacto",
+      "tag": "mismo síntoma"
+    },
+    {
+      "id": "minimizar",
+      "lane": "bucle",
+      "col": 3,
+      "type": "backend",
+      "label": "Minimizar",
+      "sublabel": "cada pieza carga",
+      "tag": "quitar y reejecutar"
+    },
+    {
+      "id": "hipotesis",
+      "lane": "teoria",
+      "col": 3,
+      "type": "backend",
+      "label": "3–5 hipótesis",
+      "sublabel": "ordenadas",
+      "tag": "predicción escrita"
+    },
+    {
+      "id": "instrumentar",
+      "lane": "teoria",
+      "col": 4,
+      "type": "backend",
+      "label": "Instrumentar",
+      "sublabel": "una variable",
+      "tag": "logs con prefijo"
+    },
+    {
+      "id": "regresion",
+      "lane": "cierre",
+      "col": 4,
+      "type": "security",
+      "label": "Regresión",
+      "sublabel": "seam o hueco",
+      "tag": "rojo → verde"
+    },
+    {
+      "id": "limpieza",
+      "lane": "cierre",
+      "col": 5,
+      "type": "frontend",
+      "label": "Cierre limpio",
+      "sublabel": "grep y repro",
+      "tag": "hipótesis correcta",
+      "icon": "success"
+    }
+  ],
+  "edges": [
+    {
+      "id": "redacta",
+      "from": "sintoma",
+      "to": "redactar",
+      "label": "antes de mostrar",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "construye",
+      "from": "redactar",
+      "to": "bucle",
+      "label": "construye la señal",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "ejecuta",
+      "from": "bucle",
+      "to": "repro",
+      "label": "lo ejecuta en rojo",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "para",
+      "from": "bucle",
+      "to": "parada",
+      "label": "si no es construible",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "recorta",
+      "from": "repro",
+      "to": "minimizar",
+      "label": "recorta una pieza",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "ordena",
+      "from": "minimizar",
+      "to": "hipotesis",
+      "label": "repro mínimo",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "prueba",
+      "from": "hipotesis",
+      "to": "instrumentar",
+      "label": "una predicción",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "confirma",
+      "from": "instrumentar",
+      "to": "regresion",
+      "label": "causa confirmada",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "limpia",
+      "from": "regresion",
+      "to": "limpieza",
+      "label": "repro verde y grep",
+      "variant": "emphasis",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "El bucle es la skill",
+      "items": [
+        "Un comando nombrado y ejecutado al menos una vez debe estar rojo con el síntoma exacto y volver verde al corregir",
+        "Bucle apretado: determinista, rápido, con señal fina y ejecutable por el agente; en intermitentes, se sube la tasa de reproducción",
+        "Sin bucle no se formulan hipótesis: se para, se listan los intentos y se pide acceso, artefacto redactado o instrumentación"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Redactar y acotar",
+      "items": [
+        "Secretos, tokens y datos personales salen como <REDACTED>; las credenciales viven en variables de entorno",
+        "El fallo que se reproduce es el del usuario, no otro vecino; el repro se minimiza hasta que cada pieza cuenta",
+        "La lista de 3–5 hipótesis falsables se muestra ordenada antes de probar ninguna"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Cierre comprobable",
+      "items": [
+        "La prueba de regresión va antes del arreglo y solo en un seam correcto; si no existe, se documenta el hueco",
+        "Cada sonda cambia una variable; los logs llevan prefijo único y la limpieza es un grep",
+        "El cierre deja el repro original verde, la instrumentación fuera y la hipótesis correcta escrita"
+      ]
+    }
+  ]
+}

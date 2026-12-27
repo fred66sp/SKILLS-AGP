@@ -1,0 +1,227 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo de trabajo de la skill code-review",
+    "subtitle": "Del punto fijo al informe en dos ejes: fijar el diff, identificar spec y estándares, lanzar Standards y Spec en paralelo y agregar sin fusionar.",
+    "locale": "es",
+    "output": "docs/code-review/flujo-de-trabajo.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "encargo",
+      "label": "Petición de la persona"
+    },
+    {
+      "id": "revision",
+      "label": "code-review: fijar alcance"
+    },
+    {
+      "id": "insumos",
+      "label": "Estándares del repositorio"
+    },
+    {
+      "id": "cierre",
+      "label": "Agregar y cerrar",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "fijar",
+      "label": "Fijar",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "alcance",
+      "label": "Alcance",
+      "fromCol": 1,
+      "toCol": 2,
+      "variant": "emphasis"
+    },
+    {
+      "id": "lanzar",
+      "label": "Lanzar ejes",
+      "fromCol": 3,
+      "toCol": 3
+    },
+    {
+      "id": "cerrar",
+      "label": "Agregar",
+      "fromCol": 4,
+      "toCol": 4,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "peticion",
+    "punto-fijo",
+    "spec",
+    "spec-eje",
+    "informe"
+  ],
+  "nodes": [
+    {
+      "id": "peticion",
+      "lane": "encargo",
+      "col": 0,
+      "type": "external",
+      "label": "Petición",
+      "sublabel": "revisa desde <ref>",
+      "tag": "punto fijo indicado",
+      "icon": "start",
+      "width": 116
+    },
+    {
+      "id": "punto-fijo",
+      "lane": "revision",
+      "col": 1,
+      "type": "backend",
+      "label": "Punto fijo",
+      "sublabel": "rev-parse · diff",
+      "tag": "falla pronto",
+      "width": 116
+    },
+    {
+      "id": "spec",
+      "lane": "revision",
+      "col": 2,
+      "type": "frontend",
+      "label": "Spec de origen",
+      "sublabel": "commits · ruta · docs",
+      "tag": "o preguntar",
+      "width": 116
+    },
+    {
+      "id": "estandares",
+      "lane": "insumos",
+      "col": 2,
+      "type": "backend",
+      "label": "Estándares",
+      "sublabel": "documentados + smells",
+      "tag": "repo sobrescribe",
+      "width": 116
+    },
+    {
+      "id": "spec-eje",
+      "lane": "revision",
+      "col": 3,
+      "type": "frontend",
+      "label": "Spec",
+      "sublabel": "línea de la spec",
+      "tag": "solo si hay spec",
+      "width": 116
+    },
+    {
+      "id": "standards",
+      "lane": "insumos",
+      "col": 3,
+      "type": "backend",
+      "label": "Standards",
+      "sublabel": "regla o smell + hunk",
+      "tag": "contexto nuevo",
+      "width": 116
+    },
+    {
+      "id": "informe",
+      "lane": "cierre",
+      "col": 4,
+      "type": "frontend",
+      "label": "Informe",
+      "sublabel": "dos ejes separados",
+      "tag": "peor por eje",
+      "icon": "success",
+      "width": 116
+    }
+  ],
+  "edges": [
+    {
+      "id": "indica",
+      "from": "peticion",
+      "to": "punto-fijo",
+      "label": "indica la ref",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "recopila",
+      "from": "punto-fijo",
+      "to": "spec",
+      "label": "diff, no rastreados y commits",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "busca",
+      "from": "punto-fijo",
+      "to": "estandares",
+      "label": "busca estándares del repo",
+      "variant": "dashed",
+      "role": "main"
+    },
+    {
+      "id": "lanza-spec",
+      "from": "spec",
+      "to": "spec-eje",
+      "label": "si hay spec",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "lanza-standards",
+      "from": "estandares",
+      "to": "standards",
+      "label": "baseline completo",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "agrega-p",
+      "from": "spec-eje",
+      "to": "informe",
+      "label": "## Spec",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "agrega-s",
+      "from": "standards",
+      "to": "informe",
+      "label": "## Standards",
+      "variant": "emphasis",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "El punto fijo manda",
+      "items": [
+        "El diff es git diff --merge-base <ref> más los no rastreados de git ls-files --others --exclude-standard",
+        "Una ref que no resuelve o un diff vacío para aquí, antes de lanzar subagentes",
+        "Si la persona no da punto fijo, se pregunta; no se adivina"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Dos ejes, sin fusionar",
+      "items": [
+        "Standards corre con los estándares documentados y el baseline de 12 smells pegado entero",
+        "Spec solo corre si hay spec y cita la línea que justifica cada hallazgo",
+        "El repo sobrescribe al baseline; los smells son juicio, nunca violación dura; lo que fuerza el tooling se omite"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Cierre comprobable",
+      "items": [
+        "Cada hallazgo cita regla y ruta, smell y hunk, o línea de spec: sin cita no se reporta",
+        "Si no hay spec, el eje Spec se omite y el informe dice sin spec; no se inventan requisitos",
+        "El resumen da recuento y peor hallazgo por eje, sin ganador único entre ejes"
+      ]
+    }
+  ]
+}

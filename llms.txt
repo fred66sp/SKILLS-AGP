@@ -18,6 +18,8 @@
 - [`prd-cartographer`](src/prd-cartographer/SKILL.md)
 - [`adr-software`](src/adr-software/SKILL.md)
 - [`decision-making`](src/decision-making/SKILL.md)
+- [`diagnosing-bugs`](src/diagnosing-bugs/SKILL.md)
+- [`code-review`](src/code-review/SKILL.md)
 - [`go-cli-ai-first`](src/go-cli-ai-first/SKILL.md)
 - [`go-idiomatic-style`](src/go-idiomatic-style/SKILL.md)
 - [`go-errors-and-lifecycle`](src/go-errors-and-lifecycle/SKILL.md)

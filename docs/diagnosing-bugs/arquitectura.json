@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de la skill diagnosing-bugs",
+    "subtitle": "Un contrato de diagnóstico con tres referencias justo a tiempo: el bucle rojo/verde es la puerta, las hipótesis y la limpieza son el método.",
+    "locale": "es",
+    "output": "docs/diagnosing-bugs/arquitectura.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "persona",
+      "type": "external",
+      "label": "Persona",
+      "sublabel": "reporta el defecto",
+      "icon": "person",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "skill",
+      "type": "frontend",
+      "label": "SKILL.md",
+      "sublabel": "invariantes y 6 fases",
+      "tag": "contrato",
+      "pos": [
+        260,
+        80
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "loop",
+      "type": "database",
+      "label": "construccion-del-loop.md",
+      "sublabel": "señal roja y ajuste",
+      "tag": "JiT al construir",
+      "pos": [
+        500,
+        80
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "hipotesis",
+      "type": "database",
+      "label": "hipotesis-e-instrumentacion.md",
+      "sublabel": "predicción y sondas",
+      "tag": "JiT al teorizar",
+      "pos": [
+        740,
+        80
+      ],
+      "size": [
+        210,
+        64
+      ]
+    },
+    {
+      "id": "cierre",
+      "type": "database",
+      "label": "cierre-y-limpieza.md",
+      "sublabel": "seam, regresión, grep",
+      "tag": "JiT al cerrar",
+      "pos": [
+        1010,
+        80
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "vecinas",
+      "type": "security",
+      "label": "Skills vecinas",
+      "sublabel": "testing · verificación · seguridad",
+      "tag": "conservan su contrato",
+      "pos": [
+        500,
+        300
+      ],
+      "size": [
+        210,
+        64
+      ]
+    },
+    {
+      "id": "salida",
+      "type": "frontend",
+      "label": "Arreglo con evidencia",
+      "sublabel": "hipótesis · prueba · limpio",
+      "tag": "seam o hueco documentado",
+      "pos": [
+        760,
+        300
+      ],
+      "size": [
+        200,
+        64
+      ],
+      "icon": "success"
+    },
+    {
+      "id": "gate",
+      "type": "backend",
+      "label": "check-repo.py",
+      "sublabel": "contrato · enrutador · página",
+      "tag": "puerta del repositorio",
+      "pos": [
+        1100,
+        300
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "docs",
+      "type": "external",
+      "label": "Página de docs",
+      "sublabel": "index · flujo · arquitectura",
+      "pos": [
+        1100,
+        520
+      ],
+      "size": [
+        180,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Paquete de la skill",
+      "wraps": [
+        "skill",
+        "loop",
+        "hipotesis",
+        "cierre"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Superficie que compone",
+      "wraps": [
+        "vecinas",
+        "salida",
+        "gate",
+        "docs"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "encarga",
+      "from": "persona",
+      "to": "skill",
+      "label": "encarga",
+      "variant": "emphasis"
+    },
+    {
+      "id": "consulta-loop",
+      "from": "skill",
+      "to": "loop",
+      "label": "consulta",
+      "variant": "dashed"
+    },
+    {
+      "id": "consulta-hipotesis",
+      "from": "skill",
+      "to": "hipotesis",
+      "label": "consulta",
+      "variant": "dashed"
+    },
+    {
+      "id": "consulta-cierre",
+      "from": "skill",
+      "to": "cierre",
+      "label": "consulta",
+      "variant": "dashed"
+    },
+    {
+      "id": "compone",
+      "from": "skill",
+      "to": "vecinas",
+      "label": "compone",
+      "variant": "emphasis"
+    },
+    {
+      "id": "forma",
+      "from": "skill",
+      "to": "salida",
+      "label": "método y cierre",
+      "variant": "emphasis"
+    },
+    {
+      "id": "comprueba",
+      "from": "salida",
+      "to": "gate",
+      "label": "se comprueba",
+      "variant": "security"
+    },
+    {
+      "id": "documenta",
+      "from": "gate",
+      "to": "docs",
+      "label": "documenta",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "El paquete de la skill",
+      "items": [
+        "SKILL.md fija invariantes, precedencia y seis fases con su criterio de salida",
+        "references/ tiene tres documentos planos que se abren al construir el bucle, al teorizar y al cerrar",
+        "No hay scripts propios: el bucle usa las herramientas del proyecto y el cierre, su runner"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "La puerta roja",
+      "items": [
+        "Sin comando nombrado, ejecutado y rojo no se pasa a hipótesis; el contrato prohíbe avanzar sin bucle salvo justificación explícita",
+        "La salida que se enseña va redactada; las credenciales viven en variables de entorno",
+        "Un fallo intermitente se vuelve depurable subiendo la tasa de reproducción, no esperando suerte"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Vecinos y límites",
+      "items": [
+        "software-testing posee el método de prueba y el informe; las skills de verificación por lenguaje, el runner y la puerta",
+        "security-engineering posee la seguridad ofensiva y el modelado de amenazas; las invariantes de redacción siguen aquí",
+        "Si falta un seam correcto se documenta como hallazgo y no se escribe una prueba superficial"
+      ]
+    }
+  ]
+}

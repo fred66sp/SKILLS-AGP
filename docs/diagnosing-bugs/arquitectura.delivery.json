@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "18b78d4b-143d-477d-be7b-f5667e14cc6e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/alfredo/PROJECTS/SKILLS-AGP/docs/diagnosing-bugs/arquitectura.json",
+  "output": "/home/alfredo/PROJECTS/SKILLS-AGP/docs/diagnosing-bugs/arquitectura.html",
+  "specification": {
+    "sha256": "12a55a7fc7417732aef4d2f1d6aeea14fa6dfa2a67be2436272244894d084bb6",
+    "bytes": 5719
+  },
+  "artifact": {
+    "sha256": "56426c6b7fc196cdd9d1ef9a70bb9de5704f06cfc250a01d6cdc338d9563ebc5",
+    "bytes": 831314
+  }
+}
