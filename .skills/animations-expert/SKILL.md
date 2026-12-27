@@ -13,4 +13,4 @@ Esta carpeta existe solo para que la skill se descubra. El contrato y sus detall
 2. Abre sus `references/` solo cuando el contrato lo pida, una por vez: la de composición antes de fijar tiempos y la de recetas antes de implementar un patrón.
 3. No apliques ninguna regla que no aparezca en ese `SKILL.md` o en sus referencias. Si este enrutador y el paquete difieren, manda el paquete.
 
-Fuente canónica: `../../src/animations-expert/`. Documentación del repositorio sobre esta skill: `../../docs/animations-expert/index.html`.
+Fuente canónica: `../../src/animations-expert/`.

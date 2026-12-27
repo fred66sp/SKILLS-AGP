@@ -11,4 +11,4 @@ Esta carpeta existe solo para que la skill se descubra. El contrato y sus detall
 2. Abre sus `references/` solo cuando el paso en curso lo pida, y copia la plantilla de la familia elegida de `assets/` (no el esqueleto base salvo que ninguna familia encaje) en lugar de improvisar su estructura.
 3. No apliques ninguna regla que no aparezca en ese `SKILL.md` o en sus referencias. Si este enrutador y el paquete difieren, manda el paquete.
 
-Fuente canónica: `../../src/explain-html/`. Documentación del repositorio sobre esta skill: `../../docs/explain-html/index.html`.
+Fuente canónica: `../../src/explain-html/`.

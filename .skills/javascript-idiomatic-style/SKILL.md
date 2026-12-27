@@ -11,4 +11,4 @@ Esta carpeta existe solo para que la skill se descubra. El contrato y sus detall
 2. Abre sus `references/` solo cuando el paso en curso lo pida. No reformatees código ajeno para imponer la skill ni dupliques reglas en otro sitio.
 3. No apliques ninguna regla que no aparezca en ese `SKILL.md` o en sus referencias. Si este enrutador y el paquete difieren, manda el paquete.
 
-Fuente canónica: `../../src/javascript-idiomatic-style/`. Documentación del repositorio sobre esta skill: `../../docs/javascript-idiomatic-style/index.html`.
+Fuente canónica: `../../src/javascript-idiomatic-style/`.

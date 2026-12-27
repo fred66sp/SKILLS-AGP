@@ -11,4 +11,4 @@ Esta carpeta existe solo para que la skill se descubra. El contrato y sus detall
 2. Abre sus `references/` solo cuando el paso en curso lo pida, y ejecuta `scripts/adr.py` en lugar de reescribir su lógica.
 3. No apliques ninguna regla que no aparezca en ese `SKILL.md` o en sus referencias. Si este enrutador y el paquete difieren, manda el paquete.
 
-Fuente canónica: `../../src/adr-software/`. Documentación del repositorio sobre esta skill: `../../docs/adr-software/index.html`.
+Fuente canónica: `../../src/adr-software/`.

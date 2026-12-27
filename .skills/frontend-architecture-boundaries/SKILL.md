@@ -11,4 +11,4 @@ Esta carpeta existe solo para que la skill se descubra. El contrato y sus detall
 2. Abre sus `references/` solo cuando la fase en curso lo pida, y copia las plantillas de `assets/` en lugar de improvisar su estructura.
 3. No apliques ninguna regla que no aparezca en ese `SKILL.md` o en sus referencias. Si este enrutador y el paquete difieren, manda el paquete.
 
-Fuente canónica: `../../src/frontend-architecture-boundaries/`. Documentación del repositorio sobre esta skill: `../../docs/frontend-architecture-boundaries/index.html`.
+Fuente canónica: `../../src/frontend-architecture-boundaries/`.

@@ -11,4 +11,4 @@ Esta carpeta existe solo para que la skill se descubra. El contrato y sus detall
 2. Abre sus `references/` solo cuando el paso en curso lo pida, y ejecuta sus `scripts/` en lugar de reescribir su lógica.
 3. No apliques ninguna regla que no aparezca en ese `SKILL.md` o en sus referencias. Si este enrutador y el paquete difieren, manda el paquete.
 
-Fuente canónica: `../../src/document-management-software/`. Documentación del repositorio sobre esta skill: `../../docs/document-management-software/index.html`.
+Fuente canónica: `../../src/document-management-software/`.
