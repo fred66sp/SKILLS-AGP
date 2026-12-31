@@ -9,7 +9,7 @@
 #   ./serve-web.sh stop     lo para
 #
 # La raíz es el repositorio: las páginas de docs/ enlazan assets y entradas fuera de su
-# carpeta, que solo resuelven desde ahí. El puerto es 8766, y `PORT` lo cambia: hay que
+# carpeta, que solo resuelven desde ahí. El puerto es 8768, y `PORT` lo cambia: hay que
 # dar el mismo valor en start, status y stop.
 #
 # El servidor se reconoce por el puerto en el que escucha y no por el pid que guardó este
@@ -23,7 +23,7 @@ cd "$root"
 state="$root/.run"
 pidfile="$state/web.pid"
 logfile="$state/web.log"
-port="${PORT:-8766}"
+port="${PORT:-8768}"
 address="http://127.0.0.1:$port"
 
 # listening devuelve el pid que escucha en el puerto, o nada.
