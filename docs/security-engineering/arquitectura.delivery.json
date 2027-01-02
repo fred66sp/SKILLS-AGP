@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "23d57d37-74a1-4ff0-9b67-c3a1d261a8b3",
+  "receiptId": "5d199d79-ba3b-471a-8f1d-7a62b2b6b1e0",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/security-engineering/arquitectura.json",
-  "output": "/home/desarrollo/PROJECTS/SKILLS-AGP/docs/security-engineering/arquitectura.html",
+  "input": "/home/alfredo/PROJECTS/SKILLS-AGP/docs/security-engineering/arquitectura.json",
+  "output": "/home/alfredo/PROJECTS/SKILLS-AGP/docs/security-engineering/arquitectura.html",
   "specification": {
-    "sha256": "86356a134b71b3472c087ed77da7ac6000b923b6c3f5f4c71cecd872ab0a64a2",
-    "bytes": 7768
+    "sha256": "37fdeefba03bf4f43b206abbdb41ec951a64756cada2dff8b377899fc50d23da",
+    "bytes": 7782
   },
   "artifact": {
-    "sha256": "42a3f747715f4087f051b289f8a469a1603e5cd5d58b7cc3158e7cb8fd2bcf9d",
-    "bytes": 845197
+    "sha256": "58a6a5c60e2b3e93f385706d1447f3ef1667e2237e8c832f88e02dca5c22a49b",
+    "bytes": 845211
   }
 }

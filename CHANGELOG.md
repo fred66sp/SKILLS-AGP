@@ -28,6 +28,8 @@ Las categorías —Añadido, Corregido, Modificado— vienen de [Keep a Changelo
 
 ### Modificado
 
+- Skill `security-engineering` 0.2.0: nueva referencia `references/owasp-top10.md` con las diez categorías del OWASP Top 10:2025 ([owasp.org/projects/top-ten](https://owasp.org/projects/top-ten)), qué revisar en cada una, el control esperado y la sección de `references/secure-code.md` que la desarrolla. `SKILL.md` pide abrirla en el paso 3 cuando el alcance sea web y `references/threat-model.md` la enlaza en «Encaje con otros marcos». Página y diagrama de arquitectura sincronizados. (sk-94.)
+
 - `CONTRIBUTING.md`: criterios de descomposición de tareas adaptados de `to-tickets` de mattpocock/skills (MIT): slices verticales con comportamiento observable, dependencias explícitas con la operación de bloqueo del tablero, trabajo por frontera de tareas listas y refactores anchos con expand-contract. Sin contradecir `.tasks-ai/AGENTS.md` ni el contrato de etiquetas. (sk-86.)
 
 - `docs/best-practices-create-skills/README.md` y `README.md`: nueva sección «Escribir documentos para agentes» con las dos cargas, punteros de contexto con ramas de disparo, divulgación progresiva, palabras guía, poda de no-ops y criterios de finalización; la guía declara la inspiración en `writing-for-agents` de mattpocock/skills (MIT) y el README añade esa fuente con la regla de reescribir ideas y conservar atribución si se reutiliza texto literal. (sk-81.)

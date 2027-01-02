@@ -2,7 +2,7 @@
 name: security-engineering
 description: "Ingeniería de seguridad para software y agentes: delimita activos y adversarios, modela la amenaza, revisa código y configuración con evidencia, aplica mínimo privilegio, protege secretos, endurece agentes, MCP y LLM, audita skills y extensiones de terceros antes de usarlas, prioriza hallazgos por explotabilidad e impacto, corrige de forma mínima y verifica con pruebas de regresión. Úsala al diseñar una función sensible, revisar seguridad, auditar una dependencia o skill, investigar una exposición, preparar una puerta de seguridad o declarar riesgo residual. No la uses para cumplimiento formal, pentesting ofensivo, gestión de incidentes en curso ni para sustituir la revisión legal o de privacidad."
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Ingeniería de seguridad
@@ -37,7 +37,7 @@ La seguridad no es una lista de comprobaciones ni una etiqueta al final del proy
 1. Lee `references/threat-model.md` y rellena `assets/threat-model.md`. El modelo cabe en una página; si no, el alcance no está acotado.
 2. Dibuja los límites de confianza: navegador → API, API → base de datos, agente → herramienta, skill → sistema operativo, servicio → servicio.
 3. Por cada límite, formula casos de abuso concretos: qué entrada, qué privilegio y qué efecto. «Inyección SQL» no es un caso; «un usuario autenticado lee pedidos de otra cuenta cambiando `order_id`» sí.
-4. Elige el marco que ayude, no el que adorne: STRIDE para diseño, OWASP Top 10 para web, matriz de abuso para agentes, procedencia y comportamiento declarado para skills.
+4. Elige el marco que ayude, no el que adorne: STRIDE para diseño, OWASP Top 10 para web (`references/owasp-top10.md`), matriz de abuso para agentes, procedencia y comportamiento declarado para skills.
 5. Marca lo desconocido. Un supuesto sin verificar se escribe como supuesto y se convierte en pregunta, no en hallazgo.
 
 **Paso 3: Revisar diseño y código.**
@@ -45,8 +45,9 @@ La seguridad no es una lista de comprobaciones ni una etiqueta al final del proy
 2. Trabaja de fuente a sumidero: entrada no confiable → validación → autorización → consulta, comando, plantilla, ruta, red o respuesta.
 3. Comprueba en este orden: autenticación, autorización por objeto y por acción, validación de entrada, codificación de salida, secretos, criptografía, exposición de datos, deserialización, subida de ficheros, dependencias, errores, límites y carrera.
 4. En web, revisa también XSS, CSRF, cookies, CORS, CSP, redirecciones y SSRF. En API, revisa autenticación de servicio, scopes, rate limit y enumeración de identificadores.
-5. Revisa la configuración y el despliegue, no solo el código: variables de entorno, permisos de fichero, contenedores, CI, logs y copias de seguridad.
-6. No conviertas un patrón peligroso en hallazgo sin comprobar que el dato llega y que el efecto es alcanzable en este sistema.
+5. Si el alcance es web, lee `references/owasp-top10.md` y recorre las categorías del OWASP Top 10:2025 que el alcance toque; cada categoría apunta a su sección de `references/secure-code.md`. La categoría es una lista de revisión, no la severidad.
+6. Revisa la configuración y el despliegue, no solo el código: variables de entorno, permisos de fichero, contenedores, CI, logs y copias de seguridad.
+7. No conviertas un patrón peligroso en hallazgo sin comprobar que el dato llega y que el efecto es alcanzable en este sistema.
 
 **Paso 4: Endurecer agentes, LLM y MCP.**
 1. Lee `references/agent-security.md` cuando haya un modelo que decide, herramientas que ejecutan, memoria que persiste o varios agentes que se hablan.
@@ -114,6 +115,7 @@ No verificado: <qué quedó fuera y qué lo desbloquearía>
 
 - [threat-model](references/threat-model.md): activos, adversarios, límites, casos de abuso, rúbrica de severidad y supuestos. Léela en el paso 2 y al clasificar en el paso 6.
 - [secure-code](references/secure-code.md): revisión de autenticación, autorización, inyección, secretos, criptografía, datos, deserialización, ficheros, dependencias, errores, límites y frontend. Léela en el paso 3.
+- [owasp-top10](references/owasp-top10.md): las diez categorías del OWASP Top 10:2025, qué revisar en cada una, el control esperado y la sección de `secure-code.md` que las desarrolla. Léela en el paso 3 cuando el alcance sea web.
 - [agent-security](references/agent-security.md): mínimo privilegio, inyección de prompt, memoria, aprobaciones, salida, monitorización, multiagente, MCP y límites de coste. Léela en el paso 4.
 - [skill-audit](references/skill-audit.md): procedencia, lectura completa, señales maliciosas, sandbox, fijación y decisión de instalar. Léela en el paso 5.
 - [threat-model](assets/threat-model.md): plantilla de una página para el modelo de amenazas. Cópiala en el paso 2.

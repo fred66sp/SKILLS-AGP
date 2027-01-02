@@ -110,7 +110,7 @@ El análisis caduca cuando cambian el modelo, los permisos, las dependencias, la
 ## Encaje con otros marcos
 
 - **STRIDE** para diseño: suplantación, manipulación, repudio, divulgación, denegación y elevación.
-- **OWASP Top 10** para web y **OWASP API Top 10** para APIs: categorías de revisión, no veredictos.
+- **OWASP Top 10** ([owasp.org/projects/top-ten](https://owasp.org/projects/top-ten), desarrollado en `references/owasp-top10.md`) para web y **OWASP API Top 10** para APIs: categorías de revisión, no veredictos.
 - **OWASP AI Agent Security** para agentes: herramientas, memoria, aprobaciones, salida, multiagente y pruebas adversariales.
 - **NIST AI RMF** para gobierno y riesgo, nunca como sustituto de una traza técnica.
 - **CIS / benchmarks** para configuración de infraestructura, con la versión del benchmark declarada.

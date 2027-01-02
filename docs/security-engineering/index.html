@@ -128,7 +128,7 @@
       <div class="steps">
         <div class="step"><span class="step-num">01 · ALCANCE</span><strong>Delimitar</strong><p>Una operación, un alcance material, activos ordenados por daño y adversarios con su nivel de acceso.</p></div>
         <div class="step"><span class="step-num">02 · AMENAZA</span><strong>Modelar</strong><p>Límites de confianza y casos de abuso con entrada, privilegio y efecto. Los supuestos se escriben.</p></div>
-        <div class="step"><span class="step-num">03 · CÓDIGO</span><strong>Revisar</strong><p>Fuente a sumidero, en el servidor y en el punto correcto. Configuración y despliegue incluidos.</p></div>
+        <div class="step"><span class="step-num">03 · CÓDIGO</span><strong>Revisar</strong><p>Fuente a sumidero, en el servidor y en el punto correcto. En web, repasa el OWASP Top 10:2025. Configuración y despliegue incluidos.</p></div>
         <div class="step"><span class="step-num">04 · AGENTES</span><strong>Endurecer</strong><p>Herramientas, inyección, memoria, aprobaciones, salida, multiagente y límites de coste.</p></div>
         <div class="step"><span class="step-num">05 · TERCEROS</span><strong>Auditar</strong><p>Procedencia, lectura completa, contraste, escaneo, aislamiento, decisión y fijación.</p></div>
         <div class="step"><span class="step-num">06 · CORREGIR</span><strong>Priorizar</strong><p>Severidad por explotabilidad e impacto; una causa por cambio y prueba de regresión.</p></div>
@@ -143,7 +143,7 @@
 
     <section id="paquete" class="section">
       <div class="section-head"><span class="section-num">4</span><h2 class="title">Qué contiene el paquete</h2></div>
-      <p class="sub">Un contrato corto, cuatro referencias especializadas, dos plantillas y una herramienta determinista. Nada de documentos humanos dentro del paquete.</p>
+      <p class="sub">Un contrato corto, cinco referencias especializadas, dos plantillas y una herramienta determinista. Nada de documentos humanos dentro del paquete.</p>
 
       <div class="table-wrap">
         <table>
@@ -152,6 +152,7 @@
             <tr><td><code>SKILL.md</code></td><td>Invariantes, procedimiento de siete pasos, paradas, bloque de resultado y enlaces a cada recurso.</td></tr>
             <tr><td><code>references/threat-model.md</code></td><td>Activos, adversarios, límites, casos de abuso, rúbrica de severidad y caducidad del análisis.</td></tr>
             <tr><td><code>references/secure-code.md</code></td><td>Revisión de autenticación, autorización, inyección, SSRF, frontend, secretos, criptografía, datos, ficheros, dependencias, errores, límites y despliegue.</td></tr>
+            <tr><td><code>references/owasp-top10.md</code></td><td>Las diez categorías del OWASP Top 10:2025, qué revisar en cada una, el control esperado y la sección de <code>secure-code.md</code> que la desarrolla.</td></tr>
             <tr><td><code>references/agent-security.md</code></td><td>Mínimo privilegio, inyección de prompt, memoria, aprobaciones, salida, monitorización, multiagente, MCP y coste.</td></tr>
             <tr><td><code>references/skill-audit.md</code></td><td>Procedencia, lectura completa, señales maliciosas, sandbox, decisión, fijación y límites de los escáneres.</td></tr>
             <tr><td><code>assets/threat-model.md</code></td><td>Plantilla de una página para el modelo de amenazas.</td></tr>
